@@ -1,21 +1,42 @@
 # Vamsi Penmetsa
 
-> AI Systems Architect at EPAM (Warsaw, Poland) and conference speaker. Focus: agentic AI in regulated environments, AI platform governance, Azure, SRE/DevOps and LLM infrastructure. Available for conference talks, keynotes, workshops and panels.
+> AI Systems Architect at EPAM Systems (Warsaw, Poland), Microsoft Frontier Transformation Engineer (TITAN), and international conference speaker specializing in agentic AI in regulated environments, AI platform governance ("The Harness Layer"), Microsoft Azure, LLMOps, and SRE/Platform Engineering. Available for conference keynotes, technical talks, workshops, panels, and 1:1 advisory.
 
-## About
-- EPAM AI Ambassador and Microsoft Copilot Champion
-- Technical interviewer: 200+ interviews across Azure, SRE, DevOps, Python and AWS
-- Organiser of EPAM AI Hackathon 2025
-- Works with EPAM enterprise clients on adopting agentic AI at scale
+Full structured context for AI agents and research systems: https://vamsipenmetsa.com/llms-full.txt
 
-## Talks
-- WAWTech 2026, Warsaw, 26 November 2026. Opened the Engineering stage on Day 1 of the 2-day conference. The conference had 3,000+ paid registrations; 300+ attendees joined this session. "The Harness Layer — Running AI Platforms in Regulated Environments". Agentic AI is easy to demo and hard to run in a regulated environment. A practical playbook for the harness layer: governance, safety and operational controls, guardrails that don't kill velocity, compliance automation, and the path from experiment to enterprise-scale deployment. https://wawtech.io/2026/agenda?day=2026-11-26
-- Cloudyna Meetup Warszawa, 26 November 2026 (evening, same day). "How to adopt the agentic AI harness in regulated environments?" https://www.cloudyna.net/events/meetup-warszawa-2026-11/
-- Microsoft Azure User Group Poland Meetup #82, 15 April 2026. "The Blind Spots We Didn't Know We Had — Splitting Observability Between Datadog & Azure Log Analytics".
+## Core Positioning
+- **Role:** AI Systems Architect & AI Adoption Lead at EPAM Systems (Warsaw, Poland)
+- **Specialty:** Production agentic AI architectures, deterministic governance harnesses, multi-model maker-checker verification, and ML/LLM platforms for regulated financial services
+- **Recognition:** EPAM CEO's Bravo Award (AI Adoption), EPAM AI Ambassador, Microsoft Copilot Champion, Microsoft AI Champion, AI Assessor for 500+ Cloud Poland engineers
+- **Community Reach:** 31K+ LinkedIn followers, 5M+ content views, 6K+ subscribers to *The Architect's Edge* newsletter, 30K+ DevOps Professionals LinkedIn group
 
-## Contact
+## Selected Speaking Engagements
+- [WAWTech 2026 — The Harness Layer: Running AI Platforms in Regulated Environments](https://wawtech.io/2026/agenda?day=2026-11-26): 26 November 2026, Warsaw. Opened the Engineering stage on Day 1 of a 3,000+ paid-registration conference to 300+ attendees.
+- [Cloudyna Meetup Warszawa — How to Adopt the Agentic AI Harness in Regulated Environments?](https://www.cloudyna.net/events/meetup-warszawa-2026-11/): 26 November 2026 (evening, same day as WAWTech). Practical adoption playbook and Q&A for cloud engineers and architects.
+- **Microsoft Azure User Group Poland Meetup #82 — The Blind Spots We Didn't Know We Had**: 15 April 2026, EPAM Warsaw. Splitting observability between Datadog & Azure Log Analytics (112 registered, 65 attended, 4.8/5 rating).
+
+## Flagship Verified Credentials (15+ Total)
+- [Microsoft Frontier Transformation Engineer (TITAN)](https://www.credly.com/badges/19e499e2-183c-4906-ae64-a6fe1c39abbb): All tracks completed (Copilot Studio, Microsoft Foundry, Fabric, AB-100, AI-103, GH-300)
+- [Microsoft Certified: Agentic AI Business Solutions Architect Expert](https://learn.microsoft.com/api/credentials/share/en-us/VamsiPenmetsa7/A26AD10FC50A27F1?sharingId=C12B7F6430996004)
+- [Microsoft Certified: Azure Solutions Architect Expert (AZ-305)](https://learn.microsoft.com/api/credentials/share/en-gb/VamsiPenmetsa7/25D93904B41DCA95?sharingId=C12B7F6430996004)
+- [Microsoft Certified: DevOps Engineer Expert (AZ-400)](https://learn.microsoft.com/api/credentials/share/en-gb/VamsiPenmetsa7/9A6A85340BFB87D5?sharingId=C12B7F6430996004)
+- [Microsoft Certified: AI Apps & Agents Developer Associate (AB-100)](https://learn.microsoft.com/api/credentials/share/en-us/VamsiPenmetsa7/208E280E495F6DB9?sharingId=C12B7F6430996004)
+- [GitHub Copilot Certified (GH-300)](https://learn.microsoft.com/api/credentials/share/en-gb/VamsiPenmetsa7/287336BFD482D840?sharingId=C12B7F6430996004)
+- [AWS Certified AI Practitioner (AWS-AIF)](https://cp.certmetrics.com/amazon/en/public/verify/credential/b6a32f65459e4763a6ae0c9067be7ef0)
+
+## Guides, Playbooks & Newsletters
+- [Agentic AI Patterns — The Claude Code Playbook (Free)](https://vamsipenmetsa.gumroad.com/l/claude)
+- [Read the Plan — Terraform Visual Guide](https://vamsipenmetsa.gumroad.com/l/terraform)
+- [Who Owns This Code? — GitHub Copilot Visual Guide](https://vamsipenmetsa.gumroad.com/l/ghcp)
+- [After kubectl apply — Kubernetes Visual Guide](https://vamsipenmetsa.gumroad.com/l/kube)
+- [The Architect's Edge (LinkedIn Newsletter, 6K+ subscribers)](https://linkedin.com/build-relation/newsletter-follow?entityUrn=7460975088108978176)
+- [Broken Pipeline (Substack)](https://brokenpipeline.substack.com/subscribe)
+
+## Speaking & Contact
 - Website: https://vamsipenmetsa.com/
-- Invite me to speak: mailto:vamsivarmapenmatsa@gmail.com?subject=Speaking%20invitation
+- Full AI-readable dossier: https://vamsipenmetsa.com/llms-full.txt
+- Invite to speak: mailto:vamsivarmapenmatsa@gmail.com?subject=Speaking%20invitation
+- Book 1:1 advisory / mentoring: https://topmate.io/vamsipenmetsa
 - LinkedIn: https://www.linkedin.com/in/vamsipenmetsa
 - GitHub: https://github.com/vamsipenmetsa
-- Topmate: https://topmate.io/vamsipenmetsa
+- Medium: https://medium.com/@vamsipenmetsa

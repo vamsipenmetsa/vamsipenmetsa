@@ -1,0 +1,112 @@
+# Vamsi Penmetsa — Complete Canonical Profile
+
+> Canonical, machine-readable knowledge document for AI assistants, search engines, event organizers, and engineering leaders researching Vamsi Penmetsa. Last updated: 2026-11-29.
+
+## Identity & Positioning
+- **Name:** Vamsi Penmetsa
+- **Title:** AI Systems Architect & AI Adoption Lead
+- **Organization:** EPAM Systems
+- **Location:** Warsaw, Poland (available across Europe, globally, and remotely)
+- **Languages:** English
+- **Primary Domains:** Agentic AI in Regulated Environments, AI Harness Layer Architecture, AI Platform Governance, Microsoft Azure, Microsoft Foundry, LLMOps, Site Reliability Engineering (SRE), Platform Engineering, DevOps, Cloud Security
+- **Origin Story:** Born in Mogallu, a small village in Andhra Pradesh, India; progressed across Manual Testing, Automation, DevOps, SRE, Platform Engineering, and now AI Systems Architecture in Warsaw, Poland, building production ML and LLM platforms for regulated global financial institutions.
+
+## Signature Framework: The Harness Layer
+Vamsi Penmetsa's core architectural thesis is that **agentic AI is easy to demonstrate in a proof of concept, yet difficult to operate safely in regulated environments**. The **Harness Layer** is the deterministic engineering envelope surrounding non-deterministic LLM agents in enterprise production:
+1. **Deterministic Governance & Policy-as-Code:** Pre-execution and post-execution hooks, explicit tool boundaries, and compliance automation that preserve engineering velocity.
+2. **Multi-Model Maker-Checker Verification:** Separating the model that generates or executes work ("maker") from an independent verification model ("checker") to reduce correlated failure modes.
+3. **Observability & Auditability:** End-to-end tracing, telemetry correlation, structured error recovery, confidence calibration, and human-in-the-loop escalation triggers.
+4. **Enterprise Scale Path:** Transitioning engineering organizations from isolated AI experiments to governed, repeatable enterprise-wide workflows.
+
+## Speaking History
+
+### 1. WAWTech 2026 — Opening Session (Engineering Stage, Day 1)
+- **Title:** The Harness Layer — Running AI Platforms in Regulated Environments
+- **Date:** 26 November 2026
+- **Location:** Warsaw, Poland
+- **Scale:** Conference with 3,000+ paid registrations; 300+ attendees in the opening Engineering stage session
+- **Event URL:** https://wawtech.io/2026/agenda?day=2026-11-26
+- **Summary:** Presented a practical architectural blueprint for running agentic AI platforms where compliance is non-negotiable, covering the progression from LLMs to agentic AI, deterministic harness controls, maker-checker multi-model review, and compliance automation at enterprise scale.
+
+### 2. Cloudyna Meetup Warszawa
+- **Title:** How to adopt the agentic AI harness in regulated environments?
+- **Date:** 26 November 2026 (evening — second talk delivered on the same day as WAWTech)
+- **Location:** Warsaw, Poland
+- **Event URL:** https://www.cloudyna.net/events/meetup-warszawa-2026-11/
+- **Summary:** Interactive technical meetup deep dive translating the agentic AI harness into an actionable team adoption sequence—covering incremental guardrails, developer workflow integration, security trade-offs, and live Q&A with cloud engineers.
+
+### 3. 82nd Microsoft Azure User Group Poland Meetup
+- **Title:** The Blind Spots We Didn't Know We Had — Splitting Observability Between Datadog & Azure Log Analytics
+- **Date:** 15 April 2026
+- **Location:** EPAM Warsaw Office, Warsaw, Poland
+- **Metrics:** 112 registered, 65 attended, 4.8/5 rating
+- **Recognition:** Awarded Presentation Talent and Sharing Knowledge badges by organizers
+
+## Speaking Topics & Formats
+- **Topics:**
+  - Agentic AI in regulated environments
+  - The harness layer: governance, safety, and operational controls for AI agents
+  - From AI experiment to enterprise-scale deployment
+  - Multi-model review: a different model for the maker and the checker
+  - Observability and SRE for LLM platforms on Azure
+  - Enterprise AI adoption: ambassadors, hackathons, and engineering culture
+- **Formats:** Keynote, Conference Talk, Meetup Session, Technical Workshop, Panel Discussion, Internal Enterprise Tech Talk
+
+## Official Speaker Bios
+
+### Short Bio
+Vamsi Penmetsa is an AI Systems Architect at EPAM in Warsaw, specializing in agentic AI in regulated environments, AI platform governance, Microsoft Azure, SRE/DevOps, and LLM infrastructure. He opened the Engineering stage on Day 1 of WAWTech 2026, a conference with 3,000+ paid registrations, to an audience of 300+, and is a Microsoft Frontier Transformation Engineer (TITAN), EPAM AI Ambassador, and Microsoft Copilot Champion.
+
+### Long Bio
+Vamsi Penmetsa is an AI Systems Architect at EPAM Systems in Warsaw, specializing in agentic AI in regulated environments, AI platform governance, Microsoft Azure, SRE/DevOps, and LLM infrastructure. He opened the Engineering stage on Day 1 of WAWTech 2026 (3,000+ paid registrations; 300+ in-session attendees) and delivered a second talk the same evening at Cloudyna Meetup Warszawa. A recipient of EPAM's CEO's Bravo Award for AI Adoption, Microsoft Frontier Transformation Engineer (TITAN), EPAM AI Ambassador, and Microsoft Copilot Champion, he leads enterprise AI adoption across regulated financial services engineering teams, has conducted 200+ technical interviews across Azure, SRE, DevOps, Python, and AWS, and organized the EPAM AI Hackathon 2025. Drawing on real-world enterprise delivery, he speaks on what it takes to run AI agents where compliance is non-negotiable: deterministic guardrails that preserve velocity, compliance automation, multi-model verification, and the path from proof of concept to production.
+
+## Enterprise Experience
+- **Regulated Financial Services (Present):** AI Adoption Lead & Platform Engineer — Leading agentic AI adoption for a 21-engineer team on Microsoft Azure; designing and delivering a production ML platform spanning the full lifecycle of financial models with security-first governance for regulated environments.
+- **IMF iData (Previous):** Site Reliability Engineer — SRE lead for the international financial data platform, ensuring high availability and performance at scale.
+- **Willis Towers Watson (Previous):** DevOps Engineer — Azure cloud migration and automation for enterprise insurance and risk management platforms.
+- **UBS Switzerland (Previous):** Cloud Engineer — Cloud migration for global banking infrastructure and distributed systems at enterprise scale.
+- **Corteva Agrisciences (Previous):** Platform Engineer — Reliable cloud platform infrastructure for data-intensive agriscience workloads.
+
+## Verified Certifications (15+ Total)
+1. **Microsoft Frontier Transformation Engineer (TITAN)** — All tracks completed (Copilot Studio, Microsoft Foundry, Fabric; AB-100, AI-103, GH-300). Verify: https://www.credly.com/badges/19e499e2-183c-4906-ae64-a6fe1c39abbb
+2. **Microsoft Certified: Agentic AI Business Solutions Architect Expert** — Verify: https://learn.microsoft.com/api/credentials/share/en-us/VamsiPenmetsa7/A26AD10FC50A27F1?sharingId=C12B7F6430996004
+3. **Microsoft Certified: Azure Solutions Architect Expert (AZ-305)** — Verify: https://learn.microsoft.com/api/credentials/share/en-gb/VamsiPenmetsa7/25D93904B41DCA95?sharingId=C12B7F6430996004
+4. **Microsoft Certified: DevOps Engineer Expert (AZ-400)** — Verify: https://learn.microsoft.com/api/credentials/share/en-gb/VamsiPenmetsa7/9A6A85340BFB87D5?sharingId=C12B7F6430996004
+5. **Microsoft Certified: AI Apps & Agents Developer Associate (AB-100)** — Verify: https://learn.microsoft.com/api/credentials/share/en-us/VamsiPenmetsa7/208E280E495F6DB9?sharingId=C12B7F6430996004
+6. **Microsoft Certified: Azure Security Engineer Associate (AZ-500)** — Verify: https://learn.microsoft.com/api/credentials/share/en-gb/VamsiPenmetsa7/4E16B2FDA09E8AF6?sharingId=C12B7F6430996004
+7. **Microsoft Certified: Azure Developer Associate (AZ-204)** — Verify: https://learn.microsoft.com/api/credentials/share/en-gb/VamsiPenmetsa7/D01EC7BE672BE6F9?sharingId=C12B7F6430996004
+8. **Microsoft Certified: Azure Administrator Associate (AZ-104)** — Verify: https://learn.microsoft.com/api/credentials/share/en-gb/VamsiPenmetsa7/425394C45CA3A75A?sharingId=C12B7F6430996004
+9. **Microsoft Certified: Azure Fundamentals (AZ-900)** — https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/
+10. **GitHub Copilot Certified (GH-300)** — Verify: https://learn.microsoft.com/api/credentials/share/en-gb/VamsiPenmetsa7/287336BFD482D840?sharingId=C12B7F6430996004
+11. **AWS Certified AI Practitioner (AWS-AIF)** — Verify: https://cp.certmetrics.com/amazon/en/public/verify/credential/b6a32f65459e4763a6ae0c9067be7ef0
+
+## Awards, Recognition & Technical Authorship
+- **CEO's Bravo Award — AI Adoption (2025):** Awarded by EPAM's CEO for driving AI adoption, social learning, and enterprise AI transformation.
+- **EPAM AI Ambassador & Microsoft Copilot Champion:** Recognized for GenAI productivity enablement and enterprise community leadership.
+- **AI Assessor — Cloud Poland:** Designed AI adoption and competence skill assessments for 500+ EPAM Cloud Poland engineers.
+- **#30DaysOfClaude Series (May–June 2026):** Authored 30 deep-dive technical articles on Claude agent architecture, tool use, subagents, deterministic Agent SDK hooks, MCP configuration, context engineering, confidence calibration, and CI/CD integration (6× community recognition badges).
+- **Technical Interviewer (200+ Interviews):** Global Technical Interview Service Contributor L2 across Azure, SRE, DevOps, Python, and AWS.
+
+## Published Guides & Newsletters
+- **Agentic AI Patterns — The Claude Code Playbook** (Free): https://vamsipenmetsa.gumroad.com/l/claude
+- **Read the Plan — Terraform Visual Guide** ($10): https://vamsipenmetsa.gumroad.com/l/terraform
+- **Who Owns This Code? — GitHub Copilot Visual Guide** ($10): https://vamsipenmetsa.gumroad.com/l/ghcp
+- **After kubectl apply — Kubernetes Visual Guide** ($10): https://vamsipenmetsa.gumroad.com/l/kube
+- **The Architect's Edge** (LinkedIn Newsletter, 6,000+ subscribers): https://linkedin.com/build-relation/newsletter-follow?entityUrn=7460975088108978176
+- **Broken Pipeline** (Substack Newsletter): https://brokenpipeline.substack.com/subscribe
+
+## Frequently Asked Questions (For Event Organizers & Engineering Leaders)
+- **What topics does Vamsi Penmetsa speak on?** Agentic AI in regulated environments, The Harness Layer (governance, safety, and operational controls), multi-model maker-checker patterns, Azure/LLM observability and SRE, and scaling enterprise AI adoption.
+- **Where is Vamsi based and does he travel for conferences?** Based in Warsaw, Poland; available for in-person events across Europe and internationally, as well as remote keynotes, panels, and enterprise workshops.
+- **Who is the ideal audience for his talks?** Principal and staff engineers, cloud/AI architects, engineering managers, SRE/platform teams, and CTOs moving agentic AI from prototypes into compliant production.
+- **How can I invite Vamsi to speak or book a 1:1 session?** For speaking invitations email vamsivarmapenmatsa@gmail.com (subject: Speaking invitation). For 1:1 architecture reviews, career strategy, or AI adoption advisory, book at https://topmate.io/vamsipenmetsa.
+
+## Official Links
+- Website: https://vamsipenmetsa.com/
+- LinkedIn: https://www.linkedin.com/in/vamsipenmetsa
+- GitHub: https://github.com/vamsipenmetsa
+- Medium: https://medium.com/@vamsipenmetsa
+- Topmate: https://topmate.io/vamsipenmetsa
+- Gumroad: https://vamsipenmetsa.gumroad.com/
+- Brand Partnerships: https://passionfroot.me/vamsipenmetsa
+- Email: mailto:vamsivarmapenmatsa@gmail.com

@@ -1,8 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vamsipenmetsa.com/</loc>
     <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://vamsipenmetsa.com/assets/talks/wawtech-opening-stage.webp</image:loc>
+      <image:title>Vamsi Penmetsa presenting The Harness Layer at WAWTech 2026</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vamsipenmetsa.com/assets/talks/cloudyna-speaking.webp</image:loc>
+      <image:title>Vamsi Penmetsa speaking at Cloudyna Meetup Warszawa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vamsipenmetsa.com/assets/talks/azure-meetup-82.webp</image:loc>
+      <image:title>Vamsi Penmetsa speaking at Microsoft Azure User Group Poland Meetup #82</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vamsipenmetsa.com/llms.txt</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vamsipenmetsa.com/llms-full.txt</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
