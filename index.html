@@ -161,7 +161,7 @@
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "eventStatus": "https://schema.org/EventScheduled",
       "location": { "@type": "Place", "name": "EPAM Warsaw Office", "address": { "@type": "PostalAddress", "addressLocality": "Warsaw", "addressCountry": "PL" } },
-      "image": "https://vamsipenmetsa.com/assets/talks/azure-meetup-82.webp",
+      "image": "https://vamsipenmetsa.com/assets/talks/azure-meetup-82.jpg",
       "description": "Technical talk on splitting observability between Datadog and Azure Log Analytics (112 registered, 65 attended, 4.8/5 rating).",
       "performer": { "@id": "https://vamsipenmetsa.com/#person" }
     },
@@ -976,10 +976,13 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
           <a class="talk-link" href="https://www.cloudyna.net/events/meetup-warszawa-2026-11/" target="_blank" rel="noopener noreferrer">Event page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
+    </div>
+    <p class="two-day"><strong>Two talks in one day:</strong> Opened the Engineering stage at WAWTech 2026 in the morning, followed by Cloudyna Meetup Warszawa the same evening.</p>
+    <div class="talk-stack" style="margin-top:20px" data-stagger>
       <article class="talk-card glass" id="talk">
-        <div class="talk-photo"><img src="assets/talks/azure-meetup-82.webp" alt="Vamsi Penmetsa speaking at the 82nd Microsoft Azure User Group Poland Meetup" width="2400" height="1600" loading="lazy" decoding="async"></div>
+        <div class="talk-photo"><img src="assets/talks/azure-meetup-82.jpg" alt="Vamsi Penmetsa speaking at the 82nd Microsoft Azure User Group Poland Meetup" width="1600" height="1066" loading="eager" decoding="async"></div>
         <div class="talk-info">
-          <span class="tag">Azure Meetup #82 &middot; April 2026</span>
+          <span class="tag">Earlier Talk &middot; Azure Meetup #82 &middot; April 2026</span>
           <h3>The Blind Spots We Didn't Know We Had &mdash; Splitting Observability Between Datadog &amp; Azure Log Analytics</h3>
           <div class="talk-meta">15 April 2026 &middot; 19:00 &ndash; 19:45<br>EPAM Warsaw Office &middot; 82nd Microsoft Azure User Group Poland</div>
           <div class="talk-badges"><img class="rc-badge" src="assets/img/badges/presentation-talent.png" alt="Presentation Talent badge" width="64" height="64" loading="lazy" decoding="async"><img class="rc-badge" src="assets/img/badges/sharing-knowledge.png" alt="Sharing Knowledge badge" width="64" height="64" loading="lazy" decoding="async"><span>Presentation Talent &amp; Sharing Knowledge<br><small>Recognised by the Azure Meetup #82 organisers</small></span></div>
@@ -991,7 +994,6 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
         </div>
       </article>
     </div>
-    <p class="two-day"><strong>Two talks in one day:</strong> Opened the Engineering stage at WAWTech 2026 in the morning, followed by Cloudyna Meetup Warszawa the same evening.</p>
   </section>
 
   <section class="section reveal" id="gallery">
@@ -1499,7 +1501,7 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
   <button class="lb-close" id="lb-close" type="button" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
   <div class="lb-inner">
-    <img class="lb-img" id="lb-img" src="" alt="">
+    <img class="lb-img" id="lb-img" alt="">
     <p class="lb-cap" id="lb-cap"></p>
   </div>
   <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -1720,14 +1722,28 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
     pick();
   }
 
-  /* reveal */
-  var reveals=document.querySelectorAll(".reveal");
-  if(reveals.length&&"IntersectionObserver"in window&&!reduced){
-    var ro=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}})},{rootMargin:"0px 0px -12% 0px",threshold:.05});
+  /* reveal — resilient for tall sections & fast/anchor jumps */
+  var reveals=Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if(reveals.length&&!reduced){
     reveals.forEach(function(el){
       el.querySelectorAll("[data-stagger]").forEach(function(g){Array.prototype.forEach.call(g.children,function(ch,i){ch.style.setProperty("--i",i)})});
-      var r=el.getBoundingClientRect();if(r.top<window.innerHeight*.6)el.classList.add("in");else ro.observe(el);
     });
+    function revealVisible(){
+      var vh=window.innerHeight||800;
+      reveals.forEach(function(el){
+        if(el.classList.contains("in"))return;
+        var r=el.getBoundingClientRect();
+        if(r.top<vh*0.96&&r.bottom>-40)el.classList.add("in");
+      });
+    }
+    if("IntersectionObserver"in window){
+      var ro=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}})},{rootMargin:"0px 0px 40px 0px",threshold:0.01});
+      reveals.forEach(function(el){ro.observe(el)});
+    }
+    var revTick=false;
+    window.addEventListener("scroll",function(){if(!revTick){revTick=true;requestAnimationFrame(function(){revTick=false;revealVisible()})}},{passive:true});
+    window.addEventListener("hashchange",function(){setTimeout(revealVisible,80)});
+    revealVisible();
   }else reveals.forEach(function(el){el.classList.add("in")});
 
   /* expandable rows */
