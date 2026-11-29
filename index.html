@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vamsi Penmetsa — AI Systems Architect &amp; Conference Speaker">
 <meta property="og:site_name" content="Vamsi Penmetsa">
-<meta property="og:description" content="Agentic AI in regulated environments. Opened the Engineering stage at WAWTech 2026 (300+ attendees). Two talks in one day: WAWTech and Cloudyna Warszawa. Invite me to speak.">
+<meta property="og:description" content="Agentic AI in regulated environments. Opened the Engineering stage on Day 1 of WAWTech 2026, a 3,000+ attendee conference, to 300+ in the room. Two talks in one day: WAWTech and Cloudyna Warszawa. Invite me to speak.">
 <meta property="og:image" content="https://vamsipenmetsa.com/assets/talks/wawtech-opening-stage.webp">
 <meta property="og:image:alt" content="Vamsi Penmetsa presenting The Harness Layer on the WAWTech 2026 Engineering stage">
 <meta property="og:url" content="https://vamsipenmetsa.com/">
@@ -49,7 +49,7 @@
       "location": { "@type": "Place", "name": "WAWTech 2026", "address": { "@type": "PostalAddress", "addressLocality": "Warsaw", "addressCountry": "PL" } },
       "url": "https://wawtech.io/2026/agenda?day=2026-11-26",
       "image": "https://vamsipenmetsa.com/assets/talks/wawtech-opening-stage.webp",
-      "description": "Opening session of the Engineering stage on Day 1 of WAWTech 2026, a two-day conference. 300+ attendees.",
+      "description": "Opening session of the Engineering stage on Day 1 of WAWTech 2026, a two-day conference with 3,000+ paid registrations. 300+ attendees joined this session.",
       "performer": { "@id": "https://vamsipenmetsa.com/#person" }
     },
     {
@@ -584,6 +584,7 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
 /* Speaking */
 .talk-stack{display:grid;gap:20px}
 .talk-card .tag{display:inline-block;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-2);margin-bottom:12px}
+.wt-stats{margin-bottom:18px;gap:12px 22px;flex-wrap:wrap}.wt-stats .stat .label{font-size:11px;letter-spacing:.04em}.wt-stats .stat .num{font-size:22px}
 .talk-info .abstract{font-size:14.5px;line-height:1.6;color:var(--fg-2);margin-bottom:18px}
 .talk-info .talk-link{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:var(--fg)}
 .talk-info .talk-link svg{width:15px;height:15px;transition:transform .35s var(--ease-spring)}
@@ -1098,8 +1099,13 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
         <div class="talk-info">
           <span class="tag">Opening session &middot; Day 1</span>
           <h3>The Harness Layer &mdash; Running AI Platforms in Regulated Environments</h3>
-          <div class="talk-meta">26 November 2026<br>WAWTech 2026, Warsaw<br>Opened the Engineering stage &middot; 300+ attendees</div>
+          <div class="talk-meta">26 November 2026<br>WAWTech 2026, Warsaw<br>Opened the Engineering stage on Day 1</div>
           <p class="abstract">Agentic AI is easy to demo and hard to run in a regulated environment. This session is a practical playbook for adopting the harness layer: the governance, safety, and operational controls that make AI agents viable where compliance is non-negotiable. Drawing from EPAM's work helping enterprise clients adopt agentic AI at scale, it covers guardrails that don't kill velocity, compliance automation, and the path from experiment to enterprise-scale deployment. For engineers and architects who want agentic AI in production, not just in a proof of concept.</p>
+          <div class="talk-stats wt-stats">
+            <div class="stat"><span class="num">3,000+</span><span class="label">Paid registrations</span></div>
+            <div class="stat"><span class="num">300+</span><span class="label">In my session</span></div>
+            <div class="stat"><span class="num">Day 1</span><span class="label">Stage opener</span></div>
+          </div>
           <a class="talk-link" href="https://wawtech.io/2026/agenda?day=2026-11-26" target="_blank" rel="noopener">Event page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
@@ -1141,8 +1147,8 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
       <div class="invite-card glass"><h3>Topics</h3><ul><li>Agentic AI in regulated environments</li><li>The harness layer: governance, safety and operational controls for AI agents</li><li>From AI experiment to enterprise-scale deployment</li><li>Multi-model review: a different model for the maker and the checker</li><li>Observability and SRE for LLM platforms on Azure</li><li>Enterprise AI adoption: ambassadors, hackathons and culture</li></ul></div>
       <div class="invite-card glass"><h3>Formats</h3><div class="fmt"><span>Keynote</span><span>Conference talk</span><span>Meetup session</span><span>Workshop</span><span>Panel</span><span>Internal tech talk</span></div>
         <a class="btn btn-accent" href="mailto:vamsivarmapenmatsa@gmail.com?subject=Speaking%20invitation&amp;body=Event%3A%0ADate%3A%0ALocation%3A%0AAudience%20size%3A%0ATopic%20of%20interest%3A">Invite me to speak <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      <div class="bio-card glass"><div class="bio-head"><b>Short bio</b><button class="copy-bio" type="button" data-copy="bio-short">Copy</button></div><p id="bio-short">Vamsi Penmetsa is an AI Systems Architect at EPAM in Warsaw, specialising in agentic AI in regulated environments, AI platform governance, Azure, SRE/DevOps and LLM infrastructure. He opened the Engineering stage on Day 1 of WAWTech 2026 and is an EPAM AI Ambassador and Microsoft Copilot Champion.</p></div>
-      <div class="bio-card glass"><div class="bio-head"><b>Long bio</b><button class="copy-bio" type="button" data-copy="bio-long">Copy</button></div><p id="bio-long">Vamsi Penmetsa is an AI Systems Architect at EPAM in Warsaw, specialising in agentic AI in regulated environments, AI platform governance, Azure, SRE/DevOps and LLM infrastructure. He opened the Engineering stage on Day 1 of WAWTech 2026 and is an EPAM AI Ambassador and Microsoft Copilot Champion. He has conducted 200+ technical interviews across Azure, SRE, DevOps, Python and AWS, and organised the EPAM AI Hackathon 2025. Drawing on EPAM's work with enterprise clients, he speaks on what it takes to run AI agents where compliance is non-negotiable: guardrails that don't kill velocity, compliance automation, and the path from proof of concept to production.</p></div>
+      <div class="bio-card glass"><div class="bio-head"><b>Short bio</b><button class="copy-bio" type="button" data-copy="bio-short">Copy</button></div><p id="bio-short">Vamsi Penmetsa is an AI Systems Architect at EPAM in Warsaw, specialising in agentic AI in regulated environments, AI platform governance, Azure, SRE/DevOps and LLM infrastructure. He opened the Engineering stage on Day 1 of WAWTech 2026, a conference with 3,000+ paid registrations, to an audience of 300+, and is an EPAM AI Ambassador and Microsoft Copilot Champion.</p></div>
+      <div class="bio-card glass"><div class="bio-head"><b>Long bio</b><button class="copy-bio" type="button" data-copy="bio-long">Copy</button></div><p id="bio-long">Vamsi Penmetsa is an AI Systems Architect at EPAM in Warsaw, specialising in agentic AI in regulated environments, AI platform governance, Azure, SRE/DevOps and LLM infrastructure. He opened the Engineering stage on Day 1 of WAWTech 2026, a conference with 3,000+ paid registrations, to an audience of 300+, and is an EPAM AI Ambassador and Microsoft Copilot Champion. He has conducted 200+ technical interviews across Azure, SRE, DevOps, Python and AWS, and organised the EPAM AI Hackathon 2025. Drawing on EPAM's work with enterprise clients, he speaks on what it takes to run AI agents where compliance is non-negotiable: guardrails that don't kill velocity, compliance automation, and the path from proof of concept to production.</p></div>
     </div>
   </section>
 

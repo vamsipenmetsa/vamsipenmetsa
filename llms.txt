@@ -9,7 +9,7 @@
 - Works with EPAM enterprise clients on adopting agentic AI at scale
 
 ## Talks
-- WAWTech 2026, Warsaw, 26 November 2026. Opened the Engineering stage on Day 1 of the 2-day conference, 300+ attendees. "The Harness Layer — Running AI Platforms in Regulated Environments". Agentic AI is easy to demo and hard to run in a regulated environment. A practical playbook for the harness layer: governance, safety and operational controls, guardrails that don't kill velocity, compliance automation, and the path from experiment to enterprise-scale deployment. https://wawtech.io/2026/agenda?day=2026-11-26
+- WAWTech 2026, Warsaw, 26 November 2026. Opened the Engineering stage on Day 1 of the 2-day conference. The conference had 3,000+ paid registrations; 300+ attendees joined this session. "The Harness Layer — Running AI Platforms in Regulated Environments". Agentic AI is easy to demo and hard to run in a regulated environment. A practical playbook for the harness layer: governance, safety and operational controls, guardrails that don't kill velocity, compliance automation, and the path from experiment to enterprise-scale deployment. https://wawtech.io/2026/agenda?day=2026-11-26
 - Cloudyna Meetup Warszawa, 26 November 2026 (evening, same day). "How to adopt the agentic AI harness in regulated environments?" https://www.cloudyna.net/events/meetup-warszawa-2026-11/
 - Microsoft Azure User Group Poland Meetup #82, 15 April 2026. "The Blind Spots We Didn't Know We Had — Splitting Observability Between Datadog & Azure Log Analytics".
 
