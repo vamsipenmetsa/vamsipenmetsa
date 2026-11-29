@@ -608,6 +608,13 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
 .copy-bio{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--hairline);color:var(--fg)}
 .copy-bio:hover{background:var(--accent-soft)}
 .bio-card p{font-size:14.5px;line-height:1.65;color:var(--fg-2)}
+.videos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.vid{--r:var(--radius-lg);overflow:hidden;margin:0;display:flex;flex-direction:column}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;display:block}
+.vid figcaption{padding:12px 14px;font-size:13px;color:var(--fg-2)}
+.vid figcaption b{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);font-weight:500;margin-bottom:2px}
+@media(max-width:960px){.videos{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.videos{grid-template-columns:1fr}}
 @media(max-width:960px){.gallery{grid-template-columns:repeat(2,1fr)}.invite{grid-template-columns:1fr}}
 @media(max-width:600px){.gallery{grid-template-columns:1fr}}
 </style>
@@ -1111,7 +1118,7 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
   </section>
 
   <section class="section reveal" id="gallery">
-    <div class="sec-head"><h2>On Stage</h2><span class="meta">WAWTech &middot; Cloudyna</span></div>
+    <div class="sec-head"><h2>On Stage</h2><span class="meta">Photos &amp; video &middot; WAWTech &middot; Cloudyna</span></div>
     <div class="gallery" data-stagger>
       <figure class="shot glass"><a href="assets/talks/wawtech-title-slide.webp" target="_blank" rel="noopener"><img src="assets/talks/wawtech-title-slide.webp" alt="Vamsi Penmetsa on stage at WAWTech 2026 in front of The Harness Layer title slide" loading="lazy"></a><figcaption>WAWTech 2026 &mdash; The Harness Layer</figcaption></figure>
       <figure class="shot glass"><a href="assets/talks/wawtech-maker-checker.webp" target="_blank" rel="noopener"><img src="assets/talks/wawtech-maker-checker.webp" alt="Slide titled A different model for the maker and the checker, shown to a WAWTech audience wearing headsets" loading="lazy"></a><figcaption>A different model for the maker and the checker</figcaption></figure>
@@ -1119,6 +1126,12 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
       <figure class="shot glass"><a href="assets/talks/cloudyna-room.webp" target="_blank" rel="noopener"><img src="assets/talks/cloudyna-room.webp" alt="Audience at the Cloudyna Meetup Warszawa watching the talk" loading="lazy"></a><figcaption>Cloudyna Meetup Warszawa &mdash; full room</figcaption></figure>
       <figure class="shot glass"><a href="assets/talks/wawtech-qa-selfie.webp" target="_blank" rel="noopener"><img src="assets/talks/wawtech-qa-selfie.webp" alt="Vamsi Penmetsa with attendees at the Q&amp;A board after the WAWTech talk" loading="lazy"></a><figcaption>Q&amp;A with attendees after the talk</figcaption></figure>
       <figure class="shot glass"><a href="assets/talks/wawtech-harness-layer.webp" target="_blank" rel="noopener"><img src="assets/talks/wawtech-harness-layer.webp" alt="Vamsi Penmetsa speaking beside The Harness Layer slide and WAWTech banner" loading="lazy"></a><figcaption>The Harness Layer on the Engineering stage</figcaption></figure>
+    </div>
+    <div class="videos" data-stagger>
+      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-on-stage.jpg" aria-label="Vertical video of Vamsi Penmetsa on stage at WAWTech 2026 beside The Harness Layer title slide"><source src="assets/talks/wawtech-video-on-stage.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>The Harness Layer on the Engineering stage</figcaption></figure>
+      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-stage-wide.jpg" aria-label="Vertical video of Vamsi Penmetsa speaking on the WAWTech Engineering stage"><source src="assets/talks/wawtech-video-stage-wide.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>On the Engineering stage</figcaption></figure>
+      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-in-the-hall.jpg" aria-label="Selfie video in the WAWTech Engineering stage hall with the audience"><source src="assets/talks/wawtech-video-in-the-hall.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>In the hall at WAWTech</figcaption></figure>
+      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/cloudyna-video-room.jpg" aria-label="Vertical video of the Cloudyna Meetup Warszawa room before the talk"><source src="assets/talks/cloudyna-video-room.mp4" type="video/mp4"></video><figcaption><b>Cloudyna Meetup</b>The room at the evening meetup</figcaption></figure>
     </div>
   </section>
 
