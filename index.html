@@ -36,6 +36,7 @@
       "worksFor": { "@type": "Organization", "name": "EPAM Systems" },
       "workLocation": { "@type": "Place", "name": "Warsaw, Poland" },
       "description": "AI Systems Architect at EPAM and conference speaker. Focus on agentic AI in regulated environments, AI platform governance, Azure, SRE/DevOps and LLM infrastructure.",
+      "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "Frontier Transformation Engineer", "url": "https://www.credly.com/badges/19e499e2-183c-4906-ae64-a6fe1c39abbb", "credentialCategory": "Badge", "recognizedBy": {"@type": "Organization", "name": "Microsoft"}},
       "knowsAbout": ["Agentic AI", "AI platform governance", "Regulated environments", "Azure", "Site Reliability Engineering", "DevOps", "LLM infrastructure"],
       "sameAs": ["https://www.linkedin.com/in/vamsipenmetsa", "https://github.com/vamsipenmetsa", "https://topmate.io/vamsipenmetsa", "https://medium.com/@vamsipenmetsa"]
     },
@@ -419,6 +420,18 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
 .cert-fte .year{color:#94ecde}
 
 .tl-champion{background:linear-gradient(135deg,rgba(108,52,131,.12),rgba(0,120,212,.08));box-shadow:inset 0 0 0 1px rgba(191,90,242,.18)}
+.tl-fte{background:linear-gradient(135deg,#061f2f,#0a3345)!important;box-shadow:inset 0 0 0 1px rgba(45,212,191,.35)!important;color:#ecfdf5}
+.tl-fte h3{color:#ecfdf5}.tl-fte .sub{color:#94ecde}.tl-fte .date,.tl-fte .date .now{color:#2dd4bf}
+.sec-head{flex-wrap:wrap}
+.sec-head .meta{white-space:normal;text-align:right}
+.tl-fte .date .now::before{background:#2dd4bf!important}
+.fte-feature{--r:var(--radius-xl);margin-bottom:16px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,3vw,32px);align-items:center;background:linear-gradient(135deg,#061f2f 0%,#0a3345 100%)!important;box-shadow:0 0 0 1px rgba(45,212,191,.35),0 24px 48px -20px rgba(45,212,191,.25)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.fte-feature img{width:clamp(72px,10vw,104px);height:auto}
+.fte-feature .fte-tag{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#2dd4bf}
+.fte-feature h3{color:#ecfdf5;font-size:clamp(20px,2.6vw,28px);margin:4px 0 8px}
+.fte-feature p{color:#94ecde;font-size:14.5px;line-height:1.55;max-width:62ch}
+.fte-feature .btn{background:#2dd4bf;color:#052e2b;box-shadow:none;white-space:nowrap}
+@media(max-width:760px){.fte-feature{grid-template-columns:1fr;text-align:center;justify-items:center}}
 .tl-champion:hover{background:linear-gradient(135deg,rgba(108,52,131,.2),rgba(0,120,212,.15))!important}
 :root[data-theme="light"] .tl-champion{background:linear-gradient(135deg,rgba(108,52,131,.07),rgba(0,120,212,.05));box-shadow:inset 0 0 0 1px rgba(108,52,131,.15)}
 
@@ -629,8 +642,9 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
       <div class="bc-top">
         <div>
           <p class="bc-name">Vamsi<br>Penmetsa</p>
-          <p class="bc-title">AI Adoption Lead &middot; Agentic Systems &amp; Enterprise Workflows</p>
+          <p class="bc-title">AI Systems Architect &middot; Agentic AI in Regulated Environments</p>
           <p class="bc-company">EPAM Systems &middot; Warsaw, Poland</p>
+          <p class="bc-company" style="margin-top:6px;font-weight:600">Opened the Engineering stage at WAWTech 2026</p>
         </div>
         <div class="bc-photo">
           <img src="https://github.com/vamsipenmetsa.png" alt="Vamsi Penmetsa" width="88" height="88">
@@ -638,9 +652,9 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
       </div>
       <div class="bc-hr"></div>
       <div class="bc-ctas">
-        <a href="https://topmate.io/vamsipenmetsa" target="_blank" rel="noopener" class="bc-btn bc-btn-dark">
+        <a href="#invite" class="bc-btn bc-btn-dark" id="bc-invite">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Book a Call
+          Invite Me to Speak
         </a>
         <a href="https://vamsipenmetsa.gumroad.com/" target="_blank" rel="noopener" class="bc-btn bc-btn-light">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -670,12 +684,12 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
 <nav class="dock glass" aria-label="Sections">
   <div class="dock-nav">
     <span class="dock-ind" aria-hidden="true"></span>
-    <a href="#about"><span class="long">About</span><span class="short">About</span></a>
-    <a href="#influence"><span class="long">Reach</span><span class="short">Reach</span></a>
-    <a href="#experience"><span class="long">Experience</span><span class="short">Work</span></a>
-    <a href="#recognition"><span class="long">Recognition</span><span class="short">Awards</span></a>
-    <a href="#certifications"><span class="long">Certifications</span><span class="short">Certs</span></a>
     <a href="#speaking"><span class="long">Speaking</span><span class="short">Speak</span></a>
+    <a href="#about"><span class="long">About</span><span class="short">About</span></a>
+    <a href="#experience"><span class="long">Experience</span><span class="short">Work</span></a>
+    <a href="#certifications"><span class="long">Certifications</span><span class="short">Certs</span></a>
+    <a href="#recognition"><span class="long">Recognition</span><span class="short">Awards</span></a>
+    <a href="#influence"><span class="long">Reach</span><span class="short">Reach</span></a>
     <a href="#products"><span class="long">Products</span><span class="short">Products</span></a>
     <a href="#links"><span class="long">Links</span><span class="short">Links</span></a>
   </div>
@@ -724,13 +738,74 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
         <img src="https://github.com/vamsipenmetsa.png" alt="Vamsi Penmetsa" width="800" height="800" fetchpriority="high">
       </div>
       <div class="float glass float-1">
-        <img src="assets/img/microsoft.png" alt="Microsoft">
-        <div><b>Regulated Financial Services</b><span>ML Models · Regulated Finance</span></div>
+        <img src="assets/talks/wawtech-title-slide.webp" alt="WAWTech 2026 stage" style="object-fit:cover">
+        <div><b>WAWTech 2026</b><span>Opened Engineering stage · Day 1</span></div>
       </div>
       <div class="float glass float-2">
         <img src="assets/img/epam.png" alt="EPAM">
         <div><b>EPAM Systems</b><span>AI Ambassador</span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="speaking">
+    <div class="sec-head"><h2>Speaking</h2><span class="meta">26 Nov 2026</span></div>
+    <div class="talk-stack" data-stagger>
+      <div class="talk-card glass">
+        <div class="talk-photo"><img src="assets/talks/wawtech-opening-stage.webp" alt="Vamsi Penmetsa presenting The Harness Layer on the WAWTech 2026 Engineering stage" loading="lazy"></div>
+        <div class="talk-info">
+          <span class="tag">Opening session &middot; Day 1</span>
+          <h3>The Harness Layer &mdash; Running AI Platforms in Regulated Environments</h3>
+          <div class="talk-meta">26 November 2026<br>WAWTech 2026, Warsaw<br>Opened the Engineering stage on Day 1</div>
+          <p class="abstract">Agentic AI is easy to demo and hard to run in a regulated environment. This session is a practical playbook for adopting the harness layer: the governance, safety, and operational controls that make AI agents viable where compliance is non-negotiable. Drawing from EPAM's work helping enterprise clients adopt agentic AI at scale, it covers guardrails that don't kill velocity, compliance automation, and the path from experiment to enterprise-scale deployment. For engineers and architects who want agentic AI in production, not just in a proof of concept.</p>
+          <div class="talk-stats wt-stats">
+            <div class="stat"><span class="num">3,000+</span><span class="label">Paid registrations</span></div>
+            <div class="stat"><span class="num">300+</span><span class="label">In my session</span></div>
+            <div class="stat"><span class="num">Day 1</span><span class="label">Stage opener</span></div>
+          </div>
+          <a class="talk-link" href="https://wawtech.io/2026/agenda?day=2026-11-26" target="_blank" rel="noopener">Event page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="talk-card glass">
+        <div class="talk-photo"><img src="assets/talks/cloudyna-speaking.webp" alt="Vamsi Penmetsa speaking to the audience at Cloudyna Meetup Warszawa" loading="lazy"></div>
+        <div class="talk-info">
+          <span class="tag">Evening meetup</span>
+          <h3>How to adopt the agentic AI harness in regulated environments?</h3>
+          <div class="talk-meta">26 November 2026 &middot; evening<br>Cloudyna Meetup, Warszawa</div>
+          <p class="abstract">Agentic AI is easy to showcase in a demo but difficult to maintain in a regulated environment. This talk is a practical guide to implementing the harness layer: the governance, security, and operational control mechanisms that allow AI agents to operate where regulatory compliance is non-negotiable. Based on EPAM's experience implementing agentic AI at enterprise client scale, Vamsi covers the patterns that matter: security that doesn't kill the pace, compliance automation, and the path from experiment to enterprise-wide deployment. For engineers and architects who want agentic AI in production, not just a proof of concept.</p>
+          <a class="talk-link" href="https://www.cloudyna.net/events/meetup-warszawa-2026-11/" target="_blank" rel="noopener">Event page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <p class="two-day"><strong>Two talks in one day:</strong> WAWTech opening session and Cloudyna evening meetup.</p>
+  </section>
+
+  <section class="section reveal" id="gallery">
+    <div class="sec-head"><h2>On Stage</h2><span class="meta">Photos &amp; video &middot; WAWTech &middot; Cloudyna</span></div>
+    <div class="gallery" data-stagger>
+      <figure class="shot glass"><a href="assets/talks/wawtech-title-slide.webp" target="_blank" rel="noopener"><img src="assets/talks/wawtech-title-slide.webp" alt="Vamsi Penmetsa on stage at WAWTech 2026 in front of The Harness Layer title slide" loading="lazy"></a><figcaption>WAWTech 2026 &mdash; The Harness Layer</figcaption></figure>
+      <figure class="shot glass"><a href="assets/talks/wawtech-maker-checker.webp" target="_blank" rel="noopener"><img src="assets/talks/wawtech-maker-checker.webp" alt="Slide titled A different model for the maker and the checker, shown to a WAWTech audience wearing headsets" loading="lazy"></a><figcaption>A different model for the maker and the checker</figcaption></figure>
+      <figure class="shot glass"><a href="assets/talks/wawtech-llm-to-agentic.webp" target="_blank" rel="noopener"><img src="assets/talks/wawtech-llm-to-agentic.webp" alt="Slide titled From LLM to agentic AI: each step adds one thing, on the WAWTech stage" loading="lazy"></a><figcaption>From LLM to agentic AI: each step adds one thing</figcaption></figure>
+      <figure class="shot glass"><a href="assets/talks/cloudyna-room.webp" target="_blank" rel="noopener"><img src="assets/talks/cloudyna-room.webp" alt="Audience at the Cloudyna Meetup Warszawa watching the talk" loading="lazy"></a><figcaption>Cloudyna Meetup Warszawa &mdash; full room</figcaption></figure>
+      <figure class="shot glass"><a href="assets/talks/wawtech-qa-selfie.webp" target="_blank" rel="noopener"><img src="assets/talks/wawtech-qa-selfie.webp" alt="Vamsi Penmetsa with attendees at the Q&amp;A board after the WAWTech talk" loading="lazy"></a><figcaption>Q&amp;A with attendees after the talk</figcaption></figure>
+      <figure class="shot glass"><a href="assets/talks/wawtech-harness-layer.webp" target="_blank" rel="noopener"><img src="assets/talks/wawtech-harness-layer.webp" alt="Vamsi Penmetsa speaking beside The Harness Layer slide and WAWTech banner" loading="lazy"></a><figcaption>The Harness Layer on the Engineering stage</figcaption></figure>
+    </div>
+    <div class="videos" data-stagger>
+      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-on-stage.jpg" aria-label="Vertical video of Vamsi Penmetsa on stage at WAWTech 2026 beside The Harness Layer title slide"><source src="assets/talks/wawtech-video-on-stage.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>The Harness Layer on the Engineering stage</figcaption></figure>
+      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-stage-wide.jpg" aria-label="Vertical video of Vamsi Penmetsa speaking on the WAWTech Engineering stage"><source src="assets/talks/wawtech-video-stage-wide.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>On the Engineering stage</figcaption></figure>
+      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-in-the-hall.jpg" aria-label="Selfie video in the WAWTech Engineering stage hall with the audience"><source src="assets/talks/wawtech-video-in-the-hall.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>In the hall at WAWTech</figcaption></figure>
+      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/cloudyna-video-room.jpg" aria-label="Vertical video of the Cloudyna Meetup Warszawa room before the talk"><source src="assets/talks/cloudyna-video-room.mp4" type="video/mp4"></video><figcaption><b>Cloudyna Meetup</b>The room at the evening meetup</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section reveal" id="invite">
+    <div class="sec-head"><h2>Invite Me to Speak</h2><span class="meta">Warsaw, Poland</span></div>
+    <div class="invite" data-stagger>
+      <div class="invite-card glass"><h3>Topics</h3><ul><li>Agentic AI in regulated environments</li><li>The harness layer: governance, safety and operational controls for AI agents</li><li>From AI experiment to enterprise-scale deployment</li><li>Multi-model review: a different model for the maker and the checker</li><li>Observability and SRE for LLM platforms on Azure</li><li>Enterprise AI adoption: ambassadors, hackathons and culture</li></ul></div>
+      <div class="invite-card glass"><h3>Formats</h3><div class="fmt"><span>Keynote</span><span>Conference talk</span><span>Meetup session</span><span>Workshop</span><span>Panel</span><span>Internal tech talk</span></div>
+        <a class="btn btn-accent" href="mailto:vamsivarmapenmatsa@gmail.com?subject=Speaking%20invitation&amp;body=Event%3A%0ADate%3A%0ALocation%3A%0AAudience%20size%3A%0ATopic%20of%20interest%3A">Invite me to speak <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="bio-card glass"><div class="bio-head"><b>Short bio</b><button class="copy-bio" type="button" data-copy="bio-short">Copy</button></div><p id="bio-short">Vamsi Penmetsa is an AI Systems Architect at EPAM in Warsaw, specialising in agentic AI in regulated environments, AI platform governance, Azure, SRE/DevOps and LLM infrastructure. He opened the Engineering stage on Day 1 of WAWTech 2026, a conference with 3,000+ paid registrations, to an audience of 300+, and is an EPAM AI Ambassador and Microsoft Copilot Champion.</p></div>
+      <div class="bio-card glass"><div class="bio-head"><b>Long bio</b><button class="copy-bio" type="button" data-copy="bio-long">Copy</button></div><p id="bio-long">Vamsi Penmetsa is an AI Systems Architect at EPAM in Warsaw, specialising in agentic AI in regulated environments, AI platform governance, Azure, SRE/DevOps and LLM infrastructure. He opened the Engineering stage on Day 1 of WAWTech 2026, a conference with 3,000+ paid registrations, to an audience of 300+, and is an EPAM AI Ambassador and Microsoft Copilot Champion. He has conducted 200+ technical interviews across Azure, SRE, DevOps, Python and AWS, and organised the EPAM AI Hackathon 2025. Drawing on EPAM's work with enterprise clients, he speaks on what it takes to run AI agents where compliance is non-negotiable: guardrails that don't kill velocity, compliance automation, and the path from proof of concept to production.</p></div>
     </div>
   </section>
 
@@ -823,7 +898,7 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
         <div class="tl-row"><div class="logo-tile"><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="15" fill="#0078d4"/><text x="26" y="33" text-anchor="middle" fill="#fff" font-size="18" font-weight="700" font-family="system-ui">15+</text></svg></div><div><h3>Certifications</h3><div class="sub">Azure, AWS, GitHub &amp; AI</div></div><div class="date"><span class="d1"><span class="now">Active</span></span></div></div>
         <div class="tl-row"><div class="logo-tile"><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="15" fill="#ff5722"/><text x="26" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="system-ui">201+</text></svg></div><div><h3>Technical Interviews</h3><div class="sub">Azure, DevOps, SRE, AWS</div></div><div class="date"><span class="d1">Conducted</span></div></div>
         <div class="tl-row tl-champion"><div class="logo-tile"><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="15" fill="#6C3483"/><text x="26" y="33" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="system-ui">AI</text></svg></div><div><h3>EPAM AI Ambassador <span class="tag" style="background:rgba(191,90,242,.2);color:#bf5af2;box-shadow:none;border:1px solid rgba(191,90,242,.3)">Champion</span></h3><div class="sub">Microsoft Copilot Champion · AI Adoption Lead</div></div><div class="date"><span class="d1"><span class="now">Active</span></span></div></div>
-        <div class="tl-row tl-champion" style="background:linear-gradient(135deg,rgba(13,31,47,.8),rgba(45,212,191,.12));box-shadow:inset 0 0 0 1px rgba(45,212,191,.25)"><div class="logo-tile" style="background:transparent;box-shadow:none"><img src="https://skillupwithlevelup.com/levelup-fy26/images/frontier-engineer-badge-icon.png" alt="Frontier Transformation Engineer TITAN" style="width:52px;height:52px;object-fit:contain;border-radius:0"></div><div><h3>Frontier Transformation Engineer <span class="tag" style="background:rgba(45,212,191,.15);color:#2dd4bf;box-shadow:none;border:1px solid rgba(45,212,191,.35)">TITAN</span></h3><div class="sub">Microsoft · AB-100 · AI-103 · GH-300 — All tracks completed</div></div><div class="date"><span class="d1"><span class="now">Active</span></span></div></div>
+        <a class="tl-row tl-champion tl-fte" href="https://www.credly.com/badges/19e499e2-183c-4906-ae64-a6fe1c39abbb" target="_blank" rel="noopener"><div class="logo-tile" style="background:transparent;box-shadow:none"><img src="https://skillupwithlevelup.com/levelup-fy26/images/frontier-engineer-badge-icon.png" alt="Frontier Transformation Engineer TITAN" style="width:52px;height:52px;object-fit:contain;border-radius:0"></div><div><h3>Frontier Transformation Engineer <span class="tag" style="background:rgba(45,212,191,.15);color:#2dd4bf;box-shadow:none;border:1px solid rgba(45,212,191,.35)">TITAN</span></h3><div class="sub">Microsoft · AB-100 · AI-103 · GH-300 — All tracks completed</div></div><div class="date"><span class="d1"><span class="now">Active</span></span></div></a>
         <div class="tl-row"><div class="logo-tile"><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="15" fill="#e67e22"/><text x="26" y="33" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="system-ui">Talk</text></svg></div><div><h3>Tech Speaker</h3><div class="sub">Azure User Group Poland #82</div></div><div class="date"><span class="d1">Apr 2026</span></div></div>
         <div class="tl-row"><div class="logo-tile"><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="15" fill="#2c3e50"/><text x="26" y="32" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="system-ui">6K</text></svg></div><div><h3>Newsletter Subscribers</h3><div class="sub">The Architect's Edge on LinkedIn</div></div><div class="date"><span class="d1">Growing</span></div></div>
       </div>
@@ -1023,12 +1098,21 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
     </div>
+    <a class="fte-feature glass" href="https://www.credly.com/badges/19e499e2-183c-4906-ae64-a6fe1c39abbb" target="_blank" rel="noopener" aria-label="Frontier Transformation Engineer badge on Credly">
+      <img src="https://skillupwithlevelup.com/levelup-fy26/images/frontier-engineer-badge-icon.png" alt="Frontier Transformation Engineer badge issued by Microsoft" width="104" height="104">
+      <div>
+        <span class="fte-tag">Microsoft &middot; TITAN</span>
+        <h3>Frontier Transformation Engineer</h3>
+        <p>Microsoft's badge for designing, building and deploying production-ready agentic AI on Copilot Studio, Microsoft Foundry and Fabric. Verified on Credly.</p>
+      </div>
+      <span class="btn">Verify on Credly <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
     <!-- Always-visible preview: top 4 most prestigious certs -->
-    <div class="certs-grid" data-stagger style="grid-template-columns:repeat(4,1fr)">
+    <div class="certs-grid" data-stagger>
       <a class="cert glass" href="https://learn.microsoft.com/api/credentials/share/en-gb/VamsiPenmetsa7/25D93904B41DCA95?sharingId=C12B7F6430996004" target="_blank" rel="noopener"><div class="top"><span class="badges"><img class="org-logo" src="https://images.credly.com/images/987adb7e-49be-4e24-b67e-55986bd3fe66/azure-solutions-architect-expert-600x600.png" alt=""></span><span class="year">Azure</span></div><h3>Solutions Architect Expert</h3><div class="org">AZ-305</div><span class="view">Verify <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       <a class="cert glass" href="https://learn.microsoft.com/api/credentials/share/en-gb/VamsiPenmetsa7/9A6A85340BFB87D5?sharingId=C12B7F6430996004" target="_blank" rel="noopener"><div class="top"><span class="badges"><img class="org-logo" src="https://images.credly.com/images/c3ab66f8-5d59-4afa-a6c2-0ba30a1989ca/CERT-Expert-DevOps-Engineer-600x600.png" alt=""></span><span class="year">Azure</span></div><h3>DevOps Engineer Expert</h3><div class="org">AZ-400</div><span class="view">Verify <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       <a class="cert glass" href="https://learn.microsoft.com/api/credentials/share/en-us/VamsiPenmetsa7/208E280E495F6DB9?sharingId=C12B7F6430996004" target="_blank" rel="noopener"><div class="top"><span class="badges"><img class="org-logo" src="https://learn.microsoft.com/media/learn/certification/badges/microsoft-certified-associate-badge.svg" alt="" style="background:#0078d4;padding:6px"></span><span class="year">Azure AI</span></div><h3>AI Apps &amp; Agents Developer Associate</h3><div class="org">AB-100</div><span class="view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-      <div class="cert cert-fte glass"><div class="top"><span class="badges"><img class="org-logo" src="https://skillupwithlevelup.com/levelup-fy26/images/frontier-engineer-badge-icon.png" alt="Frontier Transformation Engineer TITAN" style="background:transparent;box-shadow:none;padding:0;border-radius:4px"></span><span class="year">Microsoft</span></div><h3>Frontier Transformation Engineer</h3><div class="org">TITAN &mdash; All tracks</div><span class="view">Achieved <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      <a class="cert cert-fte glass" href="https://www.credly.com/badges/19e499e2-183c-4906-ae64-a6fe1c39abbb" target="_blank" rel="noopener"><div class="top"><span class="badges"><img class="org-logo" src="https://skillupwithlevelup.com/levelup-fy26/images/frontier-engineer-badge-icon.png" alt="Frontier Transformation Engineer TITAN" style="background:transparent;box-shadow:none;padding:0;border-radius:4px"></span><span class="year">Microsoft</span></div><h3>Frontier Transformation Engineer</h3><div class="org">TITAN &mdash; All tracks</div><span class="view">Achieved <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
     </div>
     <!-- Badge strip preview: quick-scan of remaining certs -->
     <div class="certs-preview" id="certs-strip" aria-hidden="false">
@@ -1088,67 +1172,6 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
         <div class="tech glass"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg" alt="GitLab"><span>GitLab CI/CD</span></div>
         <div class="tech glass"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code"><span>VS Code</span></div>
       </div>
-    </div>
-  </section>
-
-  <section class="section reveal" id="speaking">
-    <div class="sec-head"><h2>Speaking</h2><span class="meta">26 Nov 2026</span></div>
-    <div class="talk-stack" data-stagger>
-      <div class="talk-card glass">
-        <div class="talk-photo"><img src="assets/talks/wawtech-opening-stage.webp" alt="Vamsi Penmetsa presenting The Harness Layer on the WAWTech 2026 Engineering stage" loading="lazy"></div>
-        <div class="talk-info">
-          <span class="tag">Opening session &middot; Day 1</span>
-          <h3>The Harness Layer &mdash; Running AI Platforms in Regulated Environments</h3>
-          <div class="talk-meta">26 November 2026<br>WAWTech 2026, Warsaw<br>Opened the Engineering stage on Day 1</div>
-          <p class="abstract">Agentic AI is easy to demo and hard to run in a regulated environment. This session is a practical playbook for adopting the harness layer: the governance, safety, and operational controls that make AI agents viable where compliance is non-negotiable. Drawing from EPAM's work helping enterprise clients adopt agentic AI at scale, it covers guardrails that don't kill velocity, compliance automation, and the path from experiment to enterprise-scale deployment. For engineers and architects who want agentic AI in production, not just in a proof of concept.</p>
-          <div class="talk-stats wt-stats">
-            <div class="stat"><span class="num">3,000+</span><span class="label">Paid registrations</span></div>
-            <div class="stat"><span class="num">300+</span><span class="label">In my session</span></div>
-            <div class="stat"><span class="num">Day 1</span><span class="label">Stage opener</span></div>
-          </div>
-          <a class="talk-link" href="https://wawtech.io/2026/agenda?day=2026-11-26" target="_blank" rel="noopener">Event page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-      </div>
-      <div class="talk-card glass">
-        <div class="talk-photo"><img src="assets/talks/cloudyna-speaking.webp" alt="Vamsi Penmetsa speaking to the audience at Cloudyna Meetup Warszawa" loading="lazy"></div>
-        <div class="talk-info">
-          <span class="tag">Evening meetup</span>
-          <h3>How to adopt the agentic AI harness in regulated environments?</h3>
-          <div class="talk-meta">26 November 2026 &middot; evening<br>Cloudyna Meetup, Warszawa</div>
-          <p class="abstract">Agentic AI is easy to showcase in a demo but difficult to maintain in a regulated environment. This talk is a practical guide to implementing the harness layer: the governance, security, and operational control mechanisms that allow AI agents to operate where regulatory compliance is non-negotiable. Based on EPAM's experience implementing agentic AI at enterprise client scale, Vamsi covers the patterns that matter: security that doesn't kill the pace, compliance automation, and the path from experiment to enterprise-wide deployment. For engineers and architects who want agentic AI in production, not just a proof of concept.</p>
-          <a class="talk-link" href="https://www.cloudyna.net/events/meetup-warszawa-2026-11/" target="_blank" rel="noopener">Event page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-      </div>
-    </div>
-    <p class="two-day"><strong>Two talks in one day:</strong> WAWTech opening session and Cloudyna evening meetup.</p>
-  </section>
-
-  <section class="section reveal" id="gallery">
-    <div class="sec-head"><h2>On Stage</h2><span class="meta">Photos &amp; video &middot; WAWTech &middot; Cloudyna</span></div>
-    <div class="gallery" data-stagger>
-      <figure class="shot glass"><a href="assets/talks/wawtech-title-slide.webp" target="_blank" rel="noopener"><img src="assets/talks/wawtech-title-slide.webp" alt="Vamsi Penmetsa on stage at WAWTech 2026 in front of The Harness Layer title slide" loading="lazy"></a><figcaption>WAWTech 2026 &mdash; The Harness Layer</figcaption></figure>
-      <figure class="shot glass"><a href="assets/talks/wawtech-maker-checker.webp" target="_blank" rel="noopener"><img src="assets/talks/wawtech-maker-checker.webp" alt="Slide titled A different model for the maker and the checker, shown to a WAWTech audience wearing headsets" loading="lazy"></a><figcaption>A different model for the maker and the checker</figcaption></figure>
-      <figure class="shot glass"><a href="assets/talks/wawtech-llm-to-agentic.webp" target="_blank" rel="noopener"><img src="assets/talks/wawtech-llm-to-agentic.webp" alt="Slide titled From LLM to agentic AI: each step adds one thing, on the WAWTech stage" loading="lazy"></a><figcaption>From LLM to agentic AI: each step adds one thing</figcaption></figure>
-      <figure class="shot glass"><a href="assets/talks/cloudyna-room.webp" target="_blank" rel="noopener"><img src="assets/talks/cloudyna-room.webp" alt="Audience at the Cloudyna Meetup Warszawa watching the talk" loading="lazy"></a><figcaption>Cloudyna Meetup Warszawa &mdash; full room</figcaption></figure>
-      <figure class="shot glass"><a href="assets/talks/wawtech-qa-selfie.webp" target="_blank" rel="noopener"><img src="assets/talks/wawtech-qa-selfie.webp" alt="Vamsi Penmetsa with attendees at the Q&amp;A board after the WAWTech talk" loading="lazy"></a><figcaption>Q&amp;A with attendees after the talk</figcaption></figure>
-      <figure class="shot glass"><a href="assets/talks/wawtech-harness-layer.webp" target="_blank" rel="noopener"><img src="assets/talks/wawtech-harness-layer.webp" alt="Vamsi Penmetsa speaking beside The Harness Layer slide and WAWTech banner" loading="lazy"></a><figcaption>The Harness Layer on the Engineering stage</figcaption></figure>
-    </div>
-    <div class="videos" data-stagger>
-      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-on-stage.jpg" aria-label="Vertical video of Vamsi Penmetsa on stage at WAWTech 2026 beside The Harness Layer title slide"><source src="assets/talks/wawtech-video-on-stage.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>The Harness Layer on the Engineering stage</figcaption></figure>
-      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-stage-wide.jpg" aria-label="Vertical video of Vamsi Penmetsa speaking on the WAWTech Engineering stage"><source src="assets/talks/wawtech-video-stage-wide.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>On the Engineering stage</figcaption></figure>
-      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-in-the-hall.jpg" aria-label="Selfie video in the WAWTech Engineering stage hall with the audience"><source src="assets/talks/wawtech-video-in-the-hall.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>In the hall at WAWTech</figcaption></figure>
-      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/cloudyna-video-room.jpg" aria-label="Vertical video of the Cloudyna Meetup Warszawa room before the talk"><source src="assets/talks/cloudyna-video-room.mp4" type="video/mp4"></video><figcaption><b>Cloudyna Meetup</b>The room at the evening meetup</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="section reveal" id="invite">
-    <div class="sec-head"><h2>Invite Me to Speak</h2><span class="meta">Warsaw, Poland</span></div>
-    <div class="invite" data-stagger>
-      <div class="invite-card glass"><h3>Topics</h3><ul><li>Agentic AI in regulated environments</li><li>The harness layer: governance, safety and operational controls for AI agents</li><li>From AI experiment to enterprise-scale deployment</li><li>Multi-model review: a different model for the maker and the checker</li><li>Observability and SRE for LLM platforms on Azure</li><li>Enterprise AI adoption: ambassadors, hackathons and culture</li></ul></div>
-      <div class="invite-card glass"><h3>Formats</h3><div class="fmt"><span>Keynote</span><span>Conference talk</span><span>Meetup session</span><span>Workshop</span><span>Panel</span><span>Internal tech talk</span></div>
-        <a class="btn btn-accent" href="mailto:vamsivarmapenmatsa@gmail.com?subject=Speaking%20invitation&amp;body=Event%3A%0ADate%3A%0ALocation%3A%0AAudience%20size%3A%0ATopic%20of%20interest%3A">Invite me to speak <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      <div class="bio-card glass"><div class="bio-head"><b>Short bio</b><button class="copy-bio" type="button" data-copy="bio-short">Copy</button></div><p id="bio-short">Vamsi Penmetsa is an AI Systems Architect at EPAM in Warsaw, specialising in agentic AI in regulated environments, AI platform governance, Azure, SRE/DevOps and LLM infrastructure. He opened the Engineering stage on Day 1 of WAWTech 2026, a conference with 3,000+ paid registrations, to an audience of 300+, and is an EPAM AI Ambassador and Microsoft Copilot Champion.</p></div>
-      <div class="bio-card glass"><div class="bio-head"><b>Long bio</b><button class="copy-bio" type="button" data-copy="bio-long">Copy</button></div><p id="bio-long">Vamsi Penmetsa is an AI Systems Architect at EPAM in Warsaw, specialising in agentic AI in regulated environments, AI platform governance, Azure, SRE/DevOps and LLM infrastructure. He opened the Engineering stage on Day 1 of WAWTech 2026, a conference with 3,000+ paid registrations, to an audience of 300+, and is an EPAM AI Ambassador and Microsoft Copilot Champion. He has conducted 200+ technical interviews across Azure, SRE, DevOps, Python and AWS, and organised the EPAM AI Hackathon 2025. Drawing on EPAM's work with enterprise clients, he speaks on what it takes to run AI agents where compliance is non-negotiable: guardrails that don't kill velocity, compliance automation, and the path from proof of concept to production.</p></div>
     </div>
   </section>
 
