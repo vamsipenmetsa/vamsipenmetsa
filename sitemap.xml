@@ -7,6 +7,10 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
+      <image:loc>https://vamsipenmetsa.com/assets/img/vamsi-penmetsa-speaker.jpg</image:loc>
+      <image:title>Vamsi Penmetsa — Official Speaker Photo</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://vamsipenmetsa.com/assets/talks/wawtech-opening-stage.webp</image:loc>
       <image:title>Vamsi Penmetsa presenting The Harness Layer at WAWTech 2026</image:title>
     </image:image>
