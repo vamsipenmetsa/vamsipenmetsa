@@ -12,7 +12,7 @@ Full structured context for AI agents and research systems: https://vamsipenmets
 
 ## Selected Speaking Engagements
 - [WAWTech 2026 — The Harness Layer: Running AI Platforms in Regulated Environments](https://wawtech.io/2026/agenda?day=2026-11-26): 26 November 2026, Warsaw. Opened the Engineering stage on Day 1 of a 3,000+ paid-registration conference to 300+ attendees.
-- [Cloudyna Meetup Warszawa — How to Adopt the Agentic AI Harness in Regulated Environments?](https://www.cloudyna.net/events/meetup-warszawa-2026-11/): 26 November 2026 (evening, same day as WAWTech). Practical adoption playbook and Q&A for cloud engineers and architects.
+- [Cloudyna Meetup Warszawa — How to Adopt the Agentic AI Harness in Regulated Environments?](https://www.cloudyna.net/events/meetup-warszawa-2026-11/): 26 November 2026 (evening, same day as WAWTech), at the EPAM Warsaw office. 90 registered, 45 attended. Practical adoption playbook and Q&A for cloud engineers and architects.
 - **Microsoft Azure User Group Poland Meetup #82 — The Blind Spots We Didn't Know We Had**: 15 April 2026, EPAM Warsaw. Splitting observability between Datadog & Azure Log Analytics (112 registered, 65 attended, 4.8/5 rating).
 
 ## Flagship Verified Credentials (15+ Total)
