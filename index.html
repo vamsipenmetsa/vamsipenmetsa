@@ -821,6 +821,26 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
 .vid figcaption b{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);font-weight:500;margin-bottom:2px}
 @media(max-width:960px){.videos{grid-template-columns:repeat(2,1fr)}.invite-facts{grid-template-columns:1fr}}
 @media(max-width:480px){.videos{grid-template-columns:1fr}.site-footer{justify-content:center;text-align:center}}
+.albums{display:grid;gap:14px;margin-top:20px}
+.album{--r:var(--radius-lg);overflow:hidden}
+.album-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(12px,2vw,20px);width:100%;padding:12px;text-align:left;cursor:pointer;color:inherit}
+.album-cover{display:block;width:clamp(72px,12vw,108px);aspect-ratio:4/3;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--glass-edge-2)}
+.album-cover img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-spring)}
+.album-head:hover .album-cover img{transform:scale(1.06)}
+.album-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.album-title{font-family:var(--font-display);font-size:clamp(17px,2.2vw,22px);font-weight:650;letter-spacing:-.02em;line-height:1.2}
+.album-meta{font-family:var(--font-mono);font-size:12px;color:var(--fg-3);letter-spacing:.04em}
+.album-cta{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:12.5px;color:var(--fg-2);padding:8px 12px;border-radius:999px;white-space:nowrap}
+.album-head:hover .album-cta{color:var(--fg);background:var(--glass-strong)}
+.album-cta .chev{width:14px;height:14px;transition:transform .4s var(--ease-spring)}
+.album-head[aria-expanded="true"] .album-cta .chev{transform:rotate(180deg)}
+.album-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease-spring)}
+.album-body.open{grid-template-rows:1fr}
+.album-inner{overflow:hidden;min-height:0}
+.album-body .gallery{padding:4px 12px 14px}
+.album-body:not(.open) .shot-trigger{visibility:hidden}
+@media(max-width:600px){.album-cta span.txt{display:none}.album-head{grid-template-columns:auto 1fr auto}}
+@media(prefers-reduced-motion:reduce){.album-body{transition:none}}
 @media(max-width:960px){.gallery{grid-template-columns:repeat(2,1fr)}.invite{grid-template-columns:1fr}}
 @media(max-width:600px){.gallery{grid-template-columns:1fr}}
 </style>
@@ -999,20 +1019,52 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
   </section>
 
   <section class="section reveal" id="gallery">
-    <div class="sec-head"><h2>On Stage</h2><span class="meta">Photos &amp; video &middot; Click any photo to expand</span></div>
-    <div class="gallery" data-stagger>
-      <figure class="shot glass"><button class="shot-trigger" type="button" data-lb-src="assets/talks/wawtech-title-slide.webp" data-lb-cap="WAWTech 2026 — The Harness Layer (Opening Session)"><img src="assets/talks/wawtech-title-slide.webp" alt="Vamsi Penmetsa on stage at WAWTech 2026 in front of The Harness Layer title slide" loading="lazy" decoding="async"></button><figcaption>WAWTech 2026 &mdash; The Harness Layer</figcaption></figure>
-      <figure class="shot glass"><button class="shot-trigger" type="button" data-lb-src="assets/talks/wawtech-maker-checker.webp" data-lb-cap="Multi-model review: A different model for the maker and the checker"><img src="assets/talks/wawtech-maker-checker.webp" alt="Slide titled A different model for the maker and the checker, shown to a WAWTech audience wearing headsets" loading="lazy" decoding="async"></button><figcaption>A different model for the maker and the checker</figcaption></figure>
-      <figure class="shot glass"><button class="shot-trigger" type="button" data-lb-src="assets/talks/wawtech-llm-to-agentic.webp" data-lb-cap="From LLM to agentic AI: each architectural step adds one capability"><img src="assets/talks/wawtech-llm-to-agentic.webp" alt="Slide titled From LLM to agentic AI: each step adds one thing, on the WAWTech stage" loading="lazy" decoding="async"></button><figcaption>From LLM to agentic AI: each step adds one thing</figcaption></figure>
-      <figure class="shot glass"><button class="shot-trigger" type="button" data-lb-src="assets/talks/cloudyna-room.webp" data-lb-cap="Cloudyna Meetup Warszawa — full room on the same evening as WAWTech"><img src="assets/talks/cloudyna-room.webp" alt="Audience at the Cloudyna Meetup Warszawa watching the talk" loading="lazy" decoding="async"></button><figcaption>Cloudyna Meetup Warszawa &mdash; full room</figcaption></figure>
-      <figure class="shot glass"><button class="shot-trigger" type="button" data-lb-src="assets/talks/wawtech-qa-selfie.webp" data-lb-cap="Post-session Q&A with attendees at the WAWTech speaker board"><img src="assets/talks/wawtech-qa-selfie.webp" alt="Vamsi Penmetsa with attendees at the Q&amp;A board after the WAWTech talk" loading="lazy" decoding="async"></button><figcaption>Q&amp;A with attendees after the talk</figcaption></figure>
-      <figure class="shot glass"><button class="shot-trigger" type="button" data-lb-src="assets/talks/wawtech-harness-layer.webp" data-lb-cap="The Harness Layer on the WAWTech 2026 Engineering stage"><img src="assets/talks/wawtech-harness-layer.webp" alt="Vamsi Penmetsa speaking beside The Harness Layer slide and WAWTech banner" loading="lazy" decoding="async"></button><figcaption>The Harness Layer on the Engineering stage</figcaption></figure>
-    </div>
+    <div class="sec-head"><h2>On Stage</h2><span class="meta">Video &middot; Photo albums by talk</span></div>
     <div class="videos" data-stagger>
       <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-on-stage.jpg" aria-label="Vertical video of Vamsi Penmetsa on stage at WAWTech 2026 beside The Harness Layer title slide"><source src="assets/talks/wawtech-video-on-stage.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>The Harness Layer on the Engineering stage</figcaption></figure>
       <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-stage-wide.jpg" aria-label="Vertical video of Vamsi Penmetsa speaking on the WAWTech Engineering stage"><source src="assets/talks/wawtech-video-stage-wide.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>On the Engineering stage</figcaption></figure>
       <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-in-the-hall.jpg" aria-label="Selfie video in the WAWTech Engineering stage hall with the audience"><source src="assets/talks/wawtech-video-in-the-hall.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>In the hall at WAWTech</figcaption></figure>
       <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/cloudyna-video-room.jpg" aria-label="Vertical video of the Cloudyna Meetup Warszawa room before the talk"><source src="assets/talks/cloudyna-video-room.mp4" type="video/mp4"></video><figcaption><b>Cloudyna Meetup</b>The room at the evening meetup</figcaption></figure>
+    </div>
+    <div class="albums">
+      <article class="album glass" id="album-wawtech">
+        <button class="album-head" type="button" aria-expanded="false" aria-controls="album-wawtech-body">
+          <span class="album-cover"><img src="assets/talks/wawtech-opening-stage.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="album-info">
+            <span class="album-title">WAWTech 2026 &mdash; The Harness Layer</span>
+            <span class="album-meta">26 Nov 2026 &middot; Warsaw &middot; <span class="album-n"><span class="album-count">5</span> photos</span></span>
+          </span>
+          <span class="album-cta"><span class="txt">Open album</span> <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="album-body" id="album-wawtech-body" aria-hidden="true">
+          <div class="album-inner">
+            <div class="gallery">
+        <figure class="shot glass"><button class="shot-trigger" type="button" data-lb-src="assets/talks/wawtech-title-slide.webp" data-lb-cap="WAWTech 2026 — The Harness Layer (Opening Session)"><img src="assets/talks/wawtech-title-slide.webp" alt="Vamsi Penmetsa on stage at WAWTech 2026 in front of The Harness Layer title slide" loading="lazy" decoding="async"></button><figcaption>WAWTech 2026 &mdash; The Harness Layer</figcaption></figure>
+        <figure class="shot glass"><button class="shot-trigger" type="button" data-lb-src="assets/talks/wawtech-maker-checker.webp" data-lb-cap="Multi-model review: A different model for the maker and the checker"><img src="assets/talks/wawtech-maker-checker.webp" alt="Slide titled A different model for the maker and the checker, shown to a WAWTech audience wearing headsets" loading="lazy" decoding="async"></button><figcaption>A different model for the maker and the checker</figcaption></figure>
+        <figure class="shot glass"><button class="shot-trigger" type="button" data-lb-src="assets/talks/wawtech-llm-to-agentic.webp" data-lb-cap="From LLM to agentic AI: each architectural step adds one capability"><img src="assets/talks/wawtech-llm-to-agentic.webp" alt="Slide titled From LLM to agentic AI: each step adds one thing, on the WAWTech stage" loading="lazy" decoding="async"></button><figcaption>From LLM to agentic AI: each step adds one thing</figcaption></figure>
+        <figure class="shot glass"><button class="shot-trigger" type="button" data-lb-src="assets/talks/wawtech-harness-layer.webp" data-lb-cap="The Harness Layer on the WAWTech 2026 Engineering stage"><img src="assets/talks/wawtech-harness-layer.webp" alt="Vamsi Penmetsa speaking beside The Harness Layer slide and WAWTech banner" loading="lazy" decoding="async"></button><figcaption>The Harness Layer on the Engineering stage</figcaption></figure>
+        <figure class="shot glass"><button class="shot-trigger" type="button" data-lb-src="assets/talks/wawtech-qa-selfie.webp" data-lb-cap="Post-session Q&A with attendees at the WAWTech speaker board"><img src="assets/talks/wawtech-qa-selfie.webp" alt="Vamsi Penmetsa with attendees at the Q&amp;A board after the WAWTech talk" loading="lazy" decoding="async"></button><figcaption>Q&amp;A with attendees after the talk</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="album glass" id="album-cloudyna">
+        <button class="album-head" type="button" aria-expanded="false" aria-controls="album-cloudyna-body">
+          <span class="album-cover"><img src="assets/talks/cloudyna-speaking.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="album-info">
+            <span class="album-title">Cloudyna Meetup Warszawa</span>
+            <span class="album-meta">26 Nov 2026 &middot; Evening &middot; <span class="album-n"><span class="album-count">1</span> photo</span></span>
+          </span>
+          <span class="album-cta"><span class="txt">Open album</span> <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="album-body" id="album-cloudyna-body" aria-hidden="true">
+          <div class="album-inner">
+            <div class="gallery">
+        <figure class="shot glass"><button class="shot-trigger" type="button" data-lb-src="assets/talks/cloudyna-room.webp" data-lb-cap="Cloudyna Meetup Warszawa — full room on the same evening as WAWTech"><img src="assets/talks/cloudyna-room.webp" alt="Audience at the Cloudyna Meetup Warszawa watching the talk" loading="lazy" decoding="async"></button><figcaption>Cloudyna Meetup Warszawa &mdash; full room</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1838,11 +1890,30 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
     });
   });
 
-  /* gallery lightbox */
+  /* photo albums */
+  (function(){
+    var albums=Array.prototype.slice.call(document.querySelectorAll(".album"));
+    albums.forEach(function(al){
+      var head=al.querySelector(".album-head"),body=al.querySelector(".album-body");
+      var n=al.querySelectorAll(".shot-trigger").length,c=al.querySelector(".album-count");
+      if(c){c.textContent=n;c.parentNode.lastChild.textContent=n===1?" photo":" photos"}
+      var lab=head.querySelector(".txt");
+      function set(open){
+        head.setAttribute("aria-expanded",open?"true":"false");
+        body.classList.toggle("open",open);
+        body.setAttribute("aria-hidden",open?"false":"true");
+        if(lab)lab.textContent=open?"Close album":"Open album";
+      }
+      head.addEventListener("click",function(){set(head.getAttribute("aria-expanded")!=="true")});
+    });
+  })();
+
+  /* gallery lightbox (steps within the album that was opened) */
   (function(){
     var lb=document.getElementById("lightbox");if(!lb)return;
-    var triggers=Array.prototype.slice.call(document.querySelectorAll(".shot-trigger"));
-    if(!triggers.length)return;
+    var all=Array.prototype.slice.call(document.querySelectorAll(".shot-trigger"));
+    if(!all.length)return;
+    var triggers=all;
     var img=document.getElementById("lb-img"),cap=document.getElementById("lb-cap");
     var prev=document.getElementById("lb-prev"),next=document.getElementById("lb-next"),closeBtn=document.getElementById("lb-close");
     var idx=0,lastFocus=null;
@@ -1853,9 +1924,11 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
       img.alt=t.querySelector("img")?t.querySelector("img").alt:"";
       cap.textContent=t.getAttribute("data-lb-cap")||"";
     }
-    function open(i){
+    function open(t){
+      var al=t.closest(".album");
+      triggers=al?Array.prototype.slice.call(al.querySelectorAll(".shot-trigger")):all;
       lastFocus=document.activeElement;
-      show(i);
+      show(triggers.indexOf(t));
       lb.classList.add("open");
       lb.setAttribute("aria-hidden","false");
       closeBtn.focus();
@@ -1865,7 +1938,7 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
       lb.setAttribute("aria-hidden","true");
       if(lastFocus&&lastFocus.focus)lastFocus.focus();
     }
-    triggers.forEach(function(t,i){t.addEventListener("click",function(){open(i)})});
+    all.forEach(function(t){t.addEventListener("click",function(){open(t)})});
     prev.addEventListener("click",function(){show(idx-1)});
     next.addEventListener("click",function(){show(idx+1)});
     closeBtn.addEventListener("click",close);
