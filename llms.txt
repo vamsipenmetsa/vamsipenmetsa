@@ -4,6 +4,9 @@
 
 Full structured context for AI agents and research systems: https://vamsipenmetsa.com/llms-full.txt
 
+## Free Playbook (Featured)
+- [Agentic AI Patterns — The Claude Code Playbook](https://vamsipenmetsa.com/agentic-ai-patterns/): free 50-page field guide (26 diagrams, 650+ downloads) to building AI agents with Claude Code — the agent loop in 25 lines and stop_reason handling, tool design, five workflow patterns, subagents and handoffs, guardrails, context and prompt caching, MCP, hooks, headless CI, and 40 Claude Certified Architect – Foundations practice questions. Download (pay what you want, $0 minimum): https://vamsipenmetsa.gumroad.com/l/claude
+
 ## Core Positioning
 - **Role:** AI Systems Architect & AI Adoption Lead at EPAM Systems (Warsaw, Poland)
 - **Specialty:** Production agentic AI architectures, deterministic governance harnesses, multi-model maker-checker verification, and ML/LLM platforms for regulated financial services
@@ -24,16 +27,26 @@ Full structured context for AI agents and research systems: https://vamsipenmets
 - [GitHub Copilot Certified (GH-300)](https://learn.microsoft.com/api/credentials/share/en-gb/VamsiPenmetsa7/287336BFD482D840?sharingId=C12B7F6430996004)
 - [AWS Certified AI Practitioner (AWS-AIF)](https://cp.certmetrics.com/amazon/en/public/verify/credential/b6a32f65459e4763a6ae0c9067be7ef0)
 
-## Guides, Playbooks & Newsletters
-- [Agentic AI Patterns — The Claude Code Playbook (Free)](https://vamsipenmetsa.gumroad.com/l/claude)
-- [Read the Plan — Terraform Visual Guide](https://vamsipenmetsa.gumroad.com/l/terraform)
-- [Who Owns This Code? — GitHub Copilot Visual Guide](https://vamsipenmetsa.gumroad.com/l/ghcp)
-- [After kubectl apply — Kubernetes Visual Guide](https://vamsipenmetsa.gumroad.com/l/kube)
+## Books — The Interviewer's Series (Gumroad)
+- [Agentic AI Patterns — The Claude Code Playbook](https://vamsipenmetsa.com/agentic-ai-patterns/) — Free (650+ downloads)
+- [Draw Me the Agent Loop — The Claude Code Visual Bible](https://vamsipenmetsa.gumroad.com/l/claudecode) — $12
+- [The $847 Afternoon — Cut AI Agent & LLM API Costs by 60%](https://vamsipenmetsa.gumroad.com/l/agents) — $10
+- [30 Days of Claude Code — The Visual Cheatsheets](https://vamsipenmetsa.gumroad.com/l/claudesheets) — $6.99+
+- [The Claude Code Shelf — 4-Book Bundle](https://vamsipenmetsa.gumroad.com/l/ClaudeBundle) — $25.99+
+- [The Azure Questions I Ask — Azure Interview Prep & AZ-104 Study Guide](https://vamsipenmetsa.gumroad.com/l/azure) — $10
+- [The Cloud Nobody Explained to You — AWS, Azure & Google Cloud Visual Guide](https://vamsipenmetsa.gumroad.com/l/cloud) — $10
+- [Who Owns This Code? — GitHub Copilot Visual Guide & GH-300 Study Guide 2026](https://vamsipenmetsa.gumroad.com/l/ghcp) — $5
+- [After kubectl apply — Kubernetes Visual Guide & CKA Study Guide 2026](https://vamsipenmetsa.gumroad.com/l/kube) — $5
+- [Read the Plan — Terraform Visual Guide & Terraform Associate 004 Study Guide](https://vamsipenmetsa.gumroad.com/l/terraform) — $5+
+- [From Tester to Lead — DevOps Career Bundle](https://vamsipenmetsa.gumroad.com/l/devops) — $5.49+
+
+## Newsletters
 - [The Architect's Edge (LinkedIn Newsletter, 6K+ subscribers)](https://linkedin.com/build-relation/newsletter-follow?entityUrn=7460975088108978176)
 - [Broken Pipeline (Substack)](https://brokenpipeline.substack.com/subscribe)
 
 ## Speaking & Contact
 - Website: https://vamsipenmetsa.com/
+- All links: https://vamsipenmetsa.com/links/
 - Full AI-readable dossier: https://vamsipenmetsa.com/llms-full.txt
 - Invite to speak: mailto:vamsivarmapenmatsa@gmail.com?subject=Speaking%20invitation
 - Book 1:1 advisory / mentoring: https://topmate.io/vamsipenmetsa

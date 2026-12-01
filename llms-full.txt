@@ -89,11 +89,28 @@ Vamsi Penmetsa is an AI Systems Architect at EPAM Systems in Warsaw, specializin
 - **#30DaysOfClaude Series (May–June 2026):** Authored 30 deep-dive technical articles on Claude agent architecture, tool use, subagents, deterministic Agent SDK hooks, MCP configuration, context engineering, confidence calibration, and CI/CD integration (6× community recognition badges).
 - **Technical Interviewer (200+ Interviews):** Global Technical Interview Service Contributor L2 across Azure, SRE, DevOps, Python, and AWS.
 
-## Published Guides & Newsletters
-- **Agentic AI Patterns — The Claude Code Playbook** (Free): https://vamsipenmetsa.gumroad.com/l/claude
-- **Read the Plan — Terraform Visual Guide** ($10): https://vamsipenmetsa.gumroad.com/l/terraform
-- **Who Owns This Code? — GitHub Copilot Visual Guide** ($10): https://vamsipenmetsa.gumroad.com/l/ghcp
-- **After kubectl apply — Kubernetes Visual Guide** ($10): https://vamsipenmetsa.gumroad.com/l/kube
+## Free Playbook: Agentic AI Patterns — The Claude Code Playbook
+- **Landing page:** https://vamsipenmetsa.com/agentic-ai-patterns/
+- **Download (Gumroad, pay what you want, $0 minimum):** https://vamsipenmetsa.gumroad.com/l/claude
+- **Format:** 50-page visual PDF, 26 diagrams, instant download; 650+ downloads (651 on Gumroad as of 1 December 2026); facts checked against Anthropic's docs, October 2026
+- **Summary:** A free field guide to building AI agents with Claude Code: the agent loop, tool design, multi-agent patterns, MCP, and Claude Certified Architect exam prep.
+- **What's inside:** the agent loop in 25 lines and what code must do with every stop_reason; how to describe a tool so the model picks it right; five workflow patterns and when a plain workflow beats an agent; subagents, handoffs and escalation; guardrails (prompts ask, code enforces); context, prompt caching, retries and evals; Claude Code (CLAUDE.md, permissions, skills, subagents, hooks, MCP, headless CI); Claude Certified Architect – Foundations format, domains and 40 practice questions.
+- **Note:** Practice questions are the author's own, not real exam items. Not affiliated with Anthropic.
+
+## Books — The Interviewer's Series (Gumroad)
+- **Agentic AI Patterns — The Claude Code Playbook** (Free, 650+ downloads): https://vamsipenmetsa.com/agentic-ai-patterns/
+- **Draw Me the Agent Loop — The Claude Code Visual Bible** ($12): https://vamsipenmetsa.gumroad.com/l/claudecode
+- **The $847 Afternoon — Cut AI Agent & LLM API Costs by 60% (7 production patterns)** ($10): https://vamsipenmetsa.gumroad.com/l/agents
+- **30 Days of Claude Code — The Visual Cheatsheets (60 pages)** ($6.99+): https://vamsipenmetsa.gumroad.com/l/claudesheets
+- **The Claude Code Shelf — 4-Book Bundle** ($25.99+): https://vamsipenmetsa.gumroad.com/l/ClaudeBundle
+- **The Azure Questions I Ask — Azure Interview Prep & AZ-104 Study Guide (37 diagrams)** ($10): https://vamsipenmetsa.gumroad.com/l/azure
+- **The Cloud Nobody Explained to You — AWS, Azure & Google Cloud Visual Guide (60 diagrams)** ($10): https://vamsipenmetsa.gumroad.com/l/cloud
+- **Who Owns This Code? — GitHub Copilot Visual Guide & GH-300 Study Guide 2026 (40 practice questions)** ($5): https://vamsipenmetsa.gumroad.com/l/ghcp
+- **After kubectl apply — Kubernetes Visual Guide & CKA Study Guide 2026 (54 practice tasks)** ($5): https://vamsipenmetsa.gumroad.com/l/kube
+- **Read the Plan — Terraform Visual Guide & Terraform Associate 004 Study Guide (40 practice questions)** ($5+): https://vamsipenmetsa.gumroad.com/l/terraform
+- **From Tester to Lead — DevOps Career Bundle (300+ slides, LinkedIn recruiter playbook, GitHub Copilot guide)** ($5.49+): https://vamsipenmetsa.gumroad.com/l/devops
+
+## Newsletters
 - **The Architect's Edge** (LinkedIn Newsletter, 6,000+ subscribers): https://linkedin.com/build-relation/newsletter-follow?entityUrn=7460975088108978176
 - **Broken Pipeline** (Substack Newsletter): https://brokenpipeline.substack.com/subscribe
 
@@ -105,6 +122,8 @@ Vamsi Penmetsa is an AI Systems Architect at EPAM Systems in Warsaw, specializin
 
 ## Official Links
 - Website: https://vamsipenmetsa.com/
+- All links: https://vamsipenmetsa.com/links/
+- Free playbook: https://vamsipenmetsa.com/agentic-ai-patterns/
 - LinkedIn: https://www.linkedin.com/in/vamsipenmetsa
 - GitHub: https://github.com/vamsipenmetsa
 - Medium: https://medium.com/@vamsipenmetsa

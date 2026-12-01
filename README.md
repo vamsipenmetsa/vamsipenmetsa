@@ -209,12 +209,15 @@ I'm a **Lead DevOps & Platform Engineer** building **ML/LLM platforms at enterpr
 
 ---
 
-## Free Resources
+## Free Playbook
 
-I believe in giving back to the community. Grab these for free!
+**[Agentic AI Patterns — The Claude Code Playbook](https://vamsipenmetsa.com/agentic-ai-patterns/)** — a free 50-page field guide (26 diagrams, **650+ downloads**): the agent loop in 25 lines, tool design, five workflow patterns, multi-agent systems, MCP, hooks and 40 Claude Certified Architect practice questions.
 
-- [**GitHub Copilot Visual Guide**](https://vamsipenmetsa.gumroad.com/l/ryfhqh) — Master AI-powered coding with prompting strategies
-- [**Kubernetes Cheat Sheet**](https://vamsipenmetsa.gumroad.com/l/knioda) — Complete K8s reference from basics to advanced
+<a href="https://vamsipenmetsa.gumroad.com/l/claude?utm_source=github&utm_medium=profile-readme&utm_campaign=free-playbook">
+  <img src="https://img.shields.io/badge/Get%20it%20free-Agentic%20AI%20Patterns-E2704F?style=for-the-badge&logo=gumroad&logoColor=white" alt="Get Agentic AI Patterns free"/>
+</a>
+
+More from **The Interviewer's Series**: [Draw Me the Agent Loop](https://vamsipenmetsa.gumroad.com/l/claudecode) · [The $847 Afternoon](https://vamsipenmetsa.gumroad.com/l/agents) · [30 Days of Claude Code](https://vamsipenmetsa.gumroad.com/l/claudesheets) · [GitHub Copilot & GH-300](https://vamsipenmetsa.gumroad.com/l/ghcp) · [Kubernetes & CKA](https://vamsipenmetsa.gumroad.com/l/kube) · [all 11 books](https://vamsipenmetsa.com/#products)
 
 ---
 

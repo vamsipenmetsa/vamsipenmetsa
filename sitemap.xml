@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vamsipenmetsa.com/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -24,15 +24,39 @@
     </image:image>
   </url>
   <url>
-    <loc>https://vamsipenmetsa.com/llms.txt</loc>
-    <lastmod>2026-11-29</lastmod>
+    <loc>https://vamsipenmetsa.com/agentic-ai-patterns/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://vamsipenmetsa.com/assets/img/books/agentic-ai-patterns-600.webp</image:loc>
+      <image:title>Agentic AI Patterns — The Claude Code Playbook (free eBook cover)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vamsipenmetsa.com/assets/img/books/agentic-ai-patterns-loop.webp</image:loc>
+      <image:title>The agent loop diagram from Agentic AI Patterns</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vamsipenmetsa.com/assets/img/books/agentic-ai-patterns-guardrails.webp</image:loc>
+      <image:title>Guardrails and human-in-the-loop chapter from Agentic AI Patterns</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vamsipenmetsa.com/links/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vamsipenmetsa.com/llms.txt</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://vamsipenmetsa.com/llms-full.txt</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
 </urlset>
