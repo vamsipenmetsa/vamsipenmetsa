@@ -1246,6 +1246,50 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
 @media(max-width:640px){.fb-slider{padding:0}.fb-card{flex-basis:88%}.fb-nav{top:auto;bottom:-52px;transform:none;width:38px;height:38px}.fb-prev{left:calc(50% - 90px)}.fb-next{right:calc(50% - 90px)}.fb-dots{margin-top:16px;min-height:38px;align-items:center}.fb-tab{padding:8px 13px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.fb-track{scroll-behavior:auto}}
 
+
+/* ---- media glare: soft diagonal sheen, hairline edge, gentle vignette ---- */
+.media-frame,.talk-photo,.shot-trigger,.album-cover{position:relative;isolation:isolate}
+.media-frame{display:block;border-radius:inherit;overflow:hidden}
+.media-frame::before,.media-frame::after,
+.talk-photo::before,.talk-photo::after,
+.shot-trigger::before,.shot-trigger::after,
+.album-cover::before,.album-cover::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+/* vignette + sheen (always on) */
+.media-frame::before,.talk-photo::before,.shot-trigger::before,.album-cover::before{
+  z-index:2;
+  background:
+    linear-gradient(118deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 18%,rgba(255,255,255,0) 38%),
+    radial-gradient(130% 90% at 50% 38%,rgba(0,0,0,0) 58%,rgba(0,0,0,.28) 100%);
+  mix-blend-mode:soft-light;
+  opacity:.95;
+}
+/* hairline lit edge */
+.media-frame::after,.talk-photo::after,.shot-trigger::after,.album-cover::after{
+  z-index:3;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.38);
+}
+/* keep native video controls reachable above the glare */
+.media-frame video{position:relative;z-index:1}
+.media-frame::before,.media-frame::after{bottom:46px}
+/* sweep of light on hover (desktop only): lives in the sheen layer so the lit edge stays */
+@media(hover:hover) and (pointer:fine){
+  .talk-photo::before,.shot-trigger::before,.media-frame::before{
+    background:
+      linear-gradient(105deg,transparent 35%,rgba(255,255,255,.26) 48%,rgba(255,255,255,0) 60%) no-repeat 130% 0/260% 100%,
+      linear-gradient(118deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 18%,rgba(255,255,255,0) 38%),
+      radial-gradient(130% 90% at 50% 38%,rgba(0,0,0,0) 58%,rgba(0,0,0,.28) 100%);
+    transition:background-position .9s var(--ease-spring);
+  }
+  .talk-photo:hover::before,.shot-trigger:hover::before,.media-frame:hover::before{background-position:-30% 0,0 0,0 0}
+}
+:root[data-theme="light"] .media-frame::before,
+:root[data-theme="light"] .talk-photo::before,
+:root[data-theme="light"] .shot-trigger::before,
+:root[data-theme="light"] .album-cover::before{opacity:.8}
+@media(prefers-reduced-motion:reduce){
+  .talk-photo::before,.shot-trigger::before,.media-frame::before{transition:none!important}
+}
+
 /* ---- brand hierarchy / compact mobile ---- */
 .abs{margin:0 0 16px}
 .abs summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--accent)}
@@ -1580,10 +1624,10 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
     <div class="sec-head"><h2>On Stage</h2><span class="meta">Video &middot; Photo albums by talk</span></div>
     <div class="vid-head"><h3>Short clips</h3><span>Swipe &rarr;</span></div>
     <div class="videos" data-stagger>
-      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-on-stage.webp" aria-label="Vertical video of Vamsi Penmetsa on stage at WAWTech 2026 beside The Harness Layer title slide"><source src="assets/talks/wawtech-video-on-stage.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>The Harness Layer on the Engineering stage</figcaption></figure>
-      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-stage-wide.webp" aria-label="Vertical video of Vamsi Penmetsa speaking on the WAWTech Engineering stage"><source src="assets/talks/wawtech-video-stage-wide.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>On the Engineering stage</figcaption></figure>
-      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-in-the-hall.webp" aria-label="Selfie video in the WAWTech Engineering stage hall with the audience"><source src="assets/talks/wawtech-video-in-the-hall.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>In the hall at WAWTech</figcaption></figure>
-      <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/cloudyna-video-room.webp" aria-label="Vertical video of the Cloudyna Meetup Warszawa room before the talk"><source src="assets/talks/cloudyna-video-room.mp4" type="video/mp4"></video><figcaption><b>Cloudyna Meetup</b>The room at the evening meetup</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-on-stage.webp" aria-label="Vertical video of Vamsi Penmetsa on stage at WAWTech 2026 beside The Harness Layer title slide"><source src="assets/talks/wawtech-video-on-stage.mp4" type="video/mp4"></video></div><figcaption><b>WAWTech 2026</b>The Harness Layer on the Engineering stage</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-stage-wide.webp" aria-label="Vertical video of Vamsi Penmetsa speaking on the WAWTech Engineering stage"><source src="assets/talks/wawtech-video-stage-wide.mp4" type="video/mp4"></video></div><figcaption><b>WAWTech 2026</b>On the Engineering stage</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-in-the-hall.webp" aria-label="Selfie video in the WAWTech Engineering stage hall with the audience"><source src="assets/talks/wawtech-video-in-the-hall.mp4" type="video/mp4"></video></div><figcaption><b>WAWTech 2026</b>In the hall at WAWTech</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/cloudyna-video-room.webp" aria-label="Vertical video of the Cloudyna Meetup Warszawa room before the talk"><source src="assets/talks/cloudyna-video-room.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>The room at the evening meetup</figcaption></figure>
     </div>
     <div class="albums">
       <article class="album glass" id="album-wawtech">
