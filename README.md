@@ -19,8 +19,8 @@
     <a href="https://topmate.io/vamsipenmetsa" target="_blank">
       <img src="https://img.shields.io/badge/Topmate-Book%20Session-FF5722?style=for-the-badge&logo=google-meet&logoColor=white" alt="Topmate"/>
     </a>
-    <a href="https://vamsipenmetsa.github.io/portfolio/" target="_blank">
-      <img src="https://img.shields.io/badge/Portfolio-2C3E50?style=for-the-badge&logo=react&logoColor=white" alt="Portfolio"/>
+    <a href="https://vamsipenmetsa.com/" target="_blank">
+      <img src="https://img.shields.io/badge/Website-vamsipenmetsa.com-000000?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website — vamsipenmetsa.com"/>
     </a>
     <a href="mailto:vamsivarmapenmatsa@gmail.com">
       <img src="https://img.shields.io/badge/Email-Contact%20Me-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
@@ -220,8 +220,8 @@ I believe in giving back to the community. Grab these for free!
 
 <div align="center">
   <br>
-  <a href="https://vamsipenmetsa.github.io/portfolio/">
-    <img src="https://img.shields.io/badge/Visit%20My%20Portfolio-2C3E50?style=for-the-badge&logo=react&logoColor=white" alt="Portfolio"/>
+  <a href="https://vamsipenmetsa.com/">
+    <img src="https://img.shields.io/badge/Visit-vamsipenmetsa.com-000000?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Visit vamsipenmetsa.com"/>
   </a>
   <a href="https://topmate.io/vamsipenmetsa/1755002">
     <img src="https://img.shields.io/badge/Book%20a%201%3A1%20Session-FF5722?style=for-the-badge&logo=google-meet&logoColor=white" alt="Book Session"/>

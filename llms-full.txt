@@ -37,8 +37,10 @@ Vamsi Penmetsa's core architectural thesis is that **agentic AI is easy to demon
 
 ### 3. 82nd Microsoft Azure User Group Poland Meetup
 - **Title:** The Blind Spots We Didn't Know We Had — Splitting Observability Between Datadog & Azure Log Analytics
-- **Date:** 15 April 2026
-- **Location:** EPAM Warsaw Office, Warsaw, Poland
+- **Date:** 15 April 2026, 19:00–19:45 CEST
+- **Location:** EPAM Warsaw Office — Spark, Aleja Solidarności 173, Warsaw, Poland
+- **Event URL:** https://www.meetup.com/microsoft-azure-users-group-poland/events/314085286/
+- **Crossweb listing:** https://crossweb.pl/wydarzenia/waw-82-spotkanie-microsoft-azure-user-group-poland-w-warszawie/
 - **Metrics:** 112 registered, 65 attended, 4.8/5 rating
 - **Recognition:** Awarded Presentation Talent and Sharing Knowledge badges by organizers
 
