@@ -814,9 +814,15 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
 .footer-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .footer-links a{transition:color .2s}
 .footer-links a:hover{color:var(--fg)}
-.videos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.videos{display:flex;gap:14px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 2px 8px}
+.videos::-webkit-scrollbar{display:none}
+.videos>.vid{flex:0 0 clamp(150px,22%,230px);scroll-snap-align:start}
+.vid-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 0}
+.vid-head h3{font-size:19px;font-weight:650;letter-spacing:-.02em;margin:0}
+.vid-head span{font-family:var(--font-mono);font-size:12px;color:var(--fg-3)}
 .vid{--r:var(--radius-lg);overflow:hidden;margin:0;display:flex;flex-direction:column}
 .vid video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;display:block}
+.vid figcaption{padding:10px 12px;font-size:12.5px}
 .vid figcaption{padding:12px 14px;font-size:13px;color:var(--fg-2)}
 .vid figcaption b{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);font-weight:500;margin-bottom:2px}
 @media(max-width:960px){.videos{grid-template-columns:repeat(2,1fr)}.invite-facts{grid-template-columns:1fr}}
@@ -870,6 +876,57 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
 @media(max-width:960px){.fb-card{flex-basis:calc((100% - 16px)/2)}}
 @media(max-width:640px){.fb-slider{padding:0}.fb-card{flex-basis:88%}.fb-nav{top:auto;bottom:-52px;transform:none;width:38px;height:38px}.fb-prev{left:calc(50% - 90px)}.fb-next{right:calc(50% - 90px)}.fb-dots{margin-top:16px;min-height:38px;align-items:center}.fb-tab{padding:8px 13px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.fb-track{scroll-behavior:auto}}
+
+/* ---- brand hierarchy / compact mobile ---- */
+.abs{margin:0 0 16px}
+.abs summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--accent)}
+.abs summary::-webkit-details-marker{display:none}
+.abs .chev{width:15px;height:15px;transition:transform .4s var(--ease-spring)}
+.abs[open] .chev{transform:rotate(180deg)}
+.abs .abstract{margin-top:10px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:clamp(24px,4vw,40px) 0 0}
+.why-item{--r:var(--radius-lg);padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.why-item b{font-family:var(--font-display);font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.why-item span{font-size:14px;color:var(--fg-2);line-height:1.5}
+.hero-proof{display:none}
+@media(max-width:960px){
+  .why{grid-template-columns:1fr;gap:10px}
+  .why-item{flex-direction:row;align-items:baseline;gap:14px;padding:14px 18px}
+  .why-item b{flex:none;font-size:20px;min-width:92px}
+  .why-item span{font-size:13.5px}
+}
+@media(max-width:760px){
+  .section{padding-top:0}
+  .hero{margin-top:76px}
+  .hero-visual{max-width:132px!important;margin:0 auto 14px!important}
+  .portrait{padding:7px;--r:26px}
+  .portrait img{border-radius:20px;aspect-ratio:1}
+  .hero-floats{display:none}
+  .hero-copy,.hero-visual{min-width:0;max-width:100%}
+  .hero-proof{max-width:100%;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:18px -4px 0;padding:2px 4px 6px;scroll-snap-type:x proximity;justify-content:flex-start}
+  .hero-proof::-webkit-scrollbar{display:none}
+  .hero-proof a{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 7px;border-radius:14px;background:var(--float-fill);box-shadow:inset 0 0 0 1px var(--glass-edge-2);font-size:12.5px;font-weight:600;color:var(--fg);white-space:nowrap}
+  .hero-proof img{width:28px;height:28px;border-radius:8px;object-fit:cover}
+  .hero-proof .fte img{object-fit:contain;background:linear-gradient(145deg,#061f2f,#0a3345);padding:2px}
+  .hero h1{font-size:clamp(40px,12vw,52px)}
+  .hero h1 .hi{font-size:.4em}
+  .hero .role{margin-top:14px}
+  .hero .chips{margin-top:14px;flex-direction:column;align-items:center}
+  .hero .chips-meta{display:none}
+  .hero .chips .btn{width:min(100%,300px);justify-content:center}
+  .talk-card{padding:10px}
+  .talk-photo img{max-height:210px;object-fit:cover;width:100%}
+  .talk-info{padding:14px 10px 10px}
+  .talk-info h3{font-size:19px;margin-bottom:10px}
+  .talk-meta{margin-bottom:12px!important;font-size:12px}
+  .wt-stats{gap:10px 16px!important;margin-bottom:12px!important}
+  .wt-stats .stat .num{font-size:19px!important}
+  .sec-head h2{font-size:30px}
+  .vid-head{margin-top:20px}
+  .videos>.vid{flex-basis:132px}
+  .vid figcaption b{display:none}
+  .gallery,.albums{margin-top:14px}
+}
 @media(max-width:960px){.gallery{grid-template-columns:repeat(2,1fr)}.invite{grid-template-columns:1fr}}
 @media(max-width:600px){.gallery{grid-template-columns:1fr}}
 </style>
@@ -926,12 +983,12 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
   <div class="dock-nav">
     <span class="dock-ind" aria-hidden="true"></span>
     <a href="#speaking"><span class="long">Speaking</span><span class="short">Speak</span></a>
+    <a href="#testimonials"><span class="long">Feedback</span><span class="short">Praise</span></a>
+    <a href="#invite"><span class="long">Invite</span><span class="short">Invite</span></a>
     <a href="#about"><span class="long">About</span><span class="short">About</span></a>
-    <a href="#influence"><span class="long">Reach</span><span class="short">Reach</span></a>
     <a href="#experience"><span class="long">Experience</span><span class="short">Work</span></a>
-    <a href="#recognition"><span class="long">Recognition</span><span class="short">Awards</span></a>
     <a href="#certifications"><span class="long">Certifications</span><span class="short">Certs</span></a>
-    <a href="#products"><span class="long">Products</span><span class="short">Guides</span></a>
+    <a href="#products"><span class="long">Products</span><span class="short">Shop</span></a>
     <a href="#links"><span class="long">Links</span><span class="short">Links</span></a>
   </div>
   <span class="dock-sep" aria-hidden="true"></span>
@@ -955,7 +1012,12 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
       <span class="eyebrow">AI Systems Architect &middot; Conference Speaker &middot; Warsaw</span>
       <h1><span class="hi">Hello I'm</span><span class="holo name"><span class="first">Vamsi</span> <span class="last">Penmetsa</span></span></h1>
       <p class="role"><span class="part"><strong>AI Systems Architect</strong> @ EPAM Systems</span><span class="part">Designing <strong>agentic AI harnesses</strong> for regulated financial services. Opened the Engineering stage at WAWTech 2026 (3,000+ conf).</span></p>
-      <div class="chips">
+      <div class="hero-proof" aria-label="Credentials">
+        <a href="#speaking"><img src="assets/img/wawtech.jpg" alt="" width="28" height="28" decoding="async"><span>WAWTech 2026 &middot; Day 1</span></a>
+        <a class="fte" href="#certifications"><img src="assets/img/frontier-engineer.png" alt="" width="28" height="28" decoding="async"><span>Frontier Engineer</span></a>
+        <a href="#recognition"><img src="assets/img/epam.png" alt="" width="28" height="28" decoding="async"><span>EPAM AI Ambassador</span></a>
+      </div>
+      <div class="chips chips-meta">
         <a class="chip glass" href="https://www.google.com/maps/place/Warsaw,+Poland" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
           Warsaw, Poland
@@ -999,6 +1061,12 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
     </div>
   </section>
 
+  <div class="why" data-stagger aria-label="Why invite me">
+    <div class="why-item glass"><b>3,000+</b><span>paid registrations at WAWTech 2026. Opened its Engineering stage on Day 1.</span></div>
+    <div class="why-item glass"><b>2 talks</b><span>in one day on running agentic AI in regulated environments. 300+ in the WAWTech session.</span></div>
+    <div class="why-item glass"><b>200+</b><span>technical interviews conducted across Azure, SRE, DevOps, Python and AWS.</span></div>
+  </div>
+
   <section class="section reveal" id="speaking">
     <div class="sec-head"><h2>Speaking</h2><span class="meta">3 Talks &middot; Warsaw 2026</span></div>
     <div class="talk-stack" data-stagger>
@@ -1008,7 +1076,7 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
           <span class="tag">Opening session &middot; Day 1</span>
           <h3>The Harness Layer &mdash; Running AI Platforms in Regulated Environments</h3>
           <div class="talk-meta">26 November 2026<br>WAWTech 2026, Warsaw<br>Opened the Engineering stage on Day 1</div>
-          <p class="abstract">Agentic AI is easy to demo and hard to operate where compliance is non-negotiable. This opening keynote lays out the architecture of the <strong>harness layer</strong>: deterministic policy-as-code guardrails, multi-model maker-checker verification, automated audit trails, and operational controls that take agentic platforms from proof of concept to regulated enterprise production without stalling developer velocity.</p>
+          <details class="abs"><summary>Read the abstract<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p class="abstract">Agentic AI is easy to demo and hard to operate where compliance is non-negotiable. This opening keynote lays out the architecture of the <strong>harness layer</strong>: deterministic policy-as-code guardrails, multi-model maker-checker verification, automated audit trails, and operational controls that take agentic platforms from proof of concept to regulated enterprise production without stalling developer velocity.</p></details>
           <div class="talk-stats wt-stats">
             <div class="stat"><span class="num">3,000+</span><span class="label">Paid registrations</span></div>
             <div class="stat"><span class="num">300+</span><span class="label">In session</span></div>
@@ -1023,7 +1091,7 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
           <span class="tag">Evening meetup &middot; Same day</span>
           <h3>How to Adopt the Agentic AI Harness in Regulated Environments?</h3>
           <div class="talk-meta">26 November 2026 &middot; Evening<br>Cloudyna Meetup Warszawa<br>EPAM Warsaw office</div>
-          <p class="abstract">Delivered the same evening after opening WAWTech, this interactive meetup deep dive translates the harness layer into a practical team-level adoption sequence. Drawing on enterprise delivery in regulated financial services, the session unpacks incremental rollout patterns, security trade-offs, developer workflow ergonomics, and live architecture Q&amp;A with Warsaw cloud engineers.</p>
+          <details class="abs"><summary>Read the abstract<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p class="abstract">Delivered the same evening after opening WAWTech, this interactive meetup deep dive translates the harness layer into a practical team-level adoption sequence. Drawing on enterprise delivery in regulated financial services, the session unpacks incremental rollout patterns, security trade-offs, developer workflow ergonomics, and live architecture Q&amp;A with Warsaw cloud engineers.</p></details>
           <div class="talk-stats wt-stats">
             <div class="stat"><span class="num">90</span><span class="label">Registered</span></div>
             <div class="stat"><span class="num">45</span><span class="label">Attended</span></div>
@@ -1054,6 +1122,7 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
 
   <section class="section reveal" id="gallery">
     <div class="sec-head"><h2>On Stage</h2><span class="meta">Video &middot; Photo albums by talk</span></div>
+    <div class="vid-head"><h3>Short clips</h3><span>Swipe &rarr;</span></div>
     <div class="videos" data-stagger>
       <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-on-stage.jpg" aria-label="Vertical video of Vamsi Penmetsa on stage at WAWTech 2026 beside The Harness Layer title slide"><source src="assets/talks/wawtech-video-on-stage.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>The Harness Layer on the Engineering stage</figcaption></figure>
       <figure class="vid glass"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-stage-wide.jpg" aria-label="Vertical video of Vamsi Penmetsa speaking on the WAWTech Engineering stage"><source src="assets/talks/wawtech-video-stage-wide.mp4" type="video/mp4"></video><figcaption><b>WAWTech 2026</b>On the Engineering stage</figcaption></figure>
@@ -1135,6 +1204,62 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
         </div>
       </article>
     </div>
+  </section>
+
+  <section class="section reveal" id="testimonials">
+    <div class="sec-head"><h2>What People Say</h2><span class="meta">Feedback by talk</span></div>
+    <div class="fb-tabs" role="tablist" aria-label="Feedback by talk"><button class="fb-tab" type="button" role="tab" id="fbt-wawtech" aria-controls="fbp-wawtech" aria-selected="true" data-g="wawtech">WAWTech 2026<span class="fb-n">4</span></button><button class="fb-tab" type="button" role="tab" id="fbt-cloudyna" aria-controls="fbp-cloudyna" aria-selected="false" data-g="cloudyna">Cloudyna Meetup<span class="fb-n">1</span></button><button class="fb-tab" type="button" role="tab" id="fbt-azure" aria-controls="fbp-azure" aria-selected="false" data-g="azure">Azure Meetup #82<span class="fb-n">2</span></button><button class="fb-tab" type="button" role="tab" id="fbt-mentoring" aria-controls="fbp-mentoring" aria-selected="false" data-g="mentoring">Mentoring &amp; interviews<span class="fb-n">4</span></button></div>
+      <div class="fb-panel" id="fbp-wawtech" role="tabpanel" aria-labelledby="fbt-wawtech">
+        <p class="fb-meta">26 Nov 2026 &middot; The Harness Layer</p>
+        <div class="fb-slider">
+          <button class="fb-nav fb-prev" type="button" aria-label="Previous feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <div class="fb-track" tabindex="0" aria-label="WAWTech 2026 feedback">
+          <figure class="fb-card glass"><span class="fb-tag">WAWTech 2026</span><blockquote>&ldquo;Thanks for sharing such practical knowledge, Vamsi. One of the most valuable talks at WAWTech 2026, and great to be part of the conversation afterwards!&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">AS</span><span class="fb-who"><b>Artur Sartaniia</b><span>Lead Power BI Developer</span></span></figcaption></figure>
+          <figure class="fb-card glass"><span class="fb-tag">WAWTech 2026</span><blockquote>&ldquo;Your talk was great!&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">IL</span><span class="fb-who"><b>Ivan Lapa</b><span><b class="co">Netflix</b></span></span></figcaption></figure>
+          <figure class="fb-card glass"><span class="fb-tag">WAWTech 2026</span><blockquote>&ldquo;A special thank you to Vamsi Penmetsa for such an interesting and practical presentation. I really enjoyed it!&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">IK</span><span class="fb-who"><b>Iva Kozlovska</b><span>Co-founder &amp; CEO<b class="co">Qubit Labs</b></span></span></figcaption></figure>
+          <figure class="fb-card glass"><span class="fb-tag">WAWTech 2026</span><blockquote>&ldquo;Thanks Vamsi. Your session was very insightful.&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">AB</span><span class="fb-who"><b>Andriy Buzhor</b><span>International Legal Counsel &amp; Attorney at Law</span></span></figcaption></figure>
+          </div>
+          <button class="fb-nav fb-next" type="button" aria-label="Next feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="fb-dots" aria-hidden="true"></div>
+      </div>
+      <div class="fb-panel" id="fbp-cloudyna" role="tabpanel" aria-labelledby="fbt-cloudyna" hidden>
+        <p class="fb-meta">26 Nov 2026 &middot; EPAM Warsaw office</p>
+        <div class="fb-slider">
+          <button class="fb-nav fb-prev" type="button" aria-label="Previous feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <div class="fb-track" tabindex="0" aria-label="Cloudyna Meetup feedback">
+          <figure class="fb-card glass"><span class="fb-tag">Cloudyna Meetup</span><blockquote>&ldquo;Thanks to Vamsi Penmetsa and Michal Furmankiewicz for sharing their experience with deploying AI agents in regulated environments and building them with Microsoft Foundry. AI is moving fast, and I always come away from these conversations with a better sense of what others are trying and what might be worth exploring on the project.&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">MN</span><span class="fb-who"><b>Maksim Niakhai</b><span>Lead System Engineer<b class="co">EPAM Systems</b></span></span></figcaption></figure>
+          </div>
+          <button class="fb-nav fb-next" type="button" aria-label="Next feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="fb-dots" aria-hidden="true"></div>
+      </div>
+      <div class="fb-panel" id="fbp-azure" role="tabpanel" aria-labelledby="fbt-azure" hidden>
+        <p class="fb-meta">15 Apr 2026 &middot; EPAM Warsaw</p>
+        <div class="fb-slider">
+          <button class="fb-nav fb-prev" type="button" aria-label="Previous feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <div class="fb-track" tabindex="0" aria-label="Azure Meetup #82 feedback">
+          <figure class="fb-card glass"><span class="fb-tag">Azure Meetup #82</span><blockquote>&ldquo;A big thank you for your presentation. It was a very valuable part of the event, and I'm sure the audience truly benefited from your knowledge and insights. Thank you for helping make the event such a success!&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">BB</span><span class="fb-who"><b>Bogumil Barjasz</b><span>Cloud Discipline Head, Poland<b class="co">EPAM Systems</b></span></span></figcaption></figure>
+          <figure class="fb-card glass"><span class="fb-tag">Azure Meetup #82</span><blockquote>&ldquo;Congratulations for being a first-time public speaker during the Azure Meetup #82! Taking that step to speak in front of others is truly courageous and inspiring.&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">MD</span><span class="fb-who"><b>Maciej Deptula</b><span>Azure Architect</span></span></figcaption></figure>
+          </div>
+          <button class="fb-nav fb-next" type="button" aria-label="Next feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="fb-dots" aria-hidden="true"></div>
+      </div>
+      <div class="fb-panel" id="fbp-mentoring" role="tabpanel" aria-labelledby="fbt-mentoring" hidden>
+        <p class="fb-meta">200+ technical interviews &middot; 1:1 sessions</p>
+        <div class="fb-slider">
+          <button class="fb-nav fb-prev" type="button" aria-label="Previous feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <div class="fb-track" tabindex="0" aria-label="Mentoring &amp; interviews feedback">
+          <figure class="fb-card glass"><span class="fb-tag">Technical interview</span><blockquote>&ldquo;The interview was honestly one of the best I've had the pleasure of attending. The questions were well thought out and the tasks actually tested real skills.&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">MB</span><span class="fb-who"><b>Mikolaj B.</b><span>Interview candidate<b class="co">Apr 2026</b></span></span></figcaption></figure>
+          <figure class="fb-card glass"><span class="fb-tag">Mentoring</span><blockquote>&ldquo;I successfully passed my last technical interview. Thank you for your recommendation to try to behave as if I am already middle&hellip; I am so excited and grateful!&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">M</span><span class="fb-who"><b>Mariia</b><span>Aspiring DevOps Engineer</span></span></figcaption></figure>
+          <figure class="fb-card glass"><span class="fb-tag">Mentoring</span><blockquote>&ldquo;I had a wonderful session with Vamsi, his insights regarding DevOps and associated tools and technologies are very valuable.&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">SK</span><span class="fb-who"><b>Sumeet Khastgir</b><span>DevOps mentoring session<b class="co">Dec 2025</b></span></span></figcaption></figure>
+          <figure class="fb-card glass"><span class="fb-tag">Mentoring</span><blockquote>&ldquo;The session provided a clear 5-phase roadmap for my EU job search &mdash; resume refocus, LinkedIn strategy, intentional skill building, smart job tactics, and realistic market entry. Structured, no-fluff guidance.&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">RR</span><span class="fb-who"><b>Ram Kumar R</b><span>Cloud/DevOps &middot; EU job search</span></span></figcaption></figure>
+          </div>
+          <button class="fb-nav fb-next" type="button" aria-label="Next feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="fb-dots" aria-hidden="true"></div>
+      </div>
   </section>
 
   <section class="section reveal" id="invite">
@@ -1555,62 +1680,6 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
       <a class="product glass" href="https://linkedin.com/build-relation/newsletter-follow?entityUrn=7460975088108978176" target="_blank" rel="noopener noreferrer"><span class="badge free">Free Newsletter</span><h3>The Architect's Edge</h3><p class="pdesc">Weekly architecture notes on enterprise agentic AI, Azure platforms, SRE, and engineering leadership.</p><div class="price">6,000+ subscribers on LinkedIn</div><span class="view">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       <a class="product glass" href="https://brokenpipeline.substack.com/subscribe" target="_blank" rel="noopener noreferrer"><span class="badge free">Free Newsletter</span><h3>Broken Pipeline</h3><p class="pdesc">Long-form essays where distributed systems, reliability engineering, and real-world human judgment intersect.</p><div class="price">Where Systems Meet Humanity</div><span class="view">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
     </div>
-  </section>
-
-  <section class="section reveal" id="testimonials">
-    <div class="sec-head"><h2>What People Say</h2><span class="meta">Feedback by talk</span></div>
-    <div class="fb-tabs" role="tablist" aria-label="Feedback by talk"><button class="fb-tab" type="button" role="tab" id="fbt-wawtech" aria-controls="fbp-wawtech" aria-selected="true" data-g="wawtech">WAWTech 2026<span class="fb-n">4</span></button><button class="fb-tab" type="button" role="tab" id="fbt-cloudyna" aria-controls="fbp-cloudyna" aria-selected="false" data-g="cloudyna">Cloudyna Meetup<span class="fb-n">1</span></button><button class="fb-tab" type="button" role="tab" id="fbt-azure" aria-controls="fbp-azure" aria-selected="false" data-g="azure">Azure Meetup #82<span class="fb-n">2</span></button><button class="fb-tab" type="button" role="tab" id="fbt-mentoring" aria-controls="fbp-mentoring" aria-selected="false" data-g="mentoring">Mentoring &amp; interviews<span class="fb-n">4</span></button></div>
-      <div class="fb-panel" id="fbp-wawtech" role="tabpanel" aria-labelledby="fbt-wawtech">
-        <p class="fb-meta">26 Nov 2026 &middot; The Harness Layer</p>
-        <div class="fb-slider">
-          <button class="fb-nav fb-prev" type="button" aria-label="Previous feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-          <div class="fb-track" tabindex="0" aria-label="WAWTech 2026 feedback">
-          <figure class="fb-card glass"><span class="fb-tag">WAWTech 2026</span><blockquote>&ldquo;Thanks for sharing such practical knowledge, Vamsi. One of the most valuable talks at WAWTech 2026, and great to be part of the conversation afterwards!&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">AS</span><span class="fb-who"><b>Artur Sartaniia</b><span>Lead Power BI Developer</span></span></figcaption></figure>
-          <figure class="fb-card glass"><span class="fb-tag">WAWTech 2026</span><blockquote>&ldquo;Your talk was great!&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">IL</span><span class="fb-who"><b>Ivan Lapa</b><span><b class="co">Netflix</b></span></span></figcaption></figure>
-          <figure class="fb-card glass"><span class="fb-tag">WAWTech 2026</span><blockquote>&ldquo;A special thank you to Vamsi Penmetsa for such an interesting and practical presentation. I really enjoyed it!&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">IK</span><span class="fb-who"><b>Iva Kozlovska</b><span>Co-founder &amp; CEO<b class="co">Qubit Labs</b></span></span></figcaption></figure>
-          <figure class="fb-card glass"><span class="fb-tag">WAWTech 2026</span><blockquote>&ldquo;Thanks Vamsi. Your session was very insightful.&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">AB</span><span class="fb-who"><b>Andriy Buzhor</b><span>International Legal Counsel &amp; Attorney at Law</span></span></figcaption></figure>
-          </div>
-          <button class="fb-nav fb-next" type="button" aria-label="Next feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-        </div>
-        <div class="fb-dots" aria-hidden="true"></div>
-      </div>
-      <div class="fb-panel" id="fbp-cloudyna" role="tabpanel" aria-labelledby="fbt-cloudyna" hidden>
-        <p class="fb-meta">26 Nov 2026 &middot; EPAM Warsaw office</p>
-        <div class="fb-slider">
-          <button class="fb-nav fb-prev" type="button" aria-label="Previous feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-          <div class="fb-track" tabindex="0" aria-label="Cloudyna Meetup feedback">
-          <figure class="fb-card glass"><span class="fb-tag">Cloudyna Meetup</span><blockquote>&ldquo;Thanks to Vamsi Penmetsa and Michal Furmankiewicz for sharing their experience with deploying AI agents in regulated environments and building them with Microsoft Foundry. AI is moving fast, and I always come away from these conversations with a better sense of what others are trying and what might be worth exploring on the project.&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">MN</span><span class="fb-who"><b>Maksim Niakhai</b><span>Lead System Engineer<b class="co">EPAM Systems</b></span></span></figcaption></figure>
-          </div>
-          <button class="fb-nav fb-next" type="button" aria-label="Next feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-        </div>
-        <div class="fb-dots" aria-hidden="true"></div>
-      </div>
-      <div class="fb-panel" id="fbp-azure" role="tabpanel" aria-labelledby="fbt-azure" hidden>
-        <p class="fb-meta">15 Apr 2026 &middot; EPAM Warsaw</p>
-        <div class="fb-slider">
-          <button class="fb-nav fb-prev" type="button" aria-label="Previous feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-          <div class="fb-track" tabindex="0" aria-label="Azure Meetup #82 feedback">
-          <figure class="fb-card glass"><span class="fb-tag">Azure Meetup #82</span><blockquote>&ldquo;A big thank you for your presentation. It was a very valuable part of the event, and I'm sure the audience truly benefited from your knowledge and insights. Thank you for helping make the event such a success!&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">BB</span><span class="fb-who"><b>Bogumil Barjasz</b><span>Cloud Discipline Head, Poland<b class="co">EPAM Systems</b></span></span></figcaption></figure>
-          <figure class="fb-card glass"><span class="fb-tag">Azure Meetup #82</span><blockquote>&ldquo;Congratulations for being a first-time public speaker during the Azure Meetup #82! Taking that step to speak in front of others is truly courageous and inspiring.&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">MD</span><span class="fb-who"><b>Maciej Deptula</b><span>Azure Architect</span></span></figcaption></figure>
-          </div>
-          <button class="fb-nav fb-next" type="button" aria-label="Next feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-        </div>
-        <div class="fb-dots" aria-hidden="true"></div>
-      </div>
-      <div class="fb-panel" id="fbp-mentoring" role="tabpanel" aria-labelledby="fbt-mentoring" hidden>
-        <p class="fb-meta">200+ technical interviews &middot; 1:1 sessions</p>
-        <div class="fb-slider">
-          <button class="fb-nav fb-prev" type="button" aria-label="Previous feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-          <div class="fb-track" tabindex="0" aria-label="Mentoring &amp; interviews feedback">
-          <figure class="fb-card glass"><span class="fb-tag">Technical interview</span><blockquote>&ldquo;The interview was honestly one of the best I've had the pleasure of attending. The questions were well thought out and the tasks actually tested real skills.&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">MB</span><span class="fb-who"><b>Mikolaj B.</b><span>Interview candidate<b class="co">Apr 2026</b></span></span></figcaption></figure>
-          <figure class="fb-card glass"><span class="fb-tag">Mentoring</span><blockquote>&ldquo;I successfully passed my last technical interview. Thank you for your recommendation to try to behave as if I am already middle&hellip; I am so excited and grateful!&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">M</span><span class="fb-who"><b>Mariia</b><span>Aspiring DevOps Engineer</span></span></figcaption></figure>
-          <figure class="fb-card glass"><span class="fb-tag">Mentoring</span><blockquote>&ldquo;I had a wonderful session with Vamsi, his insights regarding DevOps and associated tools and technologies are very valuable.&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">SK</span><span class="fb-who"><b>Sumeet Khastgir</b><span>DevOps mentoring session<b class="co">Dec 2025</b></span></span></figcaption></figure>
-          <figure class="fb-card glass"><span class="fb-tag">Mentoring</span><blockquote>&ldquo;The session provided a clear 5-phase roadmap for my EU job search &mdash; resume refocus, LinkedIn strategy, intentional skill building, smart job tactics, and realistic market entry. Structured, no-fluff guidance.&rdquo;</blockquote><figcaption><span class="fb-av" aria-hidden="true">RR</span><span class="fb-who"><b>Ram Kumar R</b><span>Cloud/DevOps &middot; EU job search</span></span></figcaption></figure>
-          </div>
-          <button class="fb-nav fb-next" type="button" aria-label="Next feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-        </div>
-        <div class="fb-dots" aria-hidden="true"></div>
-      </div>
   </section>
 
   <section class="section reveal">
