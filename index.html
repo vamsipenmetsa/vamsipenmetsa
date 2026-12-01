@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(r){try{var m=window.matchMedia;if(m&&m("(hover: hover) and (pointer: fine)").matches&&!m("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("introPlayed")!=="1")r.classList.add("intro-on")}catch(e){}})(document.documentElement);</script>
+<script>(function(r){try{var m=window.matchMedia;if(m&&!m("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("introPlayed")!=="1"){r.classList.add("bc-on");if(m("(hover: hover) and (pointer: fine)").matches)r.classList.add("intro-on")}}catch(e){}})(document.documentElement);</script>
 <title>Vamsi Penmetsa — AI Systems Architect &amp; Keynote Speaker | Agentic AI</title>
 <meta name="description" content="Vamsi Penmetsa is an AI Systems Architect at EPAM (Warsaw), Microsoft Frontier Transformation Engineer (TITAN), and conference speaker on agentic AI in regulated environments. Opened WAWTech 2026 Engineering Stage (3,000+ conf).">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -237,7 +237,7 @@
   color-scheme:dark;
 }
 :root[data-theme="light"]{
-  --bg:#f5f5f7;--bg-2:#fff;--fg:#1d1d1f;--fg-2:#6e6e73;--fg-3:#86868b;
+  --bg:#f5f5f7;--bg-2:#fff;--fg:#1d1d1f;--fg-2:#5e5e63;--fg-3:#6e6e73;
   --accent:#1d1d1f;--accent-ink:#fff;--accent-soft:rgba(29,29,31,.08);
   --aurora-1:#e9e4dd;--aurora-2:#e2e2ea;--aurora-3:#dde4ea;--aurora-4:#ececec;--aurora-alpha:.85;
   --glass:rgba(255,255,255,.5);--glass-strong:rgba(255,255,255,.74);
@@ -547,6 +547,10 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
 .bc-wrap{max-width:400px;width:100%;transform:translateY(24px) scale(.96);opacity:0;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .5s ease;transition-delay:.08s}
 #biz-card.show .bc-wrap{transform:translateY(0) scale(1);opacity:1}
 #biz-card.out .bc-wrap{transform:translateY(-18px) scale(.92);opacity:0;transition-delay:0s}
+.bc-on #biz-card:not(.out){opacity:1;pointer-events:auto;animation:bc-fade .45s ease both}
+.bc-on #biz-card:not(.out) .bc-wrap{opacity:1;transform:none;animation:bc-in .6s cubic-bezier(.22,1,.36,1) .08s both}
+@keyframes bc-fade{from{background-color:rgba(0,0,0,0)}}
+@keyframes bc-in{from{transform:translateY(24px) scale(.96)}}
 .bc{background:linear-gradient(145deg,#f9f9f6 0%,#fff 50%,#f4f4f0 100%);border-radius:28px;padding:clamp(20px,5vw,28px);box-shadow:0 48px 96px -24px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.8);color:#1a1a1a;position:relative;overflow:hidden}
 .bc::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:200px 200px;mix-blend-mode:multiply;opacity:.6}
 .bc>*{position:relative}
@@ -1088,7 +1092,7 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
     <div class="sec-head"><h2>Speaking</h2><span class="meta">3 Talks &middot; Warsaw 2026</span></div>
     <div class="talk-stack" data-stagger>
       <article class="talk-card glass">
-        <div class="talk-photo"><img src="assets/talks/wawtech-opening-stage-1200.webp" alt="Vamsi Penmetsa presenting The Harness Layer on the WAWTech 2026 Engineering stage" width="1200" height="900" loading="lazy" decoding="async"></div>
+        <div class="talk-photo"><img src="assets/talks/wawtech-opening-stage-1200.webp" srcset="assets/talks/thumbs/wawtech-opening-stage.webp 800w, assets/talks/wawtech-opening-stage-1200.webp 1200w" sizes="(max-width: 960px) 92vw, 590px" alt="Vamsi Penmetsa presenting The Harness Layer on the WAWTech 2026 Engineering stage" width="1200" height="900" loading="lazy" decoding="async"></div>
         <div class="talk-info">
           <span class="tag">Opening session &middot; Day 1</span>
           <h3>The Harness Layer &mdash; Running AI Platforms in Regulated Environments</h3>
@@ -1103,7 +1107,7 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
         </div>
       </article>
       <article class="talk-card glass">
-        <div class="talk-photo"><img src="assets/talks/cloudyna-speaking-1200.webp" alt="Vamsi Penmetsa speaking to the audience at Cloudyna Meetup Warszawa" width="1200" height="900" loading="lazy" decoding="async"></div>
+        <div class="talk-photo"><img src="assets/talks/cloudyna-speaking-1200.webp" srcset="assets/talks/thumbs/cloudyna-speaking.webp 800w, assets/talks/cloudyna-speaking-1200.webp 1200w" sizes="(max-width: 960px) 92vw, 590px" alt="Vamsi Penmetsa speaking to the audience at Cloudyna Meetup Warszawa" width="1200" height="900" loading="lazy" decoding="async"></div>
         <div class="talk-info">
           <span class="tag">Evening meetup &middot; Same day</span>
           <h3>How to Adopt the Agentic AI Harness in Regulated Environments?</h3>
@@ -1121,7 +1125,7 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
     <p class="two-day"><strong>Two talks in one day:</strong> Opened the Engineering stage at WAWTech 2026 in the morning, followed by Cloudyna Meetup Warszawa the same evening.</p>
     <div class="talk-stack" style="margin-top:20px" data-stagger>
       <article class="talk-card glass" id="talk">
-        <div class="talk-photo"><picture><source type="image/webp" srcset="assets/talks/azure-meetup-82-1200.webp"><img src="assets/talks/azure-meetup-82.jpg" alt="Vamsi Penmetsa speaking at the 82nd Microsoft Azure User Group Poland Meetup" width="1200" height="800" loading="lazy" decoding="async"></picture></div>
+        <div class="talk-photo"><picture><source type="image/webp" srcset="assets/talks/thumbs/azure-meetup-82.webp 800w, assets/talks/azure-meetup-82-1200.webp 1200w" sizes="(max-width: 960px) 92vw, 590px"><img src="assets/talks/azure-meetup-82.jpg" alt="Vamsi Penmetsa speaking at the 82nd Microsoft Azure User Group Poland Meetup" width="1200" height="800" loading="lazy" decoding="async"></picture></div>
         <div class="talk-info">
           <span class="tag">Earlier Talk &middot; Azure Meetup #82 &middot; April 2026</span>
           <h3>The Blind Spots We Didn't Know We Had &mdash; Splitting Observability Between Datadog &amp; Azure Log Analytics</h3>
@@ -1377,25 +1381,25 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
           <div class="desc"><p>Leading AI adoption for a 21-engineer team, pioneering agentic AI patterns on Azure. Designing and delivering a production ML platform for regulated finance spanning the full lifecycle of financial models, with security-first design for regulated environments.</p></div>
         </div>
         <div class="tl-row expandable" role="button" tabindex="0" aria-expanded="false">
-          <div class="logo-tile"><img src="assets/img/imf.png" alt="IMF"></div>
+          <div class="logo-tile"><img src="assets/img/imf.webp" alt="IMF"></div>
           <div><span class="tl-h">IMF iData</span><div class="sub">Site Reliability Engineer</div></div>
           <div class="date"><span class="d1">Previous</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
           <div class="desc"><p>SRE lead for the international financial data platform, ensuring high availability and performance at scale.</p></div>
         </div>
         <div class="tl-row expandable" role="button" tabindex="0" aria-expanded="false">
-          <div class="logo-tile"><img src="assets/img/wtw.png" alt="WTW"></div>
+          <div class="logo-tile"><img src="assets/img/wtw.webp" alt="WTW"></div>
           <div><span class="tl-h">Willis Towers Watson</span><div class="sub">DevOps Engineer</div></div>
           <div class="date"><span class="d1">Previous</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
           <div class="desc"><p>Azure cloud migration and automation for enterprise insurance and risk management solutions.</p></div>
         </div>
         <div class="tl-row expandable" role="button" tabindex="0" aria-expanded="false">
-          <div class="logo-tile"><img src="assets/img/ubs.png" alt="UBS"></div>
+          <div class="logo-tile"><img src="assets/img/ubs.webp" alt="UBS"></div>
           <div><span class="tl-h">UBS Switzerland</span><div class="sub">Cloud Engineer</div></div>
           <div class="date"><span class="d1">Previous</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
           <div class="desc"><p>Cloud migration for global banking infrastructure, working with distributed systems at enterprise scale.</p></div>
         </div>
         <div class="tl-row expandable" role="button" tabindex="0" aria-expanded="false">
-          <div class="logo-tile"><img src="assets/img/corteva.png" alt="Corteva"></div>
+          <div class="logo-tile"><img src="assets/img/corteva.webp" alt="Corteva"></div>
           <div><span class="tl-h">Corteva Agrisciences</span><div class="sub">Platform Engineer</div></div>
           <div class="date"><span class="d1">Previous</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
           <div class="desc"><p>Platform engineering for agriculture technology solutions, building reliable infrastructure for data-intensive workloads.</p></div>
@@ -1758,7 +1762,7 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
   <button class="lb-close" id="lb-close" type="button" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
   <div class="lb-inner">
-    <img class="lb-img" id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+    <img class="lb-img" id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1" height="1" alt="">
     <p class="lb-cap" id="lb-cap"></p>
   </div>
   <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
