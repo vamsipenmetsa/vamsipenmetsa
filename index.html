@@ -762,9 +762,8 @@ a.float:hover{transform:translateZ(72px) translateY(-3px);box-shadow:inset 0 1px
 .tech{--r:16px;width:110px;padding:14px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .4s var(--ease-spring);background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .tech:hover{transform:translateY(-4px) scale(1.03)}
 .tech img,.tech svg{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
-.tech svg.tech-svg{color:var(--fg)}
-.tech img.tech-invert{filter:invert(1) brightness(1.1) drop-shadow(0 2px 4px rgba(0,0,0,.2))}
-:root[data-theme="light"] .tech img.tech-invert{filter:drop-shadow(0 2px 4px rgba(0,0,0,.1))}
+.tech img.tlogo{width:40px;height:40px;object-fit:contain;filter:none}
+.tech img.tlogo.chip{background:#fff;border-radius:11px;padding:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.12)}
 .tech span{font-family:var(--font-mono);font-size:11px;color:var(--fg-2);letter-spacing:.02em;text-align:center;white-space:nowrap}
 
 .talk-card{--r:var(--radius-xl);padding:12px;display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,3vw,40px);align-items:center}
@@ -2125,39 +2124,38 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
     <div class="sec-head"><h2>Tech Stack</h2><span class="meta">Agentic AI &middot; Cloud &middot; SRE</span></div>
     <div class="marquee glass">
       <div class="track">
-        <div class="tech glass"><svg class="tech-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="9" fill="#d97757" fill-opacity=".18" stroke="#d97757" stroke-width="1.6"/><path d="M20 11l7 18h-3.6l-1.4-4h-4l-1.4 4H13l7-18zm0 5.5L18.6 22h2.8L20 16.5z" fill="#d97757"/></svg><span>Claude / SDK</span></div>
-        <div class="tech glass"><svg class="tech-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="9" fill="#0078d4" fill-opacity=".18" stroke="#38bdf8" stroke-width="1.6"/><path d="M12 25l8-13 8 13H12z" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="21" r="2.2" fill="#38bdf8"/></svg><span>MS Foundry</span></div>
-        <div class="tech glass"><svg class="tech-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="9" fill="#a855f7" fill-opacity=".16" stroke="#c084fc" stroke-width="1.6"/><circle cx="15" cy="20" r="3" stroke="#c084fc" stroke-width="1.8"/><circle cx="25" cy="20" r="3" stroke="#c084fc" stroke-width="1.8"/><path d="M18 20h4M10 15c2-3 18-3 20 0" stroke="#c084fc" stroke-width="1.6" stroke-linecap="round"/></svg><span>GH Copilot</span></div>
-        <div class="tech glass"><svg class="tech-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="9" fill="#2dd4bf" fill-opacity=".15" stroke="#2dd4bf" stroke-width="1.6"/><circle cx="14" cy="14" r="2.5" fill="#2dd4bf"/><circle cx="26" cy="14" r="2.5" fill="#2dd4bf"/><circle cx="20" cy="26" r="2.5" fill="#2dd4bf"/><path d="M16 15.5l3 8.5M24 15.5l-3 8.5M16.5 14h7" stroke="#2dd4bf" stroke-width="1.5"/></svg><span>MCP Agents</span></div>
-        <div class="tech glass"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg" alt="Microsoft Azure" width="40" height="40" loading="lazy"><span>Azure</span></div>
-        <div class="tech glass"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="AWS" width="40" height="40" loading="lazy"><span>AWS</span></div>
-        <div class="tech glass"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes" width="40" height="40" loading="lazy"><span>Kubernetes</span></div>
-        <div class="tech glass"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="Docker" width="40" height="40" loading="lazy"><span>Docker</span></div>
-        <div class="tech glass"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/terraform/terraform-original.svg" alt="Terraform" width="40" height="40" loading="lazy"><span>Terraform</span></div>
-        <div class="tech glass"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="Python" width="40" height="40" loading="lazy"><span>Python</span></div>
-        <div class="tech glass"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" class="tech-invert" alt="GitHub Actions" width="40" height="40" loading="lazy"><span>GH Actions</span></div>
-        <div class="tech glass"><svg class="tech-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="9" fill="#8b5cf6" fill-opacity=".16" stroke="#a78bfa" stroke-width="1.6"/><path d="M12 24l4-8 4 5 4-9 4 12" stroke="#a78bfa" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Datadog</span></div>
-        <div class="tech glass"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/grafana/grafana-original.svg" alt="Grafana" width="40" height="40" loading="lazy"><span>Grafana</span></div>
-        <div class="tech glass"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/prometheus/prometheus-original.svg" alt="Prometheus" width="40" height="40" loading="lazy"><span>Prometheus</span></div>
-        <div class="tech glass"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="Linux" width="40" height="40" loading="lazy"><span>Linux</span></div>
-        <div class="tech glass"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/gitlab/gitlab-original.svg" alt="GitLab CI/CD" width="40" height="40" loading="lazy"><span>GitLab CI/CD</span></div>
-        <!-- Duplicate track for seamless loop -->
-        <div class="tech glass" aria-hidden="true"><svg class="tech-svg" viewBox="0 0 40 40" fill="none"><rect x="4" y="4" width="32" height="32" rx="9" fill="#d97757" fill-opacity=".18" stroke="#d97757" stroke-width="1.6"/><path d="M20 11l7 18h-3.6l-1.4-4h-4l-1.4 4H13l7-18zm0 5.5L18.6 22h2.8L20 16.5z" fill="#d97757"/></svg><span>Claude / SDK</span></div>
-        <div class="tech glass" aria-hidden="true"><svg class="tech-svg" viewBox="0 0 40 40" fill="none"><rect x="4" y="4" width="32" height="32" rx="9" fill="#0078d4" fill-opacity=".18" stroke="#38bdf8" stroke-width="1.6"/><path d="M12 25l8-13 8 13H12z" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="21" r="2.2" fill="#38bdf8"/></svg><span>MS Foundry</span></div>
-        <div class="tech glass" aria-hidden="true"><svg class="tech-svg" viewBox="0 0 40 40" fill="none"><rect x="4" y="4" width="32" height="32" rx="9" fill="#a855f7" fill-opacity=".16" stroke="#c084fc" stroke-width="1.6"/><circle cx="15" cy="20" r="3" stroke="#c084fc" stroke-width="1.8"/><circle cx="25" cy="20" r="3" stroke="#c084fc" stroke-width="1.8"/><path d="M18 20h4M10 15c2-3 18-3 20 0" stroke="#c084fc" stroke-width="1.6" stroke-linecap="round"/></svg><span>GH Copilot</span></div>
-        <div class="tech glass" aria-hidden="true"><svg class="tech-svg" viewBox="0 0 40 40" fill="none"><rect x="4" y="4" width="32" height="32" rx="9" fill="#2dd4bf" fill-opacity=".15" stroke="#2dd4bf" stroke-width="1.6"/><circle cx="14" cy="14" r="2.5" fill="#2dd4bf"/><circle cx="26" cy="14" r="2.5" fill="#2dd4bf"/><circle cx="20" cy="26" r="2.5" fill="#2dd4bf"/><path d="M16 15.5l3 8.5M24 15.5l-3 8.5M16.5 14h7" stroke="#2dd4bf" stroke-width="1.5"/></svg><span>MCP Agents</span></div>
-        <div class="tech glass" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg" alt="" width="40" height="40" loading="lazy"><span>Azure</span></div>
-        <div class="tech glass" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="" width="40" height="40" loading="lazy"><span>AWS</span></div>
-        <div class="tech glass" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/kubernetes/kubernetes-plain.svg" alt="" width="40" height="40" loading="lazy"><span>Kubernetes</span></div>
-        <div class="tech glass" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" width="40" height="40" loading="lazy"><span>Docker</span></div>
-        <div class="tech glass" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/terraform/terraform-original.svg" alt="" width="40" height="40" loading="lazy"><span>Terraform</span></div>
-        <div class="tech glass" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" width="40" height="40" loading="lazy"><span>Python</span></div>
-        <div class="tech glass" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" class="tech-invert" alt="" width="40" height="40" loading="lazy"><span>GH Actions</span></div>
-        <div class="tech glass" aria-hidden="true"><svg class="tech-svg" viewBox="0 0 40 40" fill="none"><rect x="4" y="4" width="32" height="32" rx="9" fill="#8b5cf6" fill-opacity=".16" stroke="#a78bfa" stroke-width="1.6"/><path d="M12 24l4-8 4 5 4-9 4 12" stroke="#a78bfa" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Datadog</span></div>
-        <div class="tech glass" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/grafana/grafana-original.svg" alt="" width="40" height="40" loading="lazy"><span>Grafana</span></div>
-        <div class="tech glass" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/prometheus/prometheus-original.svg" alt="" width="40" height="40" loading="lazy"><span>Prometheus</span></div>
-        <div class="tech glass" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="" width="40" height="40" loading="lazy"><span>Linux</span></div>
-        <div class="tech glass" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/gitlab/gitlab-original.svg" alt="" width="40" height="40" loading="lazy"><span>GitLab CI/CD</span></div>
+        <div class="tech glass"><img class="tlogo" src="assets/logos/claude.svg" alt="Claude" width="40" height="40" loading="lazy" decoding="async"><span>Claude / SDK</span></div>
+        <div class="tech glass"><img class="tlogo" src="assets/logos/foundry.svg" alt="Microsoft Foundry (Azure AI)" width="40" height="40" loading="lazy" decoding="async"><span>MS Foundry</span></div>
+        <div class="tech glass"><img class="tlogo" src="assets/logos/copilot.svg" alt="GitHub Copilot" width="40" height="40" loading="lazy" decoding="async"><span>GH Copilot</span></div>
+        <div class="tech glass"><img class="tlogo chip" src="assets/logos/mcp.svg" alt="Model Context Protocol" width="40" height="40" loading="lazy" decoding="async"><span>MCP Agents</span></div>
+        <div class="tech glass"><img class="tlogo" src="assets/logos/azure.svg" alt="Microsoft Azure" width="40" height="40" loading="lazy" decoding="async"><span>Azure</span></div>
+        <div class="tech glass"><img class="tlogo chip" src="assets/logos/aws.svg" alt="Amazon Web Services" width="40" height="40" loading="lazy" decoding="async"><span>AWS</span></div>
+        <div class="tech glass"><img class="tlogo" src="assets/logos/kubernetes.svg" alt="Kubernetes" width="40" height="40" loading="lazy" decoding="async"><span>Kubernetes</span></div>
+        <div class="tech glass"><img class="tlogo" src="assets/logos/docker.svg" alt="Docker" width="40" height="40" loading="lazy" decoding="async"><span>Docker</span></div>
+        <div class="tech glass"><img class="tlogo chip" src="assets/logos/terraform.svg" alt="Terraform" width="40" height="40" loading="lazy" decoding="async"><span>Terraform</span></div>
+        <div class="tech glass"><img class="tlogo" src="assets/logos/python.svg" alt="Python" width="40" height="40" loading="lazy" decoding="async"><span>Python</span></div>
+        <div class="tech glass"><img class="tlogo chip" src="assets/logos/github.svg" alt="GitHub Actions" width="40" height="40" loading="lazy" decoding="async"><span>GH Actions</span></div>
+        <div class="tech glass"><img class="tlogo chip" src="assets/logos/datadog.svg" alt="Datadog" width="40" height="40" loading="lazy" decoding="async"><span>Datadog</span></div>
+        <div class="tech glass"><img class="tlogo" src="assets/logos/grafana.svg" alt="Grafana" width="40" height="40" loading="lazy" decoding="async"><span>Grafana</span></div>
+        <div class="tech glass"><img class="tlogo" src="assets/logos/prometheus.svg" alt="Prometheus" width="40" height="40" loading="lazy" decoding="async"><span>Prometheus</span></div>
+        <div class="tech glass"><img class="tlogo" src="assets/logos/linux.svg" alt="Linux" width="40" height="40" loading="lazy" decoding="async"><span>Linux</span></div>
+        <div class="tech glass"><img class="tlogo" src="assets/logos/gitlab.svg" alt="GitLab" width="40" height="40" loading="lazy" decoding="async"><span>GitLab CI/CD</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo" src="assets/logos/claude.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Claude / SDK</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo" src="assets/logos/foundry.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>MS Foundry</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo" src="assets/logos/copilot.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>GH Copilot</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo chip" src="assets/logos/mcp.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>MCP Agents</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo" src="assets/logos/azure.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Azure</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo chip" src="assets/logos/aws.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>AWS</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo" src="assets/logos/kubernetes.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Kubernetes</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo" src="assets/logos/docker.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Docker</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo chip" src="assets/logos/terraform.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Terraform</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo" src="assets/logos/python.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Python</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo chip" src="assets/logos/github.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>GH Actions</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo chip" src="assets/logos/datadog.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Datadog</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo" src="assets/logos/grafana.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Grafana</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo" src="assets/logos/prometheus.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Prometheus</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo" src="assets/logos/linux.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Linux</span></div>
+        <div class="tech glass" aria-hidden="true"><img class="tlogo" src="assets/logos/gitlab.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>GitLab CI/CD</span></div>
       </div>
     </div>
   </section>
