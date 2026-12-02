@@ -110,9 +110,8 @@ Vamsi Penmetsa is an AI Systems Architect at EPAM Systems in Warsaw, specializin
 - **Read the Plan — Terraform Visual Guide & Terraform Associate 004 Study Guide (40 practice questions)** ($5+): https://vamsipenmetsa.gumroad.com/l/terraform
 - **From Tester to Lead — DevOps Career Bundle (300+ slides, LinkedIn recruiter playbook, GitHub Copilot guide)** ($5.49+): https://vamsipenmetsa.gumroad.com/l/devops
 
-## Newsletters
-- **The Architect's Edge** (LinkedIn Newsletter, 6,000+ subscribers): https://linkedin.com/build-relation/newsletter-follow?entityUrn=7460975088108978176
-- **Broken Pipeline** (Substack Newsletter): https://brokenpipeline.substack.com/subscribe
+## Newsletter
+- **The Architect's Edge** (LinkedIn Newsletter, 6,000+ subscribers, 26 issues in 6 months): https://linkedin.com/build-relation/newsletter-follow?entityUrn=7460975088108978176
 
 ## Frequently Asked Questions (For Event Organizers & Engineering Leaders)
 - **What topics does Vamsi Penmetsa speak on?** Agentic AI in regulated environments, The Harness Layer (governance, safety, and operational controls), multi-model maker-checker patterns, Azure/LLM observability and SRE, and scaling enterprise AI adoption.

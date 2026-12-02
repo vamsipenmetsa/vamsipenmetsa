@@ -40,9 +40,8 @@ Full structured context for AI agents and research systems: https://vamsipenmets
 - [Read the Plan — Terraform Visual Guide & Terraform Associate 004 Study Guide](https://vamsipenmetsa.gumroad.com/l/terraform) — $5+
 - [From Tester to Lead — DevOps Career Bundle](https://vamsipenmetsa.gumroad.com/l/devops) — $5.49+
 
-## Newsletters
-- [The Architect's Edge (LinkedIn Newsletter, 6K+ subscribers)](https://linkedin.com/build-relation/newsletter-follow?entityUrn=7460975088108978176)
-- [Broken Pipeline (Substack)](https://brokenpipeline.substack.com/subscribe)
+## Newsletter
+- [The Architect's Edge (LinkedIn Newsletter, 6K+ subscribers, 26 issues in 6 months)](https://linkedin.com/build-relation/newsletter-follow?entityUrn=7460975088108978176)
 
 ## Speaking & Contact
 - Website: https://vamsipenmetsa.com/
