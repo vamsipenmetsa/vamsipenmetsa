@@ -144,6 +144,7 @@ blockquote{margin:0 0 16px;font-family:var(--serif);font-size:clamp(22px,3vw,30p
 .inside li{counter-increment:i;background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:16px 18px 16px 58px;position:relative;font-size:15.5px;line-height:1.45}
 .inside li::before{content:counter(i,decimal-leading-zero);position:absolute;left:18px;top:16px;font:700 14px/1.45 var(--mono);color:var(--accent-text)}
 .inside code{font-family:var(--mono);font-size:.88em;padding:1px 6px;border-radius:6px;background:var(--card-hi);border:1px solid var(--edge)}
+.left{display:inline-block;margin:8px 0 0 0;padding:2px 10px;border-radius:999px;background:var(--card-hi);border:1px solid var(--edge);font:600 12px/1.6 var(--mono);color:var(--accent-text)}
 .small{margin:14px 0 0;font-size:13.5px;color:var(--fg3)}
 .previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .previews figure{margin:0;background:var(--card);border:1px solid var(--edge);border-radius:18px;overflow:hidden}
@@ -241,7 +242,7 @@ a .logo-full{display:none!important}
         <h1>Agentic AI Patterns <span>The Claude Code Playbook</span></h1>
         <p class="lede">A free 50-page field guide to building AI agents with Claude Code: the agent loop, tool design, multi-agent patterns, MCP, and Claude Certified Architect exam prep.</p>
         <ul class="stats">
-          <li><b>650+</b>downloads</li>
+          <li><b><span data-gr-live="downloads-plus">650+</span></b>downloads</li>
           <li><b>50</b>pages</li>
           <li><b>26</b>diagrams</li>
           <li><b>40</b>practice questions</li>
@@ -250,7 +251,7 @@ a .logo-full{display:none!important}
           <a class="btn primary" href="https://vamsipenmetsa.gumroad.com/l/claude?utm_source=vamsipenmetsa.com&amp;utm_medium=landing-hero&amp;utm_campaign=free-playbook" target="_blank" rel="noopener">Get the free PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn" href="#inside">See what&rsquo;s inside</a>
         </div>
-        <p class="note">Gumroad emails you the download. Set the price to $0, or pay what it was worth.</p>
+        <p class="note">Gumroad emails you the download. Set the price to $0, or pay what it was worth. <span class="left" data-gr-live="left" hidden></span></p>
       </div>
     </div>
 
@@ -368,7 +369,7 @@ a .logo-full{display:none!important}
 
     <section class="final" aria-labelledby="h-final">
       <h2 id="h-final">Get the playbook free</h2>
-      <p>Join 650+ engineers who use it to design, debug and govern AI agents. If it saves you an afternoon, pay what it was worth.</p>
+      <p>Join <span data-gr-live="downloads">650+</span> engineers who use it to design, debug and govern AI agents. If it saves you an afternoon, pay what it was worth.</p>
       <div class="ctas"><a class="btn primary" href="https://vamsipenmetsa.gumroad.com/l/claude?utm_source=vamsipenmetsa.com&amp;utm_medium=landing-final&amp;utm_campaign=free-playbook" target="_blank" rel="noopener">Get the free PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </section>
   </main>
@@ -422,6 +423,44 @@ a .logo-full{display:none!important}
     });
     new MutationObserver(function(){if(state==="ready")strip()}).observe(document.body,{childList:true,subtree:true});
   })();
+</script>
+<script>
+/* live Gumroad data for the free playbook: public product JSON, no token. Falls back to the printed numbers. */
+(function(){
+  var nodes=document.querySelectorAll("[data-gr-live]");
+  if(!nodes.length||!window.fetch)return;
+  var done=false;
+  function apply(d){
+    if(!d||typeof d.sales_count!=="number")return;
+    var n=d.sales_count;
+    if(n<650||n>1000000)return;
+    var fmt=n.toLocaleString("en-US");
+    nodes.forEach(function(el){
+      var k=el.getAttribute("data-gr-live");
+      if(k==="downloads")el.textContent=fmt;
+      else if(k==="downloads-plus")el.textContent=fmt;
+      else if(k==="left"){
+        if(d.is_sales_limited&&typeof d.quantity_remaining==="number"&&d.quantity_remaining>0){
+          el.textContent=d.quantity_remaining+" free copies left";
+          el.hidden=false;
+        }
+      }
+    });
+  }
+  function go(){
+    if(done)return;done=true;
+    var c=new AbortController();var t=setTimeout(function(){c.abort()},6000);
+    fetch("https://vamsipenmetsa.gumroad.com/l/claude.json",{signal:c.signal,headers:{"Accept":"application/json"}})
+      .then(function(r){return r.ok?r.json():null})
+      .then(apply)
+      .catch(function(){})
+      .then(function(){clearTimeout(t)});
+  }
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(en){if(en.some(function(e){return e.isIntersecting})){io.disconnect();go()}},{rootMargin:"200px"});
+    nodes.forEach(function(n){io.observe(n)});
+  }else go();
+})();
 </script>
 </body>
 </html>
