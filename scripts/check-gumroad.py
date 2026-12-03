@@ -131,14 +131,62 @@ def main():
         if not ok_l2:
             problems.append(f"{slug}: llms-full.txt line is out of date  -> {l2.strip() if l2 else ''}")
 
+    # ---- second page: the playbook landing page prints prices on its "More from" cards and in its own JSON-LD
+    pb_path = ROOT / "agentic-ai-patterns" / "index.html"
+    if pb_path.exists():
+        pb = pb_path.read_text()
+        pb_rows = []
+        for m in re.finditer(r'<a class="book" href="https://%s\.gumroad\.com/l/([A-Za-z0-9]+)[^"]*"[^>]*>(.*?)</a>' % SELLER, pb, re.S):
+            slug, inner = m.group(1), m.group(2)
+            sp = re.findall(r"<span>(.*?)</span>", inner, re.S)
+            # the price is the text after the last middle dot in the card's <span>, never a "$" inside a title
+            shown = html.unescape(re.sub(r"<[^>]+>", "", sp[-1])).split("\u00b7")[-1].strip().replace(" ", "") if sp else None
+            try:
+                d = fetch(slug)
+            except Exception as e:
+                print(f"ERROR: could not read Gumroad data for '{slug}': {e}", file=sys.stderr)
+                return 2
+            want = expected_text(d)
+            ok = shown == want or (want == "Free" and (shown or "").lower() == "free")
+            pb_rows.append({"slug": slug, "gumroad": want, "playbook_card": shown, "ok": ok})
+            if not ok:
+                problems.append(f"{slug}: playbook page card shows '{shown}', Gumroad says '{want}'  (agentic-ai-patterns/index.html)")
+        for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', pb, re.S):
+            node_prices = {}
+            def walk2(node):
+                if isinstance(node, dict):
+                    offers = node.get("offers")
+                    for o in (offers if isinstance(offers, list) else [offers] if offers else []):
+                        if isinstance(o, dict) and "price" in o:
+                            mm = re.search(r"/l/([A-Za-z0-9]+)", str(o.get("url", "")))
+                            if mm:
+                                node_prices.setdefault(mm.group(1), []).append(o["price"])
+                    for v in node.values():
+                        walk2(v)
+                elif isinstance(node, list):
+                    for v in node:
+                        walk2(v)
+            walk2(json.loads(blk))
+            for slug, prices in node_prices.items():
+                d = fetch(slug)
+                if not all(abs(float(x) * 100 - d["price_cents"]) < 1 for x in prices):
+                    problems.append(f"{slug}: playbook page Google product data price differs from Gumroad ${d['price_cents']/100:.2f}  (agentic-ai-patterns/index.html JSON-LD)")
+        rows_pb = pb_rows
+    else:
+        rows_pb = []
+
     if as_json:
-        print(json.dumps({"checked": len(slugs), "problems": problems, "rows": rows}, indent=2))
+        print(json.dumps({"checked": len(slugs), "problems": problems, "rows": rows, "playbook_rows": rows_pb}, indent=2))
     else:
         print(f"Checked {len(slugs)} books against Gumroad ({SELLER}.gumroad.com)\n")
         print(f"{'book':14}{'Gumroad':10}{'card':10}{'JSON-LD':9}{'llms':6}{'llms-full'}")
         for r in rows:
             f = lambda b: "ok" if b else "DIFF"
             print(f"{r['slug']:14}{r['gumroad']:10}{str(r['card']):10}{f(r['jsonld_ok']):9}{f(r['llms_ok']):6}{f(r['llms_full_ok'])}")
+        if rows_pb:
+            print("\nPlaybook page (agentic-ai-patterns/)")
+            for r in rows_pb:
+                print(f"  {r['slug']:14}{r['gumroad']:10}{str(r['playbook_card']):10}{'ok' if r['ok'] else 'DIFF'}")
         print()
         if problems:
             print("OUT OF DATE:")

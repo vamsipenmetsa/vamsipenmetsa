@@ -10,7 +10,8 @@ python3 scripts/check-gumroad.py --json   # machine-readable
 ```
 
 Run it after you change a price, title or pay-what-you-want setting on Gumroad. It checks the visible
-book cards, the Google product data (JSON-LD in `index.html`), `llms.txt` and `llms-full.txt`.
+book cards and the Google product data (JSON-LD) on the home page and on `agentic-ai-patterns/`, plus
+`llms.txt` and `llms-full.txt`.
 Exit code `0` = all match, `1` = something is out of date, `2` = Gumroad could not be reached.
 
 It reads the public product data at `https://vamsipenmetsa.gumroad.com/l/<slug>.json`, so it needs no login

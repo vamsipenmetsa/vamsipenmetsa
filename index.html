@@ -1233,6 +1233,7 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
 @media(prefers-reduced-motion:reduce){.fb-track{scroll-behavior:auto}}
 
 
+a .logo-full{display:none!important}
 /* ---- media glare: soft diagonal sheen, hairline edge, gentle vignette ---- */
 .media-frame,.talk-photo,.shot-trigger,.album-cover{position:relative;isolation:isolate}
 .media-frame{display:block;border-radius:inherit;overflow:hidden}
@@ -2588,25 +2589,26 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
   })();
 
   /* in-page Gumroad checkout: load the overlay only when a visitor shows intent, never on page load.
-     Links stay normal links (new tab) if the script is blocked or slow. */
+     Links stay normal links (new tab) if the script is blocked or slow. Gumroad's script restyles
+     nothing by itself, but it appends its logo to each product link, so we remove that. */
   (function(){
     var links=Array.prototype.slice.call(document.querySelectorAll('a[href*="vamsipenmetsa.gumroad.com/l/"]'));
     if(!links.length)return;
     var state="idle",queue=null,timer=null;
+    function strip(){document.querySelectorAll("a .logo-full").forEach(function(l){l.remove()})}
     function load(){
       if(state!=="idle")return;
       state="loading";
-      links.forEach(function(a){a.classList.add("gumroad-button")});
       var sc=document.createElement("script");
       sc.src="https://gumroad.com/js/gumroad.js";
       sc.async=true;
       sc.onload=function(){
         state="ready";
+        setTimeout(strip,400);
         if(queue){var a=queue;queue=null;clearTimeout(timer);setTimeout(function(){a.click()},350)}
       };
       sc.onerror=function(){
         state="failed";
-        links.forEach(function(a){a.classList.remove("gumroad-button")});
         if(queue){var h=queue.href;queue=null;clearTimeout(timer);window.open(h,"_blank","noopener")}
       };
       document.head.appendChild(sc);
@@ -2618,7 +2620,6 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
       a.addEventListener("click",function(e){
         if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
         if(state==="ready"||state==="failed")return;
-        /* script not ready yet: hold this one click briefly, then fall back to a normal new-tab open */
         e.preventDefault();
         queue=a;
         load();
@@ -2628,6 +2629,7 @@ footer{padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));text-align:ce
         },2500);
       });
     });
+    new MutationObserver(function(){if(state==="ready")strip()}).observe(document.body,{childList:true,subtree:true});
   })();
 
   /* mobile color fab */
