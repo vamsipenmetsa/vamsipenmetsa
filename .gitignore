@@ -1,2 +1,4 @@
 vamsipenmetsa-portfolio/
 .DS_Store
+__pycache__/
+*.pyc
