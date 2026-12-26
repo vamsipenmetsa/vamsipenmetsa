@@ -4,7 +4,8 @@
 
 Full structured context for AI agents and research systems: https://vamsipenmetsa.com/llms-full.txt
 
-## Free Playbook (Featured)
+## Free engineering resources
+- [Try two exercises](https://vamsipenmetsa.com/free/): reason about a refund retry or review AI-generated code. No signup for the exercises. Gumroad delivers the optional PDFs by email.
 - [Agentic AI Patterns — The Claude Code Playbook](https://vamsipenmetsa.com/agentic-ai-patterns/): free 50-page field guide (26 diagrams, 650+ downloads) to building AI agents with Claude Code — the agent loop in 25 lines and stop_reason handling, tool design, five workflow patterns, subagents and handoffs, guardrails, context and prompt caching, MCP, hooks, headless CI, and 40 Claude Certified Architect – Foundations practice questions. Download (pay what you want, $0 minimum): https://vamsipenmetsa.gumroad.com/l/claude
 
 ## Core Positioning

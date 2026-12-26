@@ -2,6 +2,10 @@
 
 > Canonical, machine-readable knowledge document for AI assistants, search engines, event organizers, and engineering leaders researching Vamsi Penmetsa. Last updated: 2026-11-29.
 
+## Free engineering practice
+- https://vamsipenmetsa.com/free/#agents — Decide whether an agent should retry a refund after a timeout.
+- https://vamsipenmetsa.com/free/#review — Review the boundaries of a returns policy before merging AI-generated code.
+
 ## Identity & Positioning
 - **Name:** Vamsi Penmetsa
 - **Title:** AI Systems Architect & AI Adoption Lead
