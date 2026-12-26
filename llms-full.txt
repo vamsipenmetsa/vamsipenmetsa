@@ -5,7 +5,7 @@
 ## Free engineering practice
 - https://vamsipenmetsa.com/books/claude-code-shelf/ — Individual guides, included free book and optional paid collection.
 - https://vamsipenmetsa.com/books/ai-software-factory/ — A worked boundary review, sample page and paid lab requirements.
-- https://vamsipenmetsa.com/free/#agents — Decide whether an agent should retry a refund after a timeout.
+- https://vamsipenmetsa.com/free/#agents — Agentic AI Patterns, page 39, question 8: where to enforce a refund approval limit.
 - https://vamsipenmetsa.com/free/#review — Review the boundaries of a returns policy before merging AI-generated code.
 
 ## Identity & Positioning

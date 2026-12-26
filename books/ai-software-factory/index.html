@@ -10,7 +10,7 @@
 <p>The agent wrote the code and six passing tests. Both used the same wrong rule. What would your team check before merging?</p>
 <div class="actions"><a class="cta" href="#limits">Test the patch ↓</a><a href="#labs">See the labs ↓</a></div></div>
 <img src="/assets/img/books/aifactory.webp" alt="Build the AI Software Factory cover" width="600" height="600"></header>
-<section id="limits" data-demo="limits"><div><small>Review an unopened return</small><h2>One failing test can hide two defects.</h2><p>The owner accepts unopened items up to $50 through day 30, including both limits. The patch checks <code>cents &lt; 5000 and days &lt; 30</code>.</p>
+<section id="limits" data-demo="limits"><div><small>Adapted from The Day-30 Test · Pages 6–8 and 13</small><h2>One failing test can hide two defects.</h2><p>The owner accepts unopened items up to $50 through day 30, including both limits. The patch checks <code>cents &lt; 5000 and days &lt; 30</code>.</p>
 <p>A $50 return on day 30 fails. Which two tests would tell you exactly what to fix?</p>
 <details><summary>Reveal the independent checks</summary><p>Test $50 on day 29 to isolate the price. Test $49.99 on day 30 to isolate the date. Both should pass. Then check $50.01 on day 29 and $49.99 on day 31. Both need manual review.</p></details>
 <a href="https://vamsipenmetsa.gumroad.com/l/aifactory-free?utm_source=vamsipenmetsa.com&amp;utm_medium=guide&amp;utm_campaign=factory">Get the free chapter by email ↗</a></div>
