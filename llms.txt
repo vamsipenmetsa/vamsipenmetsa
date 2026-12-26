@@ -32,7 +32,9 @@ Full structured context for AI agents and research systems: https://vamsipenmets
 - [Draw Me the Agent Loop — The Claude Code Visual Bible](https://vamsipenmetsa.gumroad.com/l/claudecode) — $12
 - [The $847 Afternoon — Cut AI Agent & LLM API Costs by 60%](https://vamsipenmetsa.gumroad.com/l/agents) — $10
 - [30 Days of Claude Code — The Visual Cheatsheets](https://vamsipenmetsa.gumroad.com/l/claudesheets) — $6.99+
-- [The Claude Code Shelf — 4-Book Bundle](https://vamsipenmetsa.gumroad.com/l/ClaudeBundle) — $25.99+
+- [The Claude Code Shelf — 4-Book Bundle](https://vamsipenmetsa.gumroad.com/l/ClaudeBundle) — $22.99
+- [Build the AI Software Factory](https://vamsipenmetsa.gumroad.com/l/aifactory) — $39
+- [AI Code Review: The Day-30 Test](https://vamsipenmetsa.gumroad.com/l/aifactory-free) — Free
 - [The Azure Questions I Ask — Azure Interview Prep & AZ-104 Study Guide](https://vamsipenmetsa.gumroad.com/l/azure) — $10
 - [The Cloud Nobody Explained to You — AWS, Azure & Google Cloud Visual Guide](https://vamsipenmetsa.gumroad.com/l/cloud) — $10
 - [Who Owns This Code? — GitHub Copilot Visual Guide & GH-300 Study Guide 2026](https://vamsipenmetsa.gumroad.com/l/ghcp) — $5

@@ -39,7 +39,7 @@ def main():
     llms_full = (ROOT / "llms-full.txt").read_text()
 
     slugs = []
-    for m in re.finditer(r'<a class="book[^"]*glass" href="https://%s\.gumroad\.com/l/([A-Za-z0-9]+)' % SELLER, index):
+    for m in re.finditer(r'<a class="book[^"]*glass" href="https://%s\.gumroad\.com/l/([A-Za-z0-9_-]+)' % SELLER, index):
         if m.group(1) not in slugs:
             slugs.append(m.group(1))
 
@@ -54,7 +54,7 @@ def main():
                     if not (isinstance(o, dict) and "price" in o):
                         continue
                     # tie the price to a Gumroad product by the offer's own URL, falling back to the node's URL
-                    m = re.search(r"/l/([A-Za-z0-9]+)", str(o.get("url", ""))) or re.search(r"/l/([A-Za-z0-9]+)", str(node.get("url", "")))
+                    m = re.search(r"/l/([A-Za-z0-9_-]+)", str(o.get("url", ""))) or re.search(r"/l/([A-Za-z0-9_-]+)", str(node.get("url", "")))
                     if m:
                         jsonld_prices.setdefault(m.group(1), []).append(o["price"])
             for v in node.values():
@@ -77,7 +77,7 @@ def main():
         cents = d["price_cents"]
 
         # 1) the visible card
-        card = re.search(r'<a class="book[^"]*glass" href="https://%s\.gumroad\.com/l/%s[^"]*"[^>]*>(.*?)</a>' % (SELLER, slug), index, re.S)
+        card = re.search(rf'<a class="book[^"]*glass" href="https://{SELLER}\.gumroad\.com/l/{re.escape(slug)}(?![\w-])[^"]*"[^>]*>(.*?)</a>', index, re.S)
         shown = None
         if card:
             pm = re.search(r'<span class="book-price[^"]*">(.*?)</span>', card.group(1), re.S)
@@ -94,7 +94,7 @@ def main():
 
         # 3) llms files: the line that links this product
         def llms_price(text):
-            ln = next((l for l in text.splitlines() if f"/l/{slug}" in l and re.search(r"\$\d|Free|free", l)), None)
+            ln = next((l for l in text.splitlines() if re.search(rf'/l/{re.escape(slug)}(?![\w-])', l) and re.search(r"\$\d|Free|free", l)), None)
             if not ln:
                 return None, True
             # the price is the LAST "$N" on an llms.txt line ("... — $10") or the "($N)" after a bold title,
@@ -136,7 +136,7 @@ def main():
     if pb_path.exists():
         pb = pb_path.read_text()
         pb_rows = []
-        for m in re.finditer(r'<a class="book" href="https://%s\.gumroad\.com/l/([A-Za-z0-9]+)[^"]*"[^>]*>(.*?)</a>' % SELLER, pb, re.S):
+        for m in re.finditer(r'<a class="book" href="https://%s\.gumroad\.com/l/([A-Za-z0-9_-]+)[^"]*"[^>]*>(.*?)</a>' % SELLER, pb, re.S):
             slug, inner = m.group(1), m.group(2)
             sp = re.findall(r"<span>(.*?)</span>", inner, re.S)
             # the price is the text after the last middle dot in the card's <span>, never a "$" inside a title
@@ -158,7 +158,7 @@ def main():
                     offers = node.get("offers")
                     for o in (offers if isinstance(offers, list) else [offers] if offers else []):
                         if isinstance(o, dict) and "price" in o:
-                            mm = re.search(r"/l/([A-Za-z0-9]+)", str(o.get("url", "")))
+                            mm = re.search(r"/l/([A-Za-z0-9_-]+)", str(o.get("url", "")))
                             if mm:
                                 node_prices.setdefault(mm.group(1), []).append(o["price"])
                     for v in node.values():

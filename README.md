@@ -8,7 +8,7 @@
   </a>
 
   <p align="center">
-    <b>Architecting a Modeling-as-a-Service platform for LSEG x Microsoft UK on Azure</b><br>
+    <b>Building cloud platforms and teaching engineers how to review AI-generated software</b><br>
     <i>Based in Warsaw, Poland | India to Poland (since 2022)</i>
   </p>
 
@@ -38,16 +38,21 @@
 
 <br>
 
+## Engineering library
+
+- [Agentic AI Patterns](https://vamsipenmetsa.com/agentic-ai-patterns/) — Start with the free Claude Code playbook.
+- [AI Code Review: The Day-30 Test](https://vamsipenmetsa.gumroad.com/l/aifactory-free) — Find the defect that six passing tests missed.
+- [Build the AI Software Factory](https://vamsipenmetsa.com/#factory) — Take a team from its first ticket to independent verification and rollout.
+
 ## About Me
 
 I'm a **Lead DevOps & Platform Engineer** building **ML/LLM platforms at enterprise scale**. I've navigated the journey from Manual Testing to Automation to DevOps to SRE to Platform Engineering to Cloud/AI.
 
-- Currently architecting a **Modeling-as-a-Service platform** for **LSEG x Microsoft UK** on Azure
+- I design Azure platforms for regulated environments.
 - **EPAM AI Ambassador** & **Microsoft Copilot Champion**
 - Conducted **150+ Technical Interviews** (Azure, DevOps, SRE, AWS) and love mentoring
 - **Tech Speaker** — Spoke at the **82nd Microsoft Azure User Group Poland meetup**
 - **12+ Certified** across Azure, AWS & GitHub
-- Worked with **LSEG, IMF, WTW, UBS, Corteva, Microsoft**
 
 ---
 
@@ -64,7 +69,7 @@ I'm a **Lead DevOps & Platform Engineer** building **ML/LLM platforms at enterpr
 > 15 April 2026 | 19:00 – 19:45
 > EPAM Warsaw Office — 82nd Microsoft Azure User Group Poland Meetup
 > **112 registered | 65 attended** | Hosted by Tomasz W. & Marek G.
-> Based on hands-on experience from the **LSEG x Microsoft** project
+> Notes on cloud and platform engineering
 
 ### Speaker Feedback
 
@@ -217,7 +222,7 @@ I'm a **Lead DevOps & Platform Engineer** building **ML/LLM platforms at enterpr
   <img src="https://img.shields.io/badge/Get%20it%20free-Agentic%20AI%20Patterns-E2704F?style=for-the-badge&logo=gumroad&logoColor=white" alt="Get Agentic AI Patterns free"/>
 </a>
 
-More from **The Interviewer's Series**: [Draw Me the Agent Loop](https://vamsipenmetsa.gumroad.com/l/claudecode) · [The $847 Afternoon](https://vamsipenmetsa.gumroad.com/l/agents) · [30 Days of Claude Code](https://vamsipenmetsa.gumroad.com/l/claudesheets) · [GitHub Copilot & GH-300](https://vamsipenmetsa.gumroad.com/l/ghcp) · [Kubernetes & CKA](https://vamsipenmetsa.gumroad.com/l/kube) · [all 11 books](https://vamsipenmetsa.com/#products)
+More from **The Interviewer's Series**: [Draw Me the Agent Loop](https://vamsipenmetsa.gumroad.com/l/claudecode) · [The $847 Afternoon](https://vamsipenmetsa.gumroad.com/l/agents) · [30 Days of Claude Code](https://vamsipenmetsa.gumroad.com/l/claudesheets) · [GitHub Copilot & GH-300](https://vamsipenmetsa.gumroad.com/l/ghcp) · [Kubernetes & CKA](https://vamsipenmetsa.gumroad.com/l/kube) · [full engineering library](https://vamsipenmetsa.com/#products)
 
 ---
 

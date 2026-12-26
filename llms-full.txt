@@ -102,7 +102,11 @@ Vamsi Penmetsa is an AI Systems Architect at EPAM Systems in Warsaw, specializin
 - **Draw Me the Agent Loop — The Claude Code Visual Bible** ($12): https://vamsipenmetsa.gumroad.com/l/claudecode
 - **The $847 Afternoon — Cut AI Agent & LLM API Costs by 60% (7 production patterns)** ($10): https://vamsipenmetsa.gumroad.com/l/agents
 - **30 Days of Claude Code — The Visual Cheatsheets (60 pages)** ($6.99+): https://vamsipenmetsa.gumroad.com/l/claudesheets
-- **The Claude Code Shelf — 4-Book Bundle** ($25.99+): https://vamsipenmetsa.gumroad.com/l/ClaudeBundle
+- **The Claude Code Shelf — 4-Book Bundle** ($22.99): https://vamsipenmetsa.gumroad.com/l/ClaudeBundle
+- **Build the AI Software Factory** ($39): https://vamsipenmetsa.gumroad.com/l/aifactory
+  A team guide to independent verification and rollout with three runnable projects and twelve templates.
+- **AI Code Review: The Day-30 Test** (Free): https://vamsipenmetsa.gumroad.com/l/aifactory-free
+  Chapter one includes a code review exercise and a worked answer key.
 - **The Azure Questions I Ask — Azure Interview Prep & AZ-104 Study Guide (37 diagrams)** ($10): https://vamsipenmetsa.gumroad.com/l/azure
 - **The Cloud Nobody Explained to You — AWS, Azure & Google Cloud Visual Guide (60 diagrams)** ($10): https://vamsipenmetsa.gumroad.com/l/cloud
 - **Who Owns This Code? — GitHub Copilot Visual Guide & GH-300 Study Guide 2026 (40 practice questions)** ($5): https://vamsipenmetsa.gumroad.com/l/ghcp
