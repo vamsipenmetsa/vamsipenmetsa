@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build the AI Software Factory | Vamsi Penmetsa</title>
+<meta name="description" content="Try a free AI code review. Then practise independent acceptance tests, release decisions and capacity planning with three offline engineering projects.">
+<link rel="canonical" href="https://vamsipenmetsa.com/books/ai-software-factory/">
+<meta property="og:image" content="https://vamsipenmetsa.com/assets/img/books/aifactory.webp">
+<link rel="stylesheet" href="/assets/guide.css"></head><body>
+<nav aria-label="Site"><a href="/">Vamsi Penmetsa</a><a href="/free/">Free exercises</a><a href="/#products">All books</a></nav>
+<main><header><div><small>Engineering teams / Field guide and labs</small><h1>Build the AI Software Factory</h1>
+<p>The agent wrote the code and six passing tests. Both used the same wrong rule. What would your team check before merging?</p>
+<p>Start with one fictional return. Follow the decision from a business rule to a pull request, a release and a capacity review.</p>
+<div class="actions"><a class="cta" href="https://vamsipenmetsa.gumroad.com/l/aifactory-free?utm_source=vamsipenmetsa.com&amp;utm_medium=guide&amp;utm_campaign=factory">Get the free chapter ↗</a><a href="#labs">See the labs ↓</a></div></div>
+<img src="/assets/img/books/aifactory.webp" alt="Build the AI Software Factory cover" width="600" height="600"></header>
+<section><div><small>Try the review / No setup</small><h2>One failing test can hide two defects.</h2><p>The owner accepts unopened items up to $50 through day 30, including both limits. The patch checks <code>cents &lt; 5000 and days &lt; 30</code>.</p>
+<p>A $50 return on day 30 fails. Which two tests would tell you exactly what to fix?</p>
+<details><summary>Reveal the independent checks</summary><p>Test $50 on day 29 to isolate the price. Test $49.99 on day 30 to isolate the date. Both should pass. Then check $50.01 on day 29 and $49.99 on day 31. Both need manual review.</p></details>
+<p>The free chapter includes the policy, the review exercise and a worked answer. No model or installation required.</p></div>
+<figure><a href="/assets/img/books/factory-review.webp"><img src="/assets/img/books/factory-review.webp" alt="Open page 10 of The Day-30 Test" width="1203" height="1700"></a><figcaption><a href="/assets/img/books/factory-review.webp">Open page 10 at full size ↗</a></figcaption><details><summary>Read the review note as text</summary><p>R17 allows day 30. With unopened=True, cents=4999, days=30, this patch returns REVIEW. Expected APPROVE. Please add that case before changing the comparison. Keep the upper price boundary in a separate test.</p></details></figure></section>
+<section class="contents" id="labs"><small>Full edition / Three offline projects</small><h2>What changes when a team owns the decision?</h2>
+<div class="grid"><div><h3>01 · Acceptance</h3><p>Run a change that passes a basic check but fails an independent test. Explain the difference before approving the fix.</p></div><div><h3>02 · Release</h3><p>Follow a rule change across two local Git repositories. Spot mismatched evidence and decide when to ask for a new review.</p></div><div><h3>03 · Capacity</h3><p>Six workers fit at steady state. Check whether the old and new workers fit together while the queue drains.</p></div></div>
+<p>The paid kit includes the 123-page book, architecture labs, a 15-page fillable workbook, three Python projects, an offline assessment and a quick start.</p>
+<p class="aside">The projects simulate engineering decisions. They do not call a live model or deploy to a cluster. Use Python 3.10 or later. The release lab also needs Git 2.28 or later on a POSIX system.</p>
+<div class="actions"><a class="cta" href="https://vamsipenmetsa.gumroad.com/l/aifactory?utm_source=vamsipenmetsa.com&amp;utm_medium=guide&amp;utm_campaign=factory">See the full kit on Gumroad ↗</a><a href="/free/#review">Just try the exercise</a></div></section></main>
+<footer><a href="/free/">Free resources</a><a href="/books/claude-code-shelf/">Learning Claude Code individually? →</a></footer></body></html>

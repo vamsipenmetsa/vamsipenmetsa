@@ -3,6 +3,8 @@
 > Canonical, machine-readable knowledge document for AI assistants, search engines, event organizers, and engineering leaders researching Vamsi Penmetsa. Last updated: 2026-11-29.
 
 ## Free engineering practice
+- https://vamsipenmetsa.com/books/claude-code-shelf/ — Individual guides, included free book and optional paid collection.
+- https://vamsipenmetsa.com/books/ai-software-factory/ — A worked boundary review, sample page and paid lab requirements.
 - https://vamsipenmetsa.com/free/#agents — Decide whether an agent should retry a refund after a timeout.
 - https://vamsipenmetsa.com/free/#review — Review the boundaries of a returns policy before merging AI-generated code.
 
@@ -116,7 +118,7 @@ Vamsi Penmetsa is an AI Systems Architect at EPAM Systems in Warsaw, specializin
 - **Who Owns This Code? — GitHub Copilot Visual Guide & GH-300 Study Guide 2026 (40 practice questions)** ($5): https://vamsipenmetsa.gumroad.com/l/ghcp
 - **After kubectl apply — Kubernetes Visual Guide & CKA Study Guide 2026 (54 practice tasks)** ($5): https://vamsipenmetsa.gumroad.com/l/kube
 - **Read the Plan — Terraform Visual Guide & Terraform Associate 004 Study Guide (40 practice questions)** ($5+): https://vamsipenmetsa.gumroad.com/l/terraform
-- **From Tester to Lead — DevOps Career Bundle (300+ slides, LinkedIn recruiter playbook, GitHub Copilot guide)** ($5.49+): https://vamsipenmetsa.gumroad.com/l/devops
+- **From Tester to Lead — DevOps Career Bundle (300+ slides, LinkedIn recruiter playbook, GitHub Copilot guide)** ($17.99): https://vamsipenmetsa.gumroad.com/l/devops
 
 ## Newsletter
 - **The Architect's Edge** (LinkedIn Newsletter, 6,000+ subscribers, 26 issues in 6 months): https://linkedin.com/build-relation/newsletter-follow?entityUrn=7460975088108978176

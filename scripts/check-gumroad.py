@@ -67,6 +67,21 @@ def main():
         walk(json.loads(blk))
 
     problems, rows = [], []
+    catalog = json.loads((ROOT / 'assets' / 'catalog.json').read_text())
+    for missing in sorted(set(catalog) - set(slugs)):
+        problems.append(f'{missing}: missing homepage card')
+    for extra in sorted(set(slugs) - set(catalog)):
+        problems.append(f'{extra}: missing catalog entry')
+    if len(slugs) != len(re.findall(r'<a class="book[^"]*glass" href="https://%s\.gumroad\.com/l/' % SELLER, index)):
+        problems.append('Duplicate homepage card')
+    links = (ROOT / 'links' / 'index.html').read_text()
+    free = (ROOT / 'free' / 'index.html').read_text()
+    for route, required in [('claude-code-shelf', {'claudecode','agents','claudesheets','ClaudeBundle'}),
+                            ('ai-software-factory', {'aifactory-free','aifactory'})]:
+        page = (ROOT / 'books' / route / 'index.html').read_text()
+        destinations = set(re.findall(r'https://vamsipenmetsa\.gumroad\.com/l/([\w-]+)', page))
+        if destinations != required or f'/books/{route}/' not in index:
+            problems.append(f'{route}: check landing page destinations')
     for slug in slugs:
         try:
             d = fetch(slug)
@@ -75,6 +90,13 @@ def main():
             return 2
         want = expected_text(d)
         cents = d["price_cents"]
+        if not d.get('is_published') or catalog.get(slug) != want:
+            problems.append(f'{slug}: unpublished or catalog price differs from {want}')
+        if slug in {'aifactory-free', 'claude'} and (cents != 0 or f'/l/{slug}?' not in free):
+            problems.append(f'{slug}: missing free link or nonzero minimum')
+        for link in re.findall(r'<a class="item" href="https://vamsipenmetsa\.gumroad\.com/l/' + re.escape(slug) + r'(?=[?"])[^>]*>(.*?)</a>', links, re.S):
+            if f'<span class="price">{want}</span>' not in link:
+                problems.append(f'{slug}: incorrect links page price')
 
         # 1) the visible card
         card = re.search(rf'<a class="book[^"]*glass" href="https://{SELLER}\.gumroad\.com/l/{re.escape(slug)}(?![\w-])[^"]*"[^>]*>(.*?)</a>', index, re.S)
@@ -96,7 +118,7 @@ def main():
         def llms_price(text):
             ln = next((l for l in text.splitlines() if re.search(rf'/l/{re.escape(slug)}(?![\w-])', l) and re.search(r"\$\d|Free|free", l)), None)
             if not ln:
-                return None, True
+                return None, False
             # the price is the LAST "$N" on an llms.txt line ("... — $10") or the "($N)" after a bold title,
             # never a "$" inside a book title such as "The $847 Afternoon"
             ms = re.findall(r"\$\s?([0-9]+(?:\.[0-9]{2})?)(\+?)", ln)
@@ -113,7 +135,9 @@ def main():
                     def group(self, i): return self._a if i == 1 else self._b
                 m = _M2(*ms[-1])
             if not m:
-                return ln, True
+                return ln, cents == 0 and bool(re.search(r'\bfree\b', ln, re.I))
+            if cents == 0:
+                return ln, float(m.group(1)) == 0
             val = float(m.group(1)) * 100
             return ln, abs(val - cents) < 1 and (bool(m.group(2)) == (d["is_pay_what_you_want"] and cents > 0))
 

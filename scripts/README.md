@@ -2,6 +2,8 @@
 
 ## check-gumroad.py
 
+`assets/catalog.json` lists the intentionally featured offers. Keep the exact case of Gumroad slugs. Update this manifest only after confirming the live price and deciding which products belong on the website. The checker flags missing cards, unpublished products, landing page mismatches and nonzero free offers. It does not verify delivery or discover unfeatured seller products.
+
 Compares every book price on the site with Gumroad's live data. It never edits a file.
 
 ```
