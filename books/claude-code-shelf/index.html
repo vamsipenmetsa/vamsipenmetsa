@@ -4,14 +4,13 @@
 <meta name="description" content="Start with the free agent loop. Compare three paid guides on Claude Code architecture, daily practice and cost controls before buying the bundle.">
 <link rel="canonical" href="https://vamsipenmetsa.com/books/claude-code-shelf/">
 <meta property="og:image" content="https://vamsipenmetsa.com/assets/img/books/the-claude-code-shelf.webp">
-<link rel="stylesheet" href="/assets/guide.css"></head><body>
+<link rel="stylesheet" href="/assets/guide.css"><link rel="stylesheet" href="/assets/practice.css"><script defer src="/assets/practice.js"></script></head><body>
 <nav aria-label="Site"><a href="/">Vamsi Penmetsa</a><a href="/free/">Free exercises</a><a href="/#products">All books</a></nav>
 <main><header><div><small>Individual practice / Four guides</small><h1>The Claude Code Shelf</h1>
 <p>Your agent calls a tool twice. Did the first call fail, did the reply arrive late, or did the agent lose track of what it did?</p>
-<p>Start with the free playbook. Add the paid guides if you want to trace the architecture, practise a workflow each day or set a spending limit.</p>
-<div class="actions"><a class="cta" href="/free/#agents">Try the free exercise</a><a href="#compare">Compare the guides ↓</a></div></div>
+<div class="actions"><a class="cta" href="#tools">Try a tool call ↓</a><a href="#compare">Compare the guides ↓</a></div></div>
 <img src="/assets/img/books/the-claude-code-shelf.webp" alt="The Claude Code Shelf collection" width="400" height="400"></header>
-<section><div><small>Inside the free playbook</small><h2>Can you match every tool call to a result?</h2>
+<section id="tools" data-demo="tools"><div><small>Inside the free playbook</small><h2>Can you match every tool call to a result?</h2>
 <p>Imagine the model asks for an order lookup and a stock check in the same turn. Only one succeeds. What goes back into the conversation?</p>
 <details><summary>Check your answer</summary><p>Send both results in the next user message. Match each <code>tool_result</code> to its original <code>tool_use_id</code>. Mark the failed one with <code>is_error: true</code>. A missing result leaves the agent without a complete record of the turn.</p></details>
 <a href="/agentic-ai-patterns/">Read about Agentic AI Patterns →</a></div>

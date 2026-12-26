@@ -1,0 +1,14 @@
+.practice{margin:18px 0;display:grid;gap:8px;min-width:0}
+.practice button,.practice select{appearance:auto;font:inherit;font-size:16px;font-weight:550;text-align:left;border:1px solid #bdcfd5;border-radius:10px;background:#f7fafb;color:#122c43;min-height:46px;padding:10px 14px;cursor:pointer;width:100%;white-space:normal}
+.practice button:hover,.practice select:hover{border-color:#08746d}
+.practice button[aria-pressed=true]{background:#10334a;color:white;border-color:#10334a}
+.practice output{color:#12493f;line-height:1.5;font-size:16px}
+.practice output:not(:empty){padding:12px 14px;background:#e8f6f2;border-radius:10px}
+.practice :focus-visible{outline:3px solid #ab4c00;outline-offset:2px}
+.limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.limits label{font-size:14px;font-weight:650;color:#435669}
+.limits select{margin-top:6px;padding:8px}
+footer a,nav a,summary{display:flex;align-items:center;min-height:44px}
+summary{display:list-item;line-height:1.5;min-height:0;padding-block:10px}
+details{padding-block:4px}details[open]{padding-bottom:12px}
+@media(max-width:740px){header img{display:none}nav,footer{padding:10px 0;gap:4px 16px}article>img{width:86px}article{gap:12px}header a{min-height:44px;padding-block:8px}header .actions{gap:6px;margin-top:16px}header .actions .cta{width:100%;text-align:center}figure img{max-height:290px}section,article{scroll-margin-top:12px}}

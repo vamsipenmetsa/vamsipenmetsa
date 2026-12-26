@@ -1,3 +1,33 @@
+/* Prioritise readable, immediately available content over entrance effects. */
+:root{--bg:#0c1b30;--bg-2:#142941;--fg:#f4f8ff;--fg-2:#b5c5d8}
+:root[data-theme=light]{--bg:#f5f7f8;--bg-2:#fff;--fg:#10263a;--fg-2:#465a6d}
+html{scroll-behavior:auto!important;scroll-padding-top:76px}
+#biz-card,#intro,#scroll-hint,.hero .chips,.hero-floats{display:none!important}
+.js .reveal,.js .reveal [data-stagger]>*,.hero,.hero-copy,.hero h1,.hero .name,.hero .role,.hero .eyebrow,.hero .portrait{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+.hero .name,.hero .name span{color:var(--fg);-webkit-text-fill-color:currentColor;background:none}
+.hero h1{font-size:clamp(52px,7.4vw,104px);letter-spacing:-.06em;line-height:.99;margin:18px 0}
+.hero .name span{display:block}
+.hero .portrait{max-width:350px;margin:auto;border-radius:28px;overflow:hidden}
+.hero .portrait img{object-fit:cover;display:block}
+.hero .eyebrow{font:650 13px/1.6 var(--font-body);letter-spacing:.03em;white-space:normal}
+.hero .role{font-size:clamp(17px,1.6vw,21px);color:var(--fg-2);margin:0}
+.wrap .hero{--p:0!important;min-height:0;margin-top:100px;padding-block:40px;gap:32px;backdrop-filter:none;contain:layout}
+.wrap .hero h1{letter-spacing:-.045em}
+.wrap .hero .role,.wrap .why-item span{color:var(--fg)}
+.wrap .why-item span{font-size:15px}
+.wrap .why{margin-top:0}
+.wrap .why-item{display:flex;align-items:flex-start;flex-direction:column;gap:6px;border:1px solid var(--hairline);background:var(--bg-2);text-decoration:none}
+.wrap .why-item:hover{border-color:#118075}
+.wrap .why-item b{font:700 20px/1.2 var(--font-body);color:var(--fg);letter-spacing:-.025em}
+main.wrap{row-gap:clamp(28px,4vw,58px)}
+.wrap .hero .eyebrow{color:var(--fg-2)}
+.wrap .hero h1,.wrap .hero h1 span,.wrap .hero .role{background:none!important;-webkit-text-fill-color:var(--fg)!important}
+.wrap .hero-visual{align-self:center}
+@media(max-width:960px){#color-fab{display:none!important}.wrap .hero-visual{margin-bottom:0!important}.wrap .why-item{padding:16px 18px}.wrap .why-item b{font-size:18px}}
+.glass:not(.dock){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.dock-nav a{min-height:40px}
+@media(max-width:960px){.wrap .hero{padding-block:24px;gap:14px}.hero .portrait{max-width:150px}.hero h1{margin:12px 0}.hero .role{margin-inline:auto}.hero .name span{display:inline}.hero h1{font-size:clamp(32px,8.8vw,64px)}}
+@media(max-width:540px){.hero .eyebrow{font-size:12px}.wrap .hero{margin-top:68px}.dock-nav a[href="#testimonials"],.dock-nav a[href="#experience"],.dock-nav a[href="#certifications"]{display:none!important}.hero .start-actions a{min-height:44px}}
 /* Reading paths and book spotlight */
 .hero .hero-proof,.hero .chips-meta{display:none}
 .hero .role{max-width:49ch;line-height:1.55}

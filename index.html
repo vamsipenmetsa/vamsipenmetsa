@@ -37,10 +37,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/img/vamsi-penmetsa-avatar.webp" type="image/webp" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Geist+Mono:wght@400..600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Geist+Mono:wght@400..600&display=swap"></noscript>
+<link rel="preload" as="style" href="assets/library.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1457,9 +1454,7 @@ a .logo-full{display:none!important}
   <div class="intro-bg"></div>
   <div class="intro-h1"><span class="hi">Hello I'm</span><span class="first">Vamsi</span> <span class="last">Penmetsa</span></div>
 </div>
-<canvas id="aurora" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-<canvas id="net" aria-hidden="true"></canvas>
+<script>document.documentElement.classList.remove('bc-on','intro-on');</script>
 
 <nav class="dock glass" aria-label="Primary sections">
   <div class="dock-nav">
@@ -1492,9 +1487,9 @@ a .logo-full{display:none!important}
   <section class="hero" id="top" aria-label="Introduction">
     <div class="hero-copy">
       <span class="eyebrow">AI Systems Architect &middot; Conference Speaker &middot; Warsaw</span>
-      <h1><span class="hi">Hello I'm</span><span class="holo name"><span class="first">Vamsi</span> <span class="last">Penmetsa</span></span></h1>
-      <p class="role"><span class="part">I help engineers take <strong>AI systems from prototype to production</strong>. My books and talks cover code review, cloud architecture and the decisions teams own after deployment.</span></p>
-      <div class="start-actions"><a href="/free/">Try the free exercises →</a><a href="/books/ai-software-factory/">Explore the team labs →</a></div>
+      <h1><span class="name"><span class="first">Vamsi</span> <span class="last">Penmetsa</span></span></h1>
+      <p class="role">I help engineers take AI systems into production. My guides and talks cover agent design, code review and cloud architecture.</p>
+      <div class="start-actions"><a href="/free/">Try a free exercise →</a><a href="#speaking">Explore my talks</a></div>
       <div class="hero-proof" role="group" aria-label="Credentials">
         <a href="#speaking"><img src="assets/img/wawtech.webp" alt="" width="28" height="28" decoding="async"><span>WAWTech 2026 &middot; Day 1</span></a>
         <a class="hp-free" href="#free-playbook"><img src="assets/img/books/agentic-ai-patterns.webp" alt="" width="28" height="28" decoding="async"><span>Free AI Playbook</span></a>
@@ -1545,10 +1540,10 @@ a .logo-full{display:none!important}
     </div>
   </section>
 
-  <div class="why" data-stagger role="group" aria-label="Why invite me">
-    <div class="why-item glass"><b>3,000+</b><span>paid registrations at WAWTech 2026. Opened its Engineering stage on Day 1.</span></div>
-    <div class="why-item glass"><b>2 talks</b><span>in one day on running agentic AI in regulated environments. 300+ in the WAWTech session.</span></div>
-    <div class="why-item glass"><b>200+</b><span>technical interviews conducted across Azure, SRE, DevOps, Python and AWS.</span></div>
+  <div class="why" role="group" aria-label="Talks and live exercises">
+    <a class="why-item glass" href="#gallery"><b>WAWTech 2026</b><span>Watch the Engineering stage opening →</span></a>
+    <a class="why-item glass" href="/books/claude-code-shelf/"><b>Agent design</b><span>Handle a failed tool call →</span></a>
+    <a class="why-item glass" href="/books/ai-software-factory/"><b>Code review</b><span>Find two bugs in a returns policy →</span></a>
   </div>
 
   <section class="section reveal" id="free-playbook" aria-labelledby="fp-title">
@@ -1657,17 +1652,17 @@ a .logo-full{display:none!important}
     <div class="sec-head"><h2>On Stage</h2><span class="meta">Video &middot; Photo albums by talk</span></div>
     <div class="vid-head"><h3>Short clips</h3><span>Swipe &rarr;</span></div>
     <div class="videos" data-stagger>
-      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-on-stage.webp" aria-label="Vertical video of Vamsi Penmetsa on stage at WAWTech 2026 beside The Harness Layer title slide"><source src="assets/talks/wawtech-video-on-stage.mp4" type="video/mp4"></video></div><figcaption><b>WAWTech 2026</b>The Harness Layer on the Engineering stage</figcaption></figure>
-      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-stage-wide.webp" aria-label="Vertical video of Vamsi Penmetsa speaking on the WAWTech Engineering stage"><source src="assets/talks/wawtech-video-stage-wide.mp4" type="video/mp4"></video></div><figcaption><b>WAWTech 2026</b>On the Engineering stage</figcaption></figure>
-      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/wawtech-video-in-the-hall.webp" aria-label="Selfie video in the WAWTech Engineering stage hall with the audience"><source src="assets/talks/wawtech-video-in-the-hall.mp4" type="video/mp4"></video></div><figcaption><b>WAWTech 2026</b>In the hall at WAWTech</figcaption></figure>
-      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/cloudyna-video-room.webp" aria-label="Vertical video of the Cloudyna Meetup Warszawa room before the talk"><source src="assets/talks/cloudyna-video-room.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>The room at the evening meetup</figcaption></figure>
-      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/cloudyna-01.jpg" aria-label="Opening clip from Cloudyna Meetup Warszawa — agentic AI meets regulated environments"><source src="assets/talks/cloudyna-01.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>Opening &mdash; agentic AI meets regulated environments</figcaption></figure>
-      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/cloudyna-02.jpg" aria-label="Clip from Cloudyna Meetup Warszawa — introducing the harness layer"><source src="assets/talks/cloudyna-02.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>Introducing the harness layer</figcaption></figure>
-      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/cloudyna-03.jpg" aria-label="Clip from Cloudyna Meetup Warszawa — from LLM to agentic AI"><source src="assets/talks/cloudyna-03.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>From LLM to agentic AI: each step adds one thing</figcaption></figure>
-      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/cloudyna-04.jpg" aria-label="Clip from Cloudyna Meetup Warszawa — governance patterns that don't kill velocity"><source src="assets/talks/cloudyna-04.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>Governance patterns that don&rsquo;t kill velocity</figcaption></figure>
-      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/cloudyna-05.jpg" aria-label="Clip from Cloudyna Meetup Warszawa — the maker-checker pattern"><source src="assets/talks/cloudyna-05.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>The maker-checker pattern</figcaption></figure>
-      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/cloudyna-06.jpg" aria-label="Clip from Cloudyna Meetup Warszawa — from experiment to enterprise deployment"><source src="assets/talks/cloudyna-06.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>From experiment to enterprise deployment</figcaption></figure>
-      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline poster="assets/talks/cloudyna-07.jpg" aria-label="Q&A clip from Cloudyna Meetup Warszawa"><source src="assets/talks/cloudyna-07.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>Q&amp;A with the audience</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline data-poster="assets/talks/wawtech-video-on-stage.webp" aria-label="Vertical video of Vamsi Penmetsa on stage at WAWTech 2026 beside The Harness Layer title slide"><source src="assets/talks/wawtech-video-on-stage.mp4" type="video/mp4"></video></div><figcaption><b>WAWTech 2026</b>The Harness Layer on the Engineering stage</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline data-poster="assets/talks/wawtech-video-stage-wide.webp" aria-label="Vertical video of Vamsi Penmetsa speaking on the WAWTech Engineering stage"><source src="assets/talks/wawtech-video-stage-wide.mp4" type="video/mp4"></video></div><figcaption><b>WAWTech 2026</b>On the Engineering stage</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline data-poster="assets/talks/wawtech-video-in-the-hall.webp" aria-label="Selfie video in the WAWTech Engineering stage hall with the audience"><source src="assets/talks/wawtech-video-in-the-hall.mp4" type="video/mp4"></video></div><figcaption><b>WAWTech 2026</b>In the hall at WAWTech</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline data-poster="assets/talks/cloudyna-video-room.webp" aria-label="Vertical video of the Cloudyna Meetup Warszawa room before the talk"><source src="assets/talks/cloudyna-video-room.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>The room at the evening meetup</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline data-poster="assets/talks/cloudyna-01.jpg" aria-label="Opening clip from Cloudyna Meetup Warszawa — agentic AI meets regulated environments"><source src="assets/talks/cloudyna-01.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>Opening &mdash; agentic AI meets regulated environments</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline data-poster="assets/talks/cloudyna-02.jpg" aria-label="Clip from Cloudyna Meetup Warszawa — introducing the harness layer"><source src="assets/talks/cloudyna-02.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>Introducing the harness layer</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline data-poster="assets/talks/cloudyna-03.jpg" aria-label="Clip from Cloudyna Meetup Warszawa — from LLM to agentic AI"><source src="assets/talks/cloudyna-03.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>From LLM to agentic AI: each step adds one thing</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline data-poster="assets/talks/cloudyna-04.jpg" aria-label="Clip from Cloudyna Meetup Warszawa — governance patterns that don't kill velocity"><source src="assets/talks/cloudyna-04.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>Governance patterns that don&rsquo;t kill velocity</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline data-poster="assets/talks/cloudyna-05.jpg" aria-label="Clip from Cloudyna Meetup Warszawa — the maker-checker pattern"><source src="assets/talks/cloudyna-05.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>The maker-checker pattern</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline data-poster="assets/talks/cloudyna-06.jpg" aria-label="Clip from Cloudyna Meetup Warszawa — from experiment to enterprise deployment"><source src="assets/talks/cloudyna-06.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>From experiment to enterprise deployment</figcaption></figure>
+      <figure class="vid glass"><div class="media-frame"><video controls preload="none" playsinline data-poster="assets/talks/cloudyna-07.jpg" aria-label="Q&A clip from Cloudyna Meetup Warszawa"><source src="assets/talks/cloudyna-07.mp4" type="video/mp4"></video></div><figcaption><b>Cloudyna Meetup</b>Q&amp;A with the audience</figcaption></figure>
     </div>
     <div class="albums">
       <article class="album glass" id="album-wawtech">
@@ -2376,8 +2371,7 @@ a .logo-full{display:none!important}
   "use strict";
   var root=document.documentElement;
   root.classList.add("js");
-  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer=window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var reduced=true, finePointer=false;
   var lowPower=window.matchMedia("(hover: none), (max-width: 760px)").matches;
 
   /* reveal — initialised first so a failure in any later module can never leave content hidden */
@@ -2576,6 +2570,16 @@ a .logo-full{display:none!important}
     visual.addEventListener("pointerleave",function(){portrait.style.transform=""});
   }
 
+  /* Fetch posters only near the visible part of the gallery. */
+  var posters=document.querySelectorAll('video[data-poster]');
+  function loadPoster(v){v.poster=v.dataset.poster;v.removeAttribute('data-poster')}
+  if('IntersectionObserver' in window){
+    var previews=new IntersectionObserver(function(entries,observer){
+      entries.forEach(function(entry){if(entry.isIntersecting){loadPoster(entry.target);observer.unobserve(entry.target)}});
+    },{rootMargin:'300px'});
+    posters.forEach(function(v){previews.observe(v)});
+  }else{posters.forEach(loadPoster)}
+
   /* dock */
   var nav=document.querySelector(".dock-nav"),ind=document.querySelector(".dock-ind");
   var links=nav?Array.prototype.slice.call(nav.querySelectorAll("a[href^='#']")):[];
@@ -2660,7 +2664,7 @@ a .logo-full{display:none!important}
       ["mouseleave","focusout"].forEach(function(ev){panel.addEventListener(ev,function(){st.paused=false})});
       st.timer=null;
       st.start=function(){
-        if(reduced||st.timer||pages()<2)return;
+        if(reduced||st.timer||pages()<2||!track.hasAttribute('data-autoplay'))return;
         st.timer=setInterval(function(){if(st.paused||document.hidden)return;go(st.i>=pages()-1?0:st.i+1)},5500);
       };
       st.stop=function(){if(st.timer){clearInterval(st.timer);st.timer=null}};
