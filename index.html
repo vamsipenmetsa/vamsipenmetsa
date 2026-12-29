@@ -818,7 +818,8 @@ a .logo-full{display:none!important}
 <link rel="stylesheet" href="assets/library.css">
 <style>
 @media(min-width:961px){.hero-visual{order:1}}
-/* A fixed network, with a single moving light on pointer devices. */
+/* Keep the static fallback until a pointer enters. */
+#field canvas{position:absolute;inset:0;width:100%;height:100%}
 #field{position:fixed;z-index:-1;inset:0;pointer-events:none;overflow:hidden;color:#42c7bc;background:radial-gradient(ellipse at 82% 16%,#008d862e,transparent 53%),radial-gradient(ellipse at 3% 74%,#f48a241c,transparent 44%)}
 [data-theme=light] #field{color:#167571}
 #field svg{width:100%;height:100%;opacity:.34}
@@ -1748,17 +1749,74 @@ a .logo-full{display:none!important}
     try{localStorage.setItem("theme",next)}catch(e){}
   });
 
-  // No idle loop. Coalesce pointer events and move only the light layer.
+  // Build the graph only on first hover. Keep the SVG fallback on touch.
   (function(){
-    var light=document.getElementById('light'),frame=0,x,y;
-    var motion=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-    function draw(){frame=0;light.style.transform='translate3d('+x+'px,'+y+'px,0)';light.style.opacity='1'}
-    function move(e){if(e.pointerType==='touch')return;x=e.clientX-290;y=e.clientY-290;if(!frame)frame=requestAnimationFrame(draw)}
-    function hide(){cancelAnimationFrame(frame);frame=0;light.style.opacity='0'}
-    function sync(){hide();window.removeEventListener('pointermove',move);if(motion.matches&&!document.hidden)window.addEventListener('pointermove',move,{passive:true})}
-    document.documentElement.addEventListener('pointerleave',hide);
-    window.addEventListener('blur',hide);document.addEventListener('visibilitychange',sync);
-    if(motion.addEventListener)motion.addEventListener('change',sync);sync();
+    const field=document.getElementById('field'), light=document.getElementById('light');
+    const motion=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+    const canvas=document.createElement('canvas');
+    let ctx,nodes=[],links=[],frame=0,last=0,active=false,x=0,y=0;
+    function build(){
+      const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,1.5,Math.sqrt(3200000/(w*h)));
+      canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);
+      const cols=Math.ceil(w/135), rows=Math.ceil(h/135), count=Math.min(112,cols*rows);
+      const nx=Math.min(count,Math.max(1,Math.round(Math.sqrt(count*w/h)))),ny=Math.max(1,Math.floor(count/nx));
+      let seed=47;
+      function offset(){seed=seed*16807%2147483647;return .15+.7*seed/2147483647}
+      nodes=[];links=[];
+      for(let i=0;i<nx*ny;i++){
+        const a=(i%nx+offset())*w/nx,b=(Math.floor(i/nx)+offset())*h/ny;
+        const n={a,b,x:a,y:b,k:0};nodes.push(n);
+        if(i%nx)links.push([nodes[i-1],n]);
+        if(i>=nx)links.push([nodes[i-nx],n]);
+        if(i>=nx&&i%nx&&i%3===1)links.push([nodes[i-nx-1],n]);
+      }
+      field.prepend(canvas);field.querySelector('svg').style.display='none';
+    }
+    function wake(){if(!frame)frame=requestAnimationFrame(draw)}
+    function draw(now){
+      frame=0;
+      const ease=1-Math.exp(-Math.min(48,last?now-last:16)/82);last=now;
+      let moving=false;
+      for(const n of nodes){
+        const reach=active?Math.max(0,1-Math.hypot(x-n.a,y-n.b)/240):0;
+        const tx=n.a+(x-n.a)*reach*.94,ty=n.b+(y-n.b)*reach*.94;
+        if(Math.abs(tx-n.x)+Math.abs(ty-n.y)+30*Math.abs(n.k-reach)>.15){
+          n.x+=(tx-n.x)*ease;n.y+=(ty-n.y)*ease;n.k+=(reach-n.k)*ease;moving=true;
+        }else{n.x=tx;n.y=ty;n.k=reach}
+      }
+      const ink=isDark()?'#62e3d5':'#006e70';
+      ctx.clearRect(0,0,innerWidth,innerHeight);ctx.strokeStyle=ink;
+      function line(a,b,u,v){ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(u,v);ctx.stroke()}
+      for(const [a,b] of links){ctx.globalAlpha=.18+.47*Math.max(a.k,b.k);line(a.x,a.y,b.x,b.y)}
+      nodes.forEach((n,i)=>{
+        if(active&&n.k>0){
+          ctx.globalAlpha=n.k*.85;line(n.x,n.y,x,y);
+          ctx.beginPath();ctx.arc(n.x,n.y,6+6*n.k,0,Math.PI*2);ctx.stroke();
+        }
+        ctx.globalAlpha=.5+.5*n.k;ctx.fillStyle=i%6===0?'#ed8728':ink;
+        ctx.beginPath();ctx.arc(n.x,n.y,2.2+3*n.k,0,Math.PI*2);ctx.fill();
+      });
+      if(active){light.style.transform=`translate3d(${x-290}px,${y-290}px,0)`;light.style.opacity='1'}
+      if(moving)wake();else last=0;
+    }
+    function move(e){
+      if(e.pointerType==='touch')return;
+      if(!canvas.isConnected){ctx=canvas.getContext('2d');if(!ctx)return;build()}
+      x=e.clientX;y=e.clientY;active=true;wake();
+    }
+    function leave(){active=false;light.style.opacity='0';if(canvas.isConnected)wake()}
+    function reset(){
+      active=false;cancelAnimationFrame(frame);frame=last=0;light.style.opacity='0';
+      canvas.remove();canvas.width=0;field.querySelector('svg').style.display='';
+    }
+    function sync(){
+      reset();window.removeEventListener('pointermove',move);
+      if(motion.matches&&!document.hidden)window.addEventListener('pointermove',move,{passive:true});
+    }
+    new MutationObserver(()=>{if(canvas.isConnected)wake()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+    document.documentElement.addEventListener('pointerleave',leave);
+    window.addEventListener('blur',leave);window.addEventListener('resize',reset);
+    document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);sync();
   })();
   var posters=document.querySelectorAll('video[data-poster]');
   function loadPoster(v){v.poster=v.dataset.poster;v.removeAttribute('data-poster')}
