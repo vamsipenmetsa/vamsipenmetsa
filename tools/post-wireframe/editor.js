@@ -75,7 +75,7 @@ function draw(){
   const example=!started;
   $('author').textContent=example?'Vamsi Penmetsa':author||'Your name';
   $('role').textContent=example?'@vamsipenmetsa':handle;
-  const src=example?'/assets/img/vamsi-penmetsa-avatar-192.webp':avatar;
+  const src=example?'/assets/img/blue-avatar.webp':avatar;
   $('badge').replaceChildren(src ? photo(src,'avatar') : author.split(/\s+/).slice(0,2).map(x=>Array.from(x)[0]).join('').toUpperCase()||'?');
   $('badge').style.background=selected.fg;$('badge').style.color=selected.bg;
   $('length').textContent=text.length+' / 900';
