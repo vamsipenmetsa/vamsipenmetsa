@@ -838,6 +838,7 @@ a .logo-full{display:none!important}
 <script src="/assets/appearance.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/appearance.css?stage">
+<link rel="stylesheet" href="/assets/home-notes.css">
 </head>
 <body class="vp-home">
 <a class="vp-skip" href="#vp-main">Skip to content</a><div class="vp-bar"><nav class="vp-nav" aria-label="Main"><a class="vp-id" href="/"><img alt="" src="/assets/img/vamsi-penmetsa-avatar-192.webp" width="34" height="34">Vamsi Penmetsa</a><div class="vp-pages"><a href="/tools/">Tools</a><a href="/career/">Interview</a><a href="/#products">Books</a><a href="/#speaking">Speaking</a><a href="/links/">Links</a></div><details class="vp-appearance"><summary aria-label="Appearance: theme and accent" title="Change theme and accent"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span>Theme</span></summary>
@@ -887,7 +888,7 @@ a .logo-full{display:none!important}
         <img class="vp-speaker" src="/assets/img/speaker-sticker.webp" width="656" height="728" fetchpriority="high" alt="Vamsi Penmetsa speaking at a meetup">
         <a class="vp-print" href="#wawtech-clip" aria-label="Watch my WAWTech 2026 stage clip">
           <img src="/assets/img/field-note.webp?upright" width="480" height="480" alt="Vamsi presenting The Harness Layer in Warsaw">
-          <span>WAWTech ’26</span>
+          <span>WAWTech ’26</span><i aria-hidden="true"></i>
           <svg class="vp-watch" viewBox="0 0 124 102" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
             <!-- Hand-lettered Watch, with an arrow ending at the taped photo. -->
             <g transform="translate(4 5) rotate(-6 55 23)" stroke-width="3.2">
@@ -902,14 +903,10 @@ a .logo-full{display:none!important}
     <div class="hero-copy">
       <span class="eyebrow">AI Systems Architect &middot; Conference Speaker &middot; Warsaw</span>
       <h1><span class="name"><span class="first">Vamsi</span> <span class="last">Penmetsa</span></span></h1>
-      <p class="role">I help engineers take AI systems into production. Practise an interview, review code written by AI or plan a cloud service.</p>
+      <p class="role">I help engineers take AI systems into <span class="inked">production<svg viewBox="0 0 143 13" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8Q57 -1 140 6Q81 3 29 11"/></svg></span>. Practise an interview, review code written by AI or plan a cloud service.</p>
       <div class="start-actions"><a href="/tools/">Explore free tools →</a><a href="/career/">Practise an interview</a></div>
-      <div class="chips chips-meta">
-        <a class="chip glass" href="https://www.google.com/maps/place/Warsaw,+Poland" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Warsaw, Poland
-        </a>
-        <a class="chip glass chip-free" href="#free-playbook">
+      <a class="origin" href="#about" aria-label="My story: from Mogallu to Warsaw"><img width="48" height="48" alt="" src="/assets/img/blue-avatar.webp"><span>Mogallu</span><svg viewBox="0 0 98 34" aria-hidden="true"><path d="M3 24C20 2 56 3 49 19S26 24 43 13Q64 0 92 18" stroke-dasharray="5 5"/><path d="M83 6L94 19L78 22"/></svg><span>Warsaw</span><b>My story</b></a>
+<div class="chips chips-meta"><a class="chip glass chip-free" href="#free-playbook">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
           Free Agentic AI Playbook &middot; 650+ downloads
         </a>
@@ -945,6 +942,7 @@ a .logo-full{display:none!important}
           <li>Claude Code: CLAUDE.md, skills, hooks, MCP and headless CI</li>
           <li>40 Claude Certified Architect &ndash; Foundations practice questions</li>
         </ul>
+        <div class="book-cue" aria-hidden="true">Start here<svg viewBox="0 0 86 42"><path d="M4 12C28 -5 65 4 57 21C48 35 30 15 53 13Q74 10 78 36M64 28L78 37L83 22"/></svg></div>
         <div class="fp-ctas">
           <a class="btn btn-free" href="https://vamsipenmetsa.gumroad.com/l/claude?utm_source=vamsipenmetsa.com&amp;utm_medium=spotlight&amp;utm_campaign=free-playbook" target="_blank" rel="noopener noreferrer">Get the free playbook <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-glass" href="agentic-ai-patterns/">What&rsquo;s inside</a>
@@ -1189,7 +1187,7 @@ a .logo-full{display:none!important}
   </section>
 
   <section class="section reveal" id="invite">
-    <div class="sec-head"><h2>Invite Me to Speak</h2><span class="meta">Warsaw &middot; Europe &middot; Remote</span></div>
+    <div class="sec-head"><h2><svg class="mic-note" viewBox="0 0 52 54" aria-hidden="true"><circle cx="26" cy="27" r="24" fill="#0a75ad" stroke="white" stroke-width="2"/><g transform="rotate(28 26 27)" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><rect x="20" y="10" width="12" height="22" rx="6" fill="#ffda92"/><path d="M15 25a11 11 0 0 0 22 0M26 37v6m-6 0h12"/></g></svg>Invite Me to Speak</h2><span class="meta">Warsaw &middot; Europe &middot; Remote</span></div>
     <div class="invite" data-stagger>
       <div class="invite-card glass"><h3>Signature Topics</h3><ul><li>Agentic AI in regulated environments</li><li>The harness layer: governance, safety and operational controls for AI agents</li><li>From AI experiment to enterprise-scale deployment</li><li>Multi-model review: a different model for the maker and the checker</li><li>Observability and SRE for LLM platforms on Azure</li><li>Enterprise AI adoption: ambassadors, hackathons and engineering culture</li></ul></div>
       <div class="invite-card glass"><h3>Formats &amp; Booking</h3><div class="fmt"><span>Keynote</span><span>Conference talk</span><span>Meetup session</span><span>Workshop</span><span>Panel</span><span>Internal tech talk</span></div>
@@ -1231,7 +1229,7 @@ a .logo-full{display:none!important}
   </section>
 
   <section class="section reveal" id="about">
-    <div class="sec-head"><h2>About</h2><span class="meta">Small Village &rarr; Warsaw</span></div>
+    <div class="sec-head"><h2>About</h2><span class="meta story-label">Mogallu → Warsaw</span></div>
     <div class="about glass">
       <div class="about-photo"><img src="assets/img/warsaw-snow-600.webp" width="600" height="800" alt="Vamsi in snowy Warsaw Old Town" loading="lazy"></div>
       <p>Born in <a class="holo-link" href="https://www.google.com/maps/place/Mogallu,+Andhra+Pradesh,+India" target="_blank" rel="noopener" aria-label="Mogallu on Google Maps"><span class="holo">Mogallu</span><svg class="mini-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>, a small remote village in Andhra Pradesh where the closest computer was a bus ride away, I build today in Warsaw. The path was anything but straight &mdash; <em>Manual Tester</em>, Automation, DevOps, SRE, Platform Engineer, and now <em>AI Systems Architect</em> building ML/LLM platforms for the world's largest financial institutions. Every pivot was a leap of faith. I share what I've learned because someone once did the same for me.</p>
@@ -1277,7 +1275,7 @@ a .logo-full{display:none!important}
 
   <div class="two-col">
     <section class="section reveal" id="experience">
-      <div class="sec-head"><h2>Experience</h2><span class="meta">Companies</span></div>
+      <div class="sec-head"><h2>Experience</h2><span class="meta">Select a role for details</span></div>
       <div class="timeline glass" data-stagger>
         <div class="tl-row expandable" role="button" tabindex="0" aria-expanded="false">
           <div class="logo-tile" style="background:linear-gradient(135deg,#0f2942,#164e63)"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 11l13 5.5v9.8c0 8.2-5.5 14.5-13 16.7-7.5-2.2-13-8.5-13-16.7v-9.8L26 11z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M21 26.5l3.5 3.5 7-7.5" fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
