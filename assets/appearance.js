@@ -1,0 +1,45 @@
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const write = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+  let mode = read('theme'), accent = read('accentColor');
+  let panel;
+  function paint() {
+    if (!['light','dark','system'].includes(mode)) mode = 'system';
+    if (!['default','blue','amber','violet'].includes(accent)) accent = 'default';
+    root.dataset.theme = mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
+    root.dataset.accent = accent;
+    if (!panel) return;
+    panel.querySelectorAll('button').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.mode === mode || b.dataset.tone === accent));
+    });
+  }
+  paint();
+  system.addEventListener('change', paint);
+  addEventListener('storage', e => {
+    if (e.key === 'theme' || e.key === 'accentColor' || !e.key) {
+      mode = read('theme'); accent = read('accentColor'); paint();
+    }
+  });
+  addEventListener('DOMContentLoaded', () => {
+    const menu = document.querySelector('.vp-appearance');
+    const opener = menu.querySelector('summary');
+    panel = menu.querySelector('.vp-options');
+    paint();
+    panel.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.dataset.mode) { mode = button.dataset.mode; write('theme', mode); }
+      if (button.dataset.tone) { accent = button.dataset.tone; write('accentColor', accent); }
+      paint();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; opener.focus(); }
+    });
+    for (const type of ['pointerdown','focusin']) {
+      document.addEventListener(type, e => { if (!menu.contains(e.target)) menu.open = false; });
+    }
+  });
+})();

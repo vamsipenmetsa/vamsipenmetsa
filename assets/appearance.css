@@ -1,0 +1,89 @@
+/* A single pair of readable foreground and fill tokens for each accent. */
+@media screen {
+:root[data-theme]{--accent:#00645b;--accent-ink:white;--sea:var(--accent);--accent-text:var(--accent);--accent-soft:color-mix(in srgb,var(--accent) 11%,var(--bg-2));--line:#708584;--wash:#e4f0eb;--warm:#8a4216;--quiet:#495d6a;--focus:#ad4800}
+:root[data-accent=blue]{--accent:#124fa0}
+:root[data-accent=amber]{--accent:#904100}
+:root[data-accent=violet]{--accent:#6931ab}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1521;--bg-2:#142537;--fg:#f4f7fa;--ink:var(--fg);--fg2:#c3d0db;--fg3:#aec1d0;--quiet:#c0d2dc;--edge:#374e61;--line:#8299aa;--card:#152638;--card-hi:#20364b;--glass:#142537dc;--glass-strong:#192e41;--glass-edge:#405769;--glass-solid:#142537;--glass-solid-strong:#1c3447;--accent:#73e3ce;--accent-ink:#091725;--wash:#18353a;--warm:#ffca87;--focus:#ffd28e}
+:root[data-theme=dark][data-accent=blue]{--accent:#93c9ff}
+:root[data-theme=dark][data-accent=amber]{--accent:#ffc270}
+:root[data-theme=dark][data-accent=violet]{--accent:#d8b5ff}
+.vp-bar{background:color-mix(in srgb,var(--bg) 87%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.vp-bar .vp-nav{position:relative;justify-content:flex-start}
+.vp-bar .vp-pages{margin-left:auto}
+.vp-bar .vp-pages a:is(:hover,[aria-current]),.vp-shortcuts a:hover{background:var(--accent-soft);color:var(--accent)}
+.vp-bar .vp-appearance{position:relative;display:block;flex:none;margin:0;padding:0;border:0;background:none;align-self:center;font:600 14px system-ui;color:var(--ink)}
+.vp-bar .vp-appearance summary,.vp-options button,.vp-career main button,.vp-career dialog button,.vp-tools .vp-result button,.vp-shortcuts a,.vp-home .start-actions a:last-child{box-sizing:border-box;background:var(--bg-2);color:var(--ink);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.vp-bar .vp-appearance summary{display:flex;gap:8px;align-items:center;font:600 14px system-ui;min-height:44px;padding:0 13px;list-style:none}
+.vp-appearance summary::-webkit-details-marker{display:none}
+.vp-appearance svg{color:var(--accent)}
+.vp-bar .vp-options{position:absolute;right:0;top:calc(100% + 10px);width:min(304px,91vw);padding:16px;box-sizing:border-box;border-radius:20px;background:var(--bg-2);border:1px solid var(--edge);box-shadow:0 18px 55px #04192a35;z-index:102}
+.vp-options [role=group]{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.vp-options [role=group]+[role=group]{grid-template-columns:repeat(2,1fr);margin-top:16px}
+.vp-options b{grid-column:1/-1;margin-bottom:3px}
+.vp-options button{font:600 14px system-ui;min-height:44px;padding:5px}
+.vp-options [data-tone]::before{content:'';display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%;background:#0baf9b;box-shadow:0 0 0 1px currentColor;vertical-align:0}
+.vp-options [data-tone=blue]::before{background:#498ffc}.vp-options [data-tone=amber]::before{background:#f59a26}.vp-options [data-tone=violet]::before{background:#ae74ff}
+.vp-bar .vp-options button[aria-pressed=true],.vp-home .start-actions a:first-child,.vp-home .btn-accent,.vp-career main button.primary,.vp-career dialog .primary,.vp-book .btn.primary,.vp-links .f-cta,.vp-career main .tabbar button[aria-pressed=true],.vp-guide .practice button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:none}
+.vp-home .start-actions a:last-child,.vp-shortcuts a{color:var(--accent)}
+.vp-home .hero .eyebrow,.vp-links .profile p,.vp-tools p,.vp-career :is(.micro,.muted,label small){color:var(--quiet)}
+.vp-home #field{opacity:.84;background:radial-gradient(ellipse at 78% 9%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 55%);color:var(--accent)}
+.vp-home #light{background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 18%,transparent),transparent)}
+.vp-home .wrap .hero{overflow:visible;isolation:isolate}
+.vp-scrap{width:min(92%,374px);aspect-ratio:1;position:relative;margin:0 auto;isolation:isolate}
+.vp-gridpaper{position:absolute;inset:9% 2% 4% 8%;border:1px solid #fff9;border-radius:6px;transform:rotate(5deg);background-color:var(--accent-soft);background-image:linear-gradient(#6688912b 1px,transparent 1px),linear-gradient(90deg,#6688912b 1px,transparent 1px);background-size:22px 22px;box-shadow:0 12px 34px -18px #17273b70}
+.vp-gridpaper::after{content:'';position:absolute;width:59%;aspect-ratio:1;top:6%;left:18%;border-radius:50%;background:#f0ad57}
+.vp-scrap .vp-speaker{position:absolute;bottom:3%;left:5%;width:90%;height:auto;transform:rotate(-3deg);filter:drop-shadow(0 6px 5px #08172636);pointer-events:none}
+.vp-print{display:block;position:absolute;left:-6%;bottom:0;width:38%;padding:2.2% 2.2% 1%;transform:rotate(-9deg);background:#fffdf5;color:#13283b!important;box-sizing:border-box;box-shadow:0 8px 22px #0c1f3033;text-decoration:none;text-align:center;line-height:1}
+.vp-print img{width:100%;height:auto;display:block;filter:saturate(.82)}
+.vp-print span{display:block;font:italic 600 clamp(14px,1.35vw,19px)/1.55 'Segoe Print','Bradley Hand',cursive;color:#13283b}
+.vp-print::before{content:'';position:absolute;width:52%;height:16%;top:-6%;left:24%;transform:rotate(5deg);background:#f1d498d9;z-index:1;box-shadow:0 1px 2px #1f293721}
+.vp-pencil{position:absolute;top:24%;left:-3%;width:21%;transform:scaleX(-1) rotate(-22deg);color:var(--accent);pointer-events:none}
+.vp-home .hero .name .last{position:relative;width:fit-content}
+.vp-home .name .last:after{content:'';position:absolute;left:3%;right:0;bottom:-.12em;height:.18em;background:var(--accent);transform:rotate(-1.7deg);clip-path:polygon(0 46%,42% 10%,91% 30%,100% 68%,74% 46%,15% 69%,6% 100%,76% 58%)}
+.vp-home .hero .role{padding-top:10px}
+.vp-tools :is(.vp-cards a,.vp-result,section),.vp-guide main :is(article,section),.vp-career :is(.panel,.paper,dialog){background:var(--bg-2);border-color:var(--edge);color:var(--ink)}
+.vp-tools .vp-cards a:first-child{background:#102a40;color:white;border-color:#567186}
+.vp-tools .vp-cards a:first-child p{color:#dfedf5}
+.vp-tools .vp-cards a:last-child,.vp-tools .vp-result,.vp-career .sheet,.vp-guide main details,.vp-career .tabbar{background:var(--accent-soft);color:var(--ink)}
+.vp-tools :is(small,.vp-result strong),.vp-guide main :is(section,article,footer) :is(a,small),.vp-guide footer a,.vp-career :is(h1 i,.cap,.label,.panel a,.panel summary,.more a),.vp-career footer a,.vp-links .profile a{color:var(--accent)}
+.vp-career .sample .cap{color:#ffda9f}.vp-career .notice{color:var(--warm)}
+.vp-career :is(input,textarea,select),.vp-tools .vp-inputs input,.vp-guide .practice :is(button,select){color:var(--ink);background:var(--bg-2);border:1px solid var(--line)}
+.vp-guide .limits label,.vp-career ::placeholder{color:var(--quiet);opacity:1}
+.vp-career main button:disabled{opacity:1;background:var(--accent-soft);color:var(--quiet);border:1px dashed var(--line);cursor:not-allowed}
+.vp-career .kit .btn,.vp-guide .cta,.vp-guide main :is(section,article) a.cta{background:#ffca89;color:#11263a}
+.vp-career .pill{color:#643100;background:#ffdfae}
+.vp-career .tabbar button{border-radius:9px}
+.vp-home .btn-glass{background:var(--bg-2);border:1px solid var(--line);color:var(--ink)}
+body[class^=vp-] :is(button,a,summary,select,input,textarea):focus-visible{outline:3px solid var(--focus);outline-offset:4px;box-shadow:0 0 0 4px var(--bg-2)}
+@media(max-width:950px){.vp-bar .vp-nav{gap:4px;padding:6px 0}.vp-bar .vp-appearance{order:1;margin-left:auto}.vp-bar .vp-pages{order:2;width:100%;justify-content:space-between}.vp-bar .vp-options{top:calc(100% + 6px)}.vp-home .hero .name .last{margin-inline:auto}.vp-scrap{width:clamp(162px,42vw,230px);margin-bottom:8px}.vp-print{width:46%;left:-12%}.vp-print span{font-size:12px}}
+@media(max-width:355px){.vp-appearance summary span{display:none}}
+@media(hover:hover) and (pointer:fine){
+.vp-bar .vp-pages a:hover,.vp-options button:hover,.vp-appearance summary:hover,.vp-career main button:not(:disabled):hover,.vp-tools .vp-result button:hover,.vp-guide .practice button:hover,.vp-home .start-actions a:hover,.vp-book .btn.primary:hover,.vp-links .featured:hover .f-cta{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.vp-scrap :is(.vp-speaker,.vp-print,.vp-gridpaper),.vp-tools .vp-cards a,.vp-shortcuts a,.vp-home .start-actions a,.vp-career main button,.vp-guide .practice button,.vp-bar .vp-pages a{transition:transform .24s ease,box-shadow .24s ease}
+.vp-scrap:hover .vp-speaker{transform:translateY(-5px) rotate(-1deg)}.vp-scrap:hover .vp-gridpaper{transform:rotate(3deg)}.vp-print:hover{transform:translateY(-5px) rotate(-4deg) scale(1.05)}
+.vp-tools .vp-cards a:hover,.vp-shortcuts a:hover,.vp-home .start-actions a:hover,.vp-career main button:not(:disabled):hover,.vp-guide .practice button:hover{transform:translateY(-3px);box-shadow:0 11px 20px -12px #04192a70}
+}
+}
+
+.vp-proof{display:flex;align-items:flex-start;gap:12px;font:15px/1.5 system-ui;margin:18px 0 22px;padding-left:14px;border-left:3px solid var(--accent)}
+.vp-proof img{border-radius:50%;flex:none}.vp-proof small{color:var(--quiet);font-size:13px}
+.vp-career footer span{max-width:72ch}
+@media(max-width:500px){.vp-proof img{display:none}.vp-proof{font-size:14px}}
+
+.vp-skip{background:var(--bg-2)}
+.vp-guide main article a.get,.vp-guide main article a.get:hover{background:#ffbd78;color:#12253a}
+.vp-home .influence-card{background:#04172c}
+.vp-home .influence-card :is(.inf-muted,.inf-identity a,.inf-label,.inf-links-label){color:#cbdbe9}
+.vp-home .inf-link-btn{background:#182f49;border-color:#829db6}
+.vp-home .inf-link-btn:hover{background:#284969}
+.vp-home .wrap .hero .eyebrow{color:var(--ink);font-weight:650;letter-spacing:.02em}
+.vp-home .wrap .hero .first{opacity:1}
+.vp-home .vp-print img{filter:saturate(.92) brightness(1.18)}
+.vp-home .start-actions a:last-child{border-color:var(--accent)}
+@media(max-width:600px){.vp-scrap{width:clamp(166px,46vw,216px)}.vp-print{left:-17%}.vp-print span{font-size:13px}.vp-home .wrap .hero .eyebrow{font-size:13px;text-wrap:balance}}
+
+.vp-home .tl-row.tl-fte,.vp-home .tl-row.tl-fte:hover{background:#092e41 linear-gradient(135deg,#061f2f,#0a3345)!important;color:#ecfdf5}
+.vp-home .tl-row.tl-fte:hover{box-shadow:inset 0 0 0 2px #69dfce!important}
