@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,sans-serif}
+main{width:min(1100px,92%);margin:26px auto}
+a{color:var(--accent);text-underline-offset:4px}
+.back{font-weight:650;font-size:14px}
+h1{font-size:clamp(36px,5vw,62px);margin:16px 0 8px}
+h2{font-size:26px;margin:0}
+.lead{margin:0 0 24px;color:var(--quiet)}
+.workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:24px;align-items:start}
+fieldset,.preview{background:var(--bg-2);padding:22px;border:1px solid var(--edge);border-radius:20px;min-width:0;margin:0;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+legend{position:absolute;clip-path:inset(50%)}
+.preview{position:sticky;top:12px;background:var(--accent-soft)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-weight:650;min-width:0}
+input:not([type=checkbox]),select,textarea{font:16px/1.45 system-ui;width:100%;display:block;margin-top:5px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px;border-radius:10px}
+input[hidden],[hidden]{display:none!important}
+textarea{resize:vertical;min-height:144px;margin:0}
+input::placeholder,textarea::placeholder{color:var(--quiet)}
+button{cursor:pointer;min-height:44px;padding:8px 12px;font:600 14px system-ui;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);color:var(--ink)}
+button:hover{box-shadow:0 0 0 2px var(--accent)}
+button:disabled{cursor:not-allowed;border-style:dashed;box-shadow:none;background:var(--bg-2);color:var(--quiet)}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.photo,#attachments,#format{justify-content:flex-start}
+.photo{margin-bottom:5px}
+small,#tip,#avatarHint{font:14px/1.45 system-ui;color:var(--quiet);margin:0}
+#format{gap:6px}
+#format button{min-width:42px;font-size:16px}
+#format button:last-child{font-size:14px}
+.thumb{width:28px;height:28px;object-fit:cover;vertical-align:middle;margin-right:6px}
+.check{display:flex;align-items:center;flex-wrap:wrap;gap:6px;cursor:pointer;font-size:14px}
+.check input{width:19px;height:19px;accent-color:var(--accent)}
+#swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#swatches button{padding:6px 3px}
+#swatches [aria-pressed=true]{outline:3px solid var(--accent);outline-offset:2px}
+#mode{color:var(--accent);font-size:14px}
+#view{overflow:hidden;border-radius:13px;width:100%;max-width:540px;margin:auto;box-shadow:0 7px 22px #0e1a3220}
+.post-card{width:540px;transform-origin:0 0;padding:34px;font:20px/1.4 Arial,sans-serif;overflow-wrap:anywhere;word-break:break-word}
+.post-header{display:flex;gap:16px;align-items:center;margin-bottom:26px}
+#badge{width:64px;height:64px;flex:none;overflow:hidden;border-radius:50%;text-align:center;line-height:64px;font-weight:700;font-size:26px}
+.avatar{display:block;width:64px;height:64px;object-fit:cover}
+.who{min-width:0}
+#author{display:block;font-size:25px}
+#role{font-size:18px}
+.post-content{white-space:pre-wrap;line-height:1.32}
+.post-images-grid:not(:empty){display:flex;gap:8px;margin-top:22px}
+.post-img{display:block;object-fit:cover}
+.single .post-img{width:472px;height:auto;max-height:540px}
+.dual .post-img{width:232px;height:250px}
+#by{border-top:1px solid currentColor;margin-top:24px;padding-top:13px;font-size:16px;font-weight:500}
+.export button{flex:1}
+#download:not(:disabled){background:var(--accent);color:var(--accent-ink)}
+#msg{font-size:14px;font-weight:650;min-height:1.5em}
+footer{font-size:14px;padding:24px 0;color:var(--quiet)}
+@media(max-width:900px){.workbench{grid-template-columns:minmax(0,1fr);gap:15px}
+.preview{position:static}
+fieldset,.preview{padding:16px}
+#swatches{grid-template-columns:repeat(2,1fr)}
+.pair{grid-template-columns:minmax(0,1fr)}
+.workbench{max-width:600px;margin:auto}
+.check small{display:block}
+#mode{font-size:13px}
+}
+.jump{display:none}
+@media(max-width:900px){.jump{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:650}.lead{margin-bottom:4px}#preview,#controls{scroll-margin-top:12px}}

@@ -101,3 +101,5 @@ body[class^=vp-] h1,body[class^=vp-] h2{font-family:var(--paper);letter-spacing:
 
 @media(max-width:390px){.vp-bar .vp-pages a{padding-left:3px;padding-right:3px}
 }
+
+@media(min-width:801px){.vp-tools .vp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}

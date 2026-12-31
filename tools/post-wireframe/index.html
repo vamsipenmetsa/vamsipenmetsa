@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; frame-src 'self' about:; connect-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Post Wireframe | Free post card editor by Vamsi Penmetsa</title>
+<meta name="description" content="Design a LinkedIn post image with your photo, words and colours. Download a PNG in your browser without uploads or a sign-up.">
+<link rel="canonical" href="https://vamsipenmetsa.com/tools/post-wireframe/">
+<script src="/assets/appearance.js"></script><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/appearance.css"><link rel="stylesheet" href="studio.css">
+<script defer src="html2canvas.min.js"></script><script defer src="editor.js"></script></head>
+<body class="vp-studio"><a class="vp-skip" href="#vp-main">Skip to content</a><div class="vp-bar"><nav class="vp-nav" aria-label="Main"><a class="vp-id" href="/"><img alt="" src="/assets/img/vamsi-penmetsa-avatar-192.webp" width="34" height="34">Vamsi Penmetsa</a><div class="vp-pages"><a href="/tools/" aria-current="page">Tools</a><a href="/career/">Interview</a><a href="/#products">Books</a><a href="/#speaking">Speaking</a><a href="/links/">Links</a></div><details class="vp-appearance"><summary aria-label="Appearance: theme and accent" title="Change theme and accent"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span>Theme</span></summary>
+<div class="vp-options"><div role="group" aria-label="Theme"><b>Appearance</b><button data-mode="system">Auto</button><button data-mode="light">Light</button><button data-mode="dark">Dark</button></div>
+<div role="group" aria-label="Accent"><b>Accent</b><button data-tone="default">Teal</button><button data-tone="blue">Blue</button><button data-tone="amber">Amber</button><button data-tone="violet">Violet</button></div></div></details></nav></div>
+
+
+<main id="vp-main">
+<a href="/tools/" class="back">← All tools</a>
+<h1>Post Wireframe</h1>
+<p class="lead">Turn one idea into a shareable image. Your words and photos stay in this tab.</p>
+<noscript>This editor needs JavaScript enabled in your browser.</noscript>
+<a class="jump" href="#preview">See the preview ↓</a>
+<div class="workbench">
+<fieldset id="controls"><legend>Post editor</legend>
+<div class="row"><h2>Your byline</h2><button id="reset">Reset demo</button></div>
+<div class="pair"><label>Name<input id="fullName" autocomplete="off" maxlength="52" placeholder="Your name"></label><label>Handle or role <small>Optional</small><input id="handle" autocomplete="off" maxlength="58" placeholder="@yourhandle"></label></div>
+<div class="row photo"><button id="profileBtn">Add profile photo</button><input hidden type="file" id="profile" accept="image/png,image/jpeg,image/webp"><button id="removeProfile" hidden>Remove photo</button><span id="avatarHint">Or use your initials</span></div>
+<div class="row"><label for="text">Your post</label><a class="jump" href="#preview">Preview ↓</a><small id="length">0 / 900</small></div>
+<div id="format" class="row" aria-label="Format selected text"><button data-key="**" title="Bold" aria-label="Bold"><b>B</b></button><button data-key="_" title="Italic" aria-label="Italic"><i>I</i></button><button data-key="++" title="Underline" aria-label="Underline"><u>U</u></button><button data-key="~~" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button><button id="unformat">Plain text</button></div>
+<textarea id="text" rows="6" maxlength="900" placeholder="Start with the one thing your reader should remember…" spellcheck="false"></textarea>
+<div class="row"><button id="attachBtn">+ Add image</button><input hidden type="file" id="attach" accept="image/png,image/jpeg,image/webp" multiple><small>Up to 2 · JPG, PNG or WebP · 8 MB each</small></div>
+<div class="row" id="attachments"></div>
+<div class="pair"><label>Typeface<select id="face"><option value="Arial, sans-serif">Sans</option><option value="Georgia, serif">Editorial</option><option value="monospace">Mono</option></select></label>
+<label>Type size<select id="size"><option value="24">Regular</option><option value="30" selected>Large</option><option value="38">Headline</option></select></label></div>
+<b>Card colour</b><div id="swatches"></div>
+<label class="check"><input type="checkbox" checked id="credit">Made with Vamsi Penmetsa <small>Optional credit</small></label>
+</fieldset>
+<section id="preview" class="preview" aria-label="Live preview"><div class="row"><h2>Preview</h2><strong id="mode">Demo · Vamsi Penmetsa</strong></div>
+<div id="view"><article id="card" class="post-card"><div class="post-header"><div id="badge"></div><div class="who"><b id="author"></b><div id="role"></div></div></div><div id="bodyText" class="post-content"></div><div id="media" class="post-images-grid"></div><div id="by">Made with Vamsi Penmetsa</div></article></div>
+<p id="tip">Enter your name and write a post to replace the demo.</p>
+<div class="row export"><button id="download" disabled>Download PNG ↓</button><button id="copy" disabled>Copy image</button></div>
+<div id="msg" role="status"></div><a class="jump" href="#controls">↑ Back to editor</a>
+</section></div>
+<footer>Built by <a href="/">Vamsi Penmetsa</a> · Adapted from <a href="https://github.com/vamsipenmetsa/post-wireframe" rel="noopener">Post Wireframe</a>. No automatic posting. Only use photos you have permission to share.</footer></main></body></html>
