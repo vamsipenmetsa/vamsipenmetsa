@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Interview practice: One résumé line | Vamsi Penmetsa</title>
+<meta name="description" content="Turn one job requirement and a real example into a résumé bullet, recruiter note and interview answer. Free, private, no account needed.">
+<link rel="canonical" href="https://vamsipenmetsa.com/career/">
+<link rel="stylesheet" href="/assets/interview.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head><body class="vp-career">
+<a class="vp-skip" href="#vp-main">Skip to content</a>
+<div class="vp-bar"><nav class="vp-nav" aria-label="Main"><a class="vp-id" href="/"><img alt="" src="/assets/img/vamsi-penmetsa-avatar-192.webp" width="34" height="34">Vamsi Penmetsa</a>
+<div class="vp-pages"><a href="/tools/">Tools</a><a href="/career/" aria-current="page">Interview</a><a href="/#products">Books</a><a href="/#speaking">Speaking</a><a href="/links/">Links</a>
+</div></nav>
+</div>
+
+<main id="vp-main">
+<div class="hero">
+<div>
+<div class="cap">200+ technical interviews conducted · Free exercise</div>
+<h1>One résumé line.<br><i>Can you defend it?</i></h1>
+<p class="intro">Pick one requirement from a job you want. Turn a real piece of work into a résumé bullet, a recruiter message and an answer you can say out loud.</p>
+<div class="switch">
+<button class="primary" id="own">Start with mine</button>
+<button id="demo">Try an example</button>
+</div>
+</div>
+<aside class="sample"><span class="cap">From the interviewer’s side · practice case</span>
+<p><del>Improved reporting with AI.</del></p>
+<p>“What did you catch that the AI missed?”</p>
+<details><summary>Read a stronger answer</summary>
+<p>“The summary counted reopened cases as new cases. I checked the IDs against the original export, corrected the count and added a duplicate check before the next report.”</p>
+<p>Now I can ask about the source, the check and your decision. I don’t need a percentage you can’t prove.</p></details></aside>
+</div>
+<div class="bar lead" id="start">
+<div>
+<h2>Build your example</h2><span class="muted">No login or résumé upload. Your answers are processed in this tab.</span>
+</div>
+<div class="switch"><select id="examples" aria-label="Choose a practice example"><option value="">Your own work</option><option>Customer support</option><option>Software engineering</option><option>Operations</option><option>Marketing</option><option>First job / student</option><option>Finance</option><option>Recruiting</option><option>Data analysis</option></select>
+<button id="clear">Clear</button>
+</div>
+</div>
+<div class="grid">
+<section class="panel">
+<p class="muted">This exercise uses your own words. This exercise uses your own words. Use one real situation. Leave out names, contact details and confidential information. Save your drafts before closing this tab.</p>
+<div class="fields" id="fields">
+</div>
+<button id="see" class="primary spacer">See my three drafts →</button>
+<details><summary>Before you submit: ATS and AI checks</summary>
+<p>Use the employer’s file format. For a text résumé, keep headings simple and contact details in the main body. Copy the document into plain text. Are the title, dates and bullets in the right order?</p>
+<p>Check the fields the application filled in. A parser can misread columns or headers. <a href="https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse" target="_blank" rel="noopener">Greenhouse’s parsing notes ↗</a></p>
+<p>Use the posting’s vocabulary only when it describes what you did. If AI rewrote your bullet, underline every number, verb and tool. Remove anything you cannot explain. This exercise cannot predict an ATS score or hiring decision.</p></details>
+</section>
+<section class="panel sheet" id="answers">
+<div class="bar"><b class="label">Your drafts</b><span class="pill" id="state"></span>
+</div>
+<div class="tabbar" id="tabs" aria-label="Draft type">
+<button aria-pressed="true">Résumé</button>
+<button aria-pressed="false">Recruiter</button>
+<button aria-pressed="false">Interview</button>
+</div>
+<div class="paper">
+<p id="out" class="output"></p>
+<div class="bar">
+<button class="smallbtn" id="copy">Copy draft</button><span class="micro" id="count"></span>
+</div><textarea hidden readonly id="manual" aria-label="Select draft to copy"></textarea>
+</div>
+<div class="feedback" id="coach">
+</div>
+<div class="guide">
+<h3>What I’d ask next</h3><ol id="questions"></ol>
+<details><summary>How to check your answer</summary>
+<p><b>Ownership:</b> Can a teammate tell which part you did?</p>
+<p><b>Evidence:</b> Could someone repeat the check with the same inputs?</p>
+<p><b>Judgment:</b> Can you explain an alternative, the risk and why you chose this approach?</p></details>
+</div>
+<div class="bar spacer">
+<button id="save" class="primary">Save all drafts ↓</button>
+<button id="print">Print / PDF</button>
+</div>
+<div id="status" class="notice" role="status">
+</div>
+</section>
+</div>
+<div class="bar kit">
+<div>
+<h3>Practise again for another job.</h3>
+<p>Get the blank worksheet and a worked example. No email required.</p><small class="footnote">Prefer occasional updates? <a target="_blank" rel="noopener" href="https://vamsipenmetsa.gumroad.com/subscribe">Subscribe on Gumroad ↗</a> · Optional, separate from the worksheet.</small>
+</div>
+<div class="switch"><a class="btn" id="worksheet" download="Interview-worksheet.pdf" href="Interview-worksheet.pdf">Free worksheet ↓</a>
+</div>
+</div>
+<h2>Where do you need help next?</h2>
+<div class="more">
+<div class="panel"><span class="cap">LinkedIn · Paid guide</span>
+<h3>Help recruiters find your work</h3>
+<p>Use the same evidence in your headline, About section and experience.</p><a target="_blank" rel="noopener" href="https://vamsipenmetsa.gumroad.com/l/linkedin">The DM That Moved Me to Europe ↗</a>
+</div>
+<div class="panel"><span class="cap">Cloud & DevOps · Paid 1:1</span>
+<h3>Get a second pair of eyes</h3>
+<p>Bring a target posting and your résumé. Check available times and fees on Topmate.</p><a target="_blank" rel="noopener" href="https://topmate.io/vamsipenmetsa/1804944">Review my résumé with Vamsi ↗</a>
+</div>
+<div class="panel"><span class="cap">Engineering · Free book</span>
+<h3>Prepare for an AI discussion</h3>
+<p>Practise explaining what an agent can do and when a human should step in. Gumroad asks for an email to deliver the book.</p><a target="_blank" rel="noopener" href="https://vamsipenmetsa.gumroad.com/l/claude">Agentic AI Patterns ↗</a>
+</div>
+</div></main>
+<footer><span>Vamsi Penmetsa · Practice examples are fictional.</span><a href="https://www.passionfroot.me/vamsipenmetsa" rel="noopener" target="_blank">For brands: discuss a partnership ↗</a></footer>
+<dialog id="confirm">
+<h3>Replace your current answers?</h3>
+<p>Save a copy first if you want to keep them.</p>
+<div class="bar">
+<button id="cancel">Keep editing</button>
+<button id="replace" class="primary">Replace answers</button>
+</div></dialog>
+<div id="printArea">
+</div>
+<script defer src="/assets/interview.js"></script></body></html>
