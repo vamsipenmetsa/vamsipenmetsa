@@ -1,19 +1,190 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Free interview, writing and engineering tools | Vamsi Penmetsa</title><meta name="description" content="Practise your interview, test an AI decision, estimate model costs, check uptime or design a post card. No sign-up or uploads."><link rel="canonical" href="https://vamsipenmetsa.com/tools/"><script defer src="/assets/tools.js"></script><script src="/assets/appearance.js"></script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Free résumé, interview, cloud and AI tools | Vamsi Penmetsa</title>
+<meta name="description" content="Compare a résumé with a job, plan a career move, rehearse an incident or check the real cost of AI. Free browser tools with downloadable action plans.">
+<link rel="canonical" href="https://vamsipenmetsa.com/tools/">
+<script defer src="/assets/tools.js"></script>
+<script src="/assets/appearance.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/appearance.css">
-</head><body class="vp-tools">
-<a class="vp-skip" href="#vp-main">Skip to content</a><div class="vp-bar"><nav class="vp-nav" aria-label="Main"><a class="vp-id" href="/"><img alt="" src="/assets/img/blue-avatar.webp" width="34" height="34">Vamsi Penmetsa</a><div class="vp-pages"><a href="/tools/" aria-current="page">Tools</a><a href="/career/">Interview</a><a href="/#products">Books</a><a href="/#speaking">Speaking</a><a href="/links/">Links</a></div><details class="vp-appearance"><summary aria-label="Appearance: theme and accent" title="Change theme and accent"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span>Theme</span></summary>
-<div class="vp-options"><div role="group" aria-label="Theme"><b>Appearance</b><button data-mode="system">Auto</button><button data-mode="light">Light</button><button data-mode="dark">Dark</button></div>
-<div role="group" aria-label="Accent"><b>Accent</b><button data-tone="default">Teal</button><button data-tone="blue">Blue</button><button data-tone="amber">Amber</button><button data-tone="violet">Violet</button></div></div></details></nav></div>
+<link rel="stylesheet" href="/assets/decisions.css">
+<script defer src="/assets/decisions.js"></script>
+</head>
+<body class="vp-tools">
+<a class="vp-skip" href="#vp-main">Skip to content</a>
+<div class="vp-bar">
+<nav class="vp-nav" aria-label="Main">
+<a class="vp-id" href="/">
+<img alt="" src="/assets/img/blue-avatar.webp" width="34" height="34">Vamsi Penmetsa</a>
+<div class="vp-pages">
+<a href="/tools/" aria-current="page">Tools</a>
+<a href="/career/">Interview</a>
+<a href="/#products">Books</a>
+<a href="/#speaking">Speaking</a>
+<a href="/links/">Links</a>
+</div>
+<details class="vp-appearance">
+<summary aria-label="Appearance: theme and accent" title="Change theme and accent">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>
+</svg>
+<span>Theme</span>
+</summary>
+<div class="vp-options">
+<div role="group" aria-label="Theme">
+<b>Appearance</b>
+<button data-mode="system">Auto</button>
+<button data-mode="light">Light</button>
+<button data-mode="dark">Dark</button>
+</div>
+<div role="group" aria-label="Accent">
+<b>Accent</b>
+<button data-tone="default">Teal</button>
+<button data-tone="blue">Blue</button>
+<button data-tone="amber">Amber</button>
+<button data-tone="violet">Violet</button>
+</div>
+</div>
+</details>
+</nav>
+</div>
 
-<main id="vp-main"><div class="vp-intro"><small>Free tools · No account needed</small><h1>What are you working on?</h1><p>Start with a real decision. Your inputs stay in your browser.</p></div>
-<div class="vp-cards"><a href="/career/"><small>01 / Interview</small><h2>Defend a résumé line</h2><p>I’ve conducted 200+ technical interviews at EPAM. Try my independent exercise: turn a résumé claim into an answer you can defend.</p><b>Try a worked example →</b></a>
-<a href="/tools/post-wireframe/"><small>02 / Writing</small><h2>Design a post card</h2><p>Add your name, photo and words. Preview eight styles and export a PNG to share on LinkedIn.</p><b>Open Post Wireframe →</b></a>
-<a href="/free/#review"><small>03 / Code review</small><h2>Would you merge it?</h2><p>Six tests passed. A valid $50 refund still fails. Review the patch before seeing the answer.</p><b>Review the change →</b></a>
-<a href="/free/#agents"><small>04 / AI systems</small><h2>Set an agent’s limits</h2><p>Choose where to enforce a refund limit and compare your reasoning with the worked answer.</p><b>Make the decision →</b></a></div>
-<div class="vp-shortcuts"><a href="#cost">AI cost per successful task ↓</a><a href="#uptime">Downtime budget ↓</a></div>
-<section id="cost"><div><small>05 / AI economics</small><h2>What does a finished task cost?</h2><p>Compare the bill for all attempts with the cost of the work that actually finished.</p><p>Use your provider’s prices per million tokens. Starting values are fictional. Include retries in total calls.</p><div class="vp-inputs"></div></div><div class="vp-result"><div role="status"></div><button type="button">Reset example</button><p>Assumes uniform rates and average tokens per call. Excludes tools, caching discounts, hosting and human review.</p></div></section>
-<section id="uptime"><div><small>06 / Reliability</small><h2>Can this release wait?</h2><p>Check whether a planned outage fits the time left in your availability budget.</p><div class="vp-inputs"></div></div><div class="vp-result"><div role="status"></div><button type="button">Reset example</button><p>Time-based availability, counting all outage minutes once. Not a request-based SLO. Check maintenance exclusions separately.</p></div></section>
-<footer>Vamsi Penmetsa · <a href="/links/">Contact and partnerships</a></footer></main></body></html>
+<main id="vp-main">
+<div id="directory">
+<div class="kicker">FREE WORKSHEETS &amp; SIMULATIONS</div>
+<h1>What do you need to decide?</h1>
+<p>Start with an example or use your own situation. Take the results with you. No sign-up or uploads.</p>
+<div class="routes">
+<a href="#work">Get a better job</a>
+<a href="#build">Review a system</a>
+<a href="#ai">Evaluate AI</a>
+</div>
+<h2 id="work">Get a better job</h2>
+<div class="deck">
+<a href="#resume" id="open-resume">
+<small>Application worksheet</small>
+<strong>What does my résumé actually prove?</strong>
+<span>Compare job requirements with specific work. Separate missing evidence from skills you still need.</span>
+<b>Open tool →</b>
+</a>
+<a href="#switch" id="open-switch">
+<small>Transition plan</small>
+<strong>How do I change roles?</strong>
+<span>Turn work you already do into a 90-day project with a clear finish line.</span>
+<b>Open tool →</b>
+</a>
+<a href="#practice" id="open-practice">
+<small>Interview rehearsal</small>
+<strong>Can I defend this claim?</strong>
+<span>Practise ownership, failure and trade-offs. Find the first answer you need to improve.</span>
+<b>Open tool →</b>
+</a>
+<a href="#move" id="open-move">
+<small>UK & Netherlands</small>
+<strong>Is this move worth pursuing?</strong>
+<span>Check the employer, compare take-home pay with costs and prepare the questions to ask.</span>
+<b>Open tool →</b>
+</a>
+</div>
+<h2 id="build">Review a system</h2>
+<div class="deck">
+<a href="#review" id="open-review">
+<small>Architecture review</small>
+<strong>What could stop our launch?</strong>
+<span>Separate assumptions from tested controls. Prioritise the first failure to rehearse.</span>
+<b>Open tool →</b>
+</a>
+<a href="#incident" id="open-incident">
+<small>Kubernetes incident</small>
+<strong>Why is the rollout failing?</strong>
+<span>Take the next on-call decision. Watch your choices change traffic and recovery.</span>
+<b>Open tool →</b>
+</a>
+<a href="#plan" id="open-plan">
+<small>Plan review</small>
+<strong>Would you approve this plan?</strong>
+<span>Review a fictional Terraform change. Decide before you see the explanation.</span>
+<b>Open tool →</b>
+</a>
+</div>
+<h2 id="ai">Evaluate AI</h2>
+<div class="deck">
+<a href="#economics" id="open-economics">
+<small>Cost per outcome</small>
+<strong>Does AI save us money?</strong>
+<span>Include reviews, failed attempts and caching. Find the break-even volume.</span>
+<b>Open tool →</b>
+</a>
+<a href="#pilot" id="open-pilot">
+<small>Pilot brief</small>
+<strong>Should we automate this task?</strong>
+<span>Choose a pilot, define the quality check and decide when to stop.</span>
+<b>Open tool →</b>
+</a>
+</div>
+<h2>More ways to practise</h2>
+<div class="routes">
+<a href="/career/">Write a résumé bullet</a>
+<a href="/free/#review">Review an AI patch</a>
+<a href="/free/#agents">Set an agent’s limits</a>
+<a href="/tools/post-wireframe/">Design a post card</a>
+<a href="#uptime">Check downtime</a>
+<a href="#cost">Quick API estimate</a>
+</div>
+<section id="cost">
+<div>
+<small>Quick estimate</small>
+<h2>What do API calls cost?</h2>
+<p>Compare the bill for all attempts with the cost of the work that actually finished.</p>
+<p>Use your provider’s prices per million tokens. Starting values are fictional. Include retries in total calls.</p>
+<div class="vp-inputs">
+</div>
+</div>
+<div class="vp-result">
+<div role="status">
+</div>
+<button type="button">Reset example</button>
+<p>Assumes uniform rates and average tokens per call. Excludes tools, caching discounts, hosting and human review.</p>
+</div>
+</section>
+<section id="uptime">
+<div>
+<small>Reliability</small>
+<h2>Can this release wait?</h2>
+<p>Check whether a planned outage fits the time left in your availability budget.</p>
+<div class="vp-inputs">
+</div>
+</div>
+<div class="vp-result">
+<div role="status">
+</div>
+<button type="button">Reset example</button>
+<p>Time-based availability, counting all outage minutes once. Not a request-based SLO. Check maintenance exclusions separately.</p>
+</div>
+</section>
+</div>
+<div id="station" hidden>
+<div class="rails">
+<a href="#vp-main">← All tools</a>
+<button id="erase">Clear this session</button>
+</div>
+<small id="category"></small>
+<h1 id="question" tabindex="-1">
+</h1>
+<p id="lead">
+</p>
+<div class="note">Private to this tab. Remove names, contact details and confidential information. Only share a downloaded report after checking it.</div>
+<div id="bench">
+</div>
+</div>
+<footer>Vamsi Penmetsa · <a href="/links/">Contact and partnerships</a>
+</footer>
+</main>
+</body>
+</html>

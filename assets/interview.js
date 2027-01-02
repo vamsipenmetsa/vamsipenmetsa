@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id), fields=[['Target role','Use the title f
 ['One requirement','A short skill or responsibility, not the full job description.','weekly reporting',105],
 ['What was going wrong?','One sentence about the problem or constraint.','Reopened cases were counted twice.',215],
 ['What did you personally do?','Start with a past-tense verb. Name the work, not just the tool.','Checked case IDs against the original export and added a duplicate check',225],
-['What changed?','Give an observable result. Use a complete sentence. Use a complete sentence. A number is optional.','The next report counted each case once.',175],
+['What changed?','Give an observable result. Use a complete sentence. A number is optional.','The next report counted each case once.',175],
 ['How do you know?','Use a full sentence naming the source or check. No confidential data.','I matched the totals to the case register.',175],
 ['What did you choose, and why?','Optional. Name an alternative or a limit you kept.','I kept manual review for cases without an ID.',170]], examples=[[],
 ['Customer Support Specialist','handling escalations','Customers had to repeat the same details after a transfer','Added a short handover note with the issue, checks and next action','The next agent continued the case without asking for the order number again','I read the transfer transcript and the next agent’s first reply','I kept payment details out of the note because the next agent did not need them'],
