@@ -13,7 +13,12 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/appearance.css">
 <link rel="stylesheet" href="/assets/decisions.css">
+<script defer src="/assets/career-labs.js"></script>
+<script defer src="/assets/war-room.js"></script>
+<script defer src="/assets/design-lab.js"></script>
+<script defer src="/assets/ai-lab.js"></script>
 <script defer src="/assets/decisions.js"></script>
+<link rel="stylesheet" href="/assets/journal.css">
 </head>
 <body class="vp-tools">
 <a class="vp-skip" href="#vp-main">Skip to content</a>
@@ -21,7 +26,7 @@
 <nav class="vp-nav" aria-label="Main">
 <a class="vp-id" href="/">
 <img alt="" src="/assets/img/blue-avatar.webp" width="34" height="34">Vamsi Penmetsa</a>
-<div class="vp-pages">
+<div class="vp-pages"><a href="/roadmaps/">Roadmaps</a>
 <a href="/tools/" aria-current="page">Tools</a>
 <a href="/career/">Interview</a>
 <a href="/#products">Books</a>
@@ -57,86 +62,23 @@
 
 <main id="vp-main">
 <div id="directory">
-<div class="kicker">FREE WORKSHEETS &amp; SIMULATIONS</div>
-<h1>What do you need to decide?</h1>
-<p>Start with an example or use your own situation. Take the results with you. No sign-up or uploads.</p>
-<div class="routes">
-<a href="#work">Get a better job</a>
-<a href="#build">Review a system</a>
-<a href="#ai">Evaluate AI</a>
-</div>
-<h2 id="work">Get a better job</h2>
+<div class="kicker"><span class="j-vp" aria-hidden="true">VP</span> Engineering practice labs</div>
+<h1>Try the decision before <span class="j-mark">it counts.</span></h1>
+<p>Bring a résumé claim or step into a fictional production incident. Make a choice, see the consequences and save a report. No account required.</p>
+<div class="routes"><a href="#work">Career</a><a href="#build">Systems</a><a href="#ai">AI costs</a><a href="/roadmaps/">Engineering roadmaps →</a></div>
+<h2 id="work">Prepare for your next role</h2>
 <div class="deck">
-<a href="#resume" id="open-resume">
-<small>Application worksheet</small>
-<strong>What does my résumé actually prove?</strong>
-<span>Compare job requirements with specific work. Separate missing evidence from skills you still need.</span>
-<b>Open tool →</b>
-</a>
-<a href="#switch" id="open-switch">
-<small>Transition plan</small>
-<strong>How do I change roles?</strong>
-<span>Turn work you already do into a 90-day project with a clear finish line.</span>
-<b>Open tool →</b>
-</a>
-<a href="#practice" id="open-practice">
-<small>Interview rehearsal</small>
-<strong>Can I defend this claim?</strong>
-<span>Practise ownership, failure and trade-offs. Find the first answer you need to improve.</span>
-<b>Open tool →</b>
-</a>
-<a href="#move" id="open-move">
-<small>UK & Netherlands</small>
-<strong>Is this move worth pursuing?</strong>
-<span>Check the employer, compare take-home pay with costs and prepare the questions to ask.</span>
-<b>Open tool →</b>
-</a>
-</div>
-<h2 id="build">Review a system</h2>
-<div class="deck">
-<a href="#review" id="open-review">
-<small>Architecture review</small>
-<strong>What could stop our launch?</strong>
-<span>Separate assumptions from tested controls. Prioritise the first failure to rehearse.</span>
-<b>Open tool →</b>
-</a>
-<a href="#incident" id="open-incident">
-<small>Kubernetes incident</small>
-<strong>Why is the rollout failing?</strong>
-<span>Take the next on-call decision. Watch your choices change traffic and recovery.</span>
-<b>Open tool →</b>
-</a>
-<a href="#plan" id="open-plan">
-<small>Plan review</small>
-<strong>Would you approve this plan?</strong>
-<span>Review a fictional Terraform change. Decide before you see the explanation.</span>
-<b>Open tool →</b>
-</a>
-</div>
-<h2 id="ai">Evaluate AI</h2>
-<div class="deck">
-<a href="#economics" id="open-economics">
-<small>Cost per outcome</small>
-<strong>Does AI save us money?</strong>
-<span>Include reviews, failed attempts and caching. Find the break-even volume.</span>
-<b>Open tool →</b>
-</a>
-<a href="#pilot" id="open-pilot">
-<small>Pilot brief</small>
-<strong>Should we automate this task?</strong>
-<span>Choose a pilot, define the quality check and decide when to stop.</span>
-<b>Open tool →</b>
-</a>
-</div>
-<h2>More ways to practise</h2>
-<div class="routes">
-<a href="/career/">Write a résumé bullet</a>
-<a href="/free/#review">Review an AI patch</a>
-<a href="/free/#agents">Set an agent’s limits</a>
-<a href="/tools/post-wireframe/">Design a post card</a>
-<a href="#uptime">Check downtime</a>
-<a href="#cost">Quick API estimate</a>
-</div>
+<a href="#resume" id="open-resume"><small>01 / The Interviewer’s Desk</small><strong>Can you defend your strongest résumé line?</strong><span>Check one requirement against your work, then take five follow-up questions. See which answer needs stronger evidence.</span><b>Review a claim →</b></a>
+<a href="#switch" id="open-switch"><small>02 / Career Transition Architect</small><strong>What should you build next?</strong><span>Choose a gap and a weekly time budget. Get a sequence of projects with acceptance checks and official references.</span><b>Build my learning plan →</b></a></div>
+<div class="routes supporting"><a id="open-practice" href="#practice">Jump to mock interview</a><a id="open-move" href="#move">Check a relocation offer</a></div>
+<h2 id="build">Practise production decisions</h2><div class="deck">
+<a href="#incident" id="open-incident"><small>03 / Production War Room</small><strong>Checkout is failing. What do you check first?</strong><span>Inspect logs, decide whether to roll back and see how many requests fail while you investigate. Take home a postmortem.</span><b>Start a simulated incident →</b></a>
+<a href="#review" id="open-review"><small>04 / Architecture Decision Lab</small><strong>Will your design survive a budget cut?</strong><span>Design a calculation service. Adapt to an outage and a new regional constraint. Defend what you changed.</span><b>Write a design decision →</b></a></div>
+<div class="routes supporting"><a href="#plan" id="open-plan">Review a Terraform plan</a><a href="#checklist">Check release readiness</a></div>
+<h2 id="ai">Decide whether to automate</h2><div class="deck"><a href="#economics" id="open-economics"><small>05 / AI Engineering Economics Lab</small><strong>Is an agent worth the cost of getting it wrong?</strong><span>Compare seven ways to handle the same work. Count review time, mistakes and delays before recommending AI.</span><b>Compare approaches →</b></a></div>
+<div class="routes supporting"><a href="#estimate">Calculate detailed API costs</a><a id="open-pilot" href="#pilot">Plan a controlled pilot</a></div>
+<h2>More ways to practise</h2><div class="routes"><a href="/career/">Write a résumé bullet</a><a href="/free/#review">Review an AI patch</a><a href="/free/#agents">Set an agent’s limits</a><a href="/tools/post-wireframe/">Design a post card</a></div>
+<details id="utility"><summary>Quick utilities · downtime and API estimates</summary>
 <section id="cost">
 <div>
 <small>Quick estimate</small>
@@ -168,18 +110,19 @@
 <p>Time-based availability, counting all outage minutes once. Not a request-based SLO. Check maintenance exclusions separately.</p>
 </div>
 </section>
+</details>
 </div>
 <div id="station" hidden>
 <div class="rails">
 <a href="#vp-main">← All tools</a>
-<button id="erase">Clear this session</button>
+<button id="erase">Reset exercise</button>
 </div>
 <small id="category"></small>
 <h1 id="question" tabindex="-1">
 </h1>
 <p id="lead">
 </p>
-<div class="note">Private to this tab. Remove names, contact details and confidential information. Only share a downloaded report after checking it.</div>
+<div class="note">Work stays in this tab. Remove private details first. Only optional learning progress can be saved on this device.</div>
 <div id="bench">
 </div>
 </div>

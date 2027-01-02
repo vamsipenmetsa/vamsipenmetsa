@@ -1,20 +1,30 @@
 'use strict';
 (() => {
   const labels = {
+    checklist: [
+      'What could stop your launch?',
+      'Prioritise missing evidence before release.',
+      'Readiness check',
+    ],
+    estimate: [
+      'What does your AI workflow cost?',
+      'Include actual token rates, review and rework.',
+      'Detailed estimate',
+    ],
     resume: [
-      'What does my résumé actually prove?',
-      'Compare job requirements with specific work. Separate missing evidence from skills you still need.',
-      'Application worksheet',
+      'What can you defend in an interview?',
+      'Match a real requirement to one claim. Then rehearse the follow-ups.',
+      'The Interviewer’s Desk',
     ],
     switch: [
-      'How do I change roles?',
-      'Turn work you already do into a 90-day project with a clear finish line.',
-      'Transition plan',
+      'What should I learn next?',
+      'Build a sequence from the gap you name, your target role and your weekly time.',
+      'Career Transition Architect',
     ],
     practice: [
-      'Can I defend this claim?',
-      'Practise ownership, failure and trade-offs. Find the first answer you need to improve.',
-      'Interview rehearsal',
+      'Would your answer hold up?',
+      'Start with one claim. Rehearse the questions that follow.',
+      'The Interviewer’s Desk',
     ],
     move: [
       'Is this move worth pursuing?',
@@ -22,14 +32,14 @@
       'UK & Netherlands',
     ],
     review: [
-      'What could stop our launch?',
-      'Separate assumptions from tested controls. Prioritise the first failure to rehearse.',
-      'Architecture review',
+      'Would your design survive a new constraint?',
+      'Defend your first decision, then revise it as requirements change.',
+      'Architecture Decision Lab',
     ],
     incident: [
-      'Why is the rollout failing?',
-      'Take the next on-call decision. Watch your choices change traffic and recovery.',
-      'Kubernetes incident',
+      'Can you restore service?',
+      'Separate the first alert from the cause. Your choices change the outcome.',
+      'Production War Room',
     ],
     plan: [
       'Would you approve this plan?',
@@ -37,9 +47,9 @@
       'Plan review',
     ],
     economics: [
-      'Does AI save us money?',
-      'Include reviews, failed attempts and caching. Find the break-even volume.',
-      'Cost per outcome',
+      'Is an agent worth the cost?',
+      'Compare seven ways to do the same work. Include the cost of mistakes.',
+      'AI Engineering Economics Lab',
     ],
     pilot: [
       'Should we automate this task?',
@@ -88,7 +98,11 @@
     report = '',
     carry = null,
     example = false;
-  const apps = {};
+  const apps = {
+    incident: () => window.warRoom(surface),
+    review: () => window.designLab(surface),
+    economics: () => window.aiLab(surface),
+  };
   function focusOn(el) {
     el.tabIndex = -1;
     el.focus({ preventScroll: true });
@@ -96,13 +110,14 @@
   }
   function result(title, content, guide = '', after = '') {
     const target = $('report');
-    target.innerHTML = `<article class="answer" id="brief"><small>${example ? 'Fictional example · replace before using' : 'Your worksheet'}</small><h2>${esc(title)}</h2>${content}</article><div class="rowlab"><button class="go" id="download">Download notes (.txt)</button>${button('revise', 'Edit inputs')}</div><details><summary>View or copy plain text</summary><label>Worksheet<textarea readonly id=plain rows=8></textarea></label></details>${after}`;
+    target.innerHTML = `<article class="answer" id="brief"><small>${example ? 'Fictional example · replace before using' : 'Your worksheet'}</small><h2>${esc(title)}</h2>${content}</article><div class="rowlab"><button type="button" class="go" id="pdfReport">Print / Save PDF</button><button type="button" id="download">Download notes (.txt)</button>${button('revise', 'Edit inputs')}</div><details><summary>View or copy plain text</summary><label>Worksheet<textarea readonly id=plain rows=8></textarea></label></details>${after}`;
     report =
       labels[key][0] +
       '\n\n' +
       $('brief').innerText +
       '\n' +
       Array.from($('brief').querySelectorAll('a'), (a) => a.href).join('\n');
+    $('pdfReport').onclick = () => window.print();
     $('plain').value = report;
     $('plain').onfocus = () => $('plain').select();
     $('download').onclick = () => {
@@ -152,6 +167,7 @@
     if (demo) {
       $('try').onclick = () => {
         if (key === 'resume') {
+          $('fileStatus').textContent = '';
           $('match').replaceChildren();
           entry.querySelector('button[type=submit]').hidden = false;
         }
@@ -184,6 +200,7 @@
     bench.replaceChildren();
     report = '';
     example = false;
+    if (active && key !== 'practice' && key !== 'switch') carry = null;
     if (active) {
       const [q, desc, kind] = labels[key];
       $('category').textContent = kind;
@@ -194,6 +211,7 @@
       focusOn($('question'));
     } else {
       document.title = 'Free résumé, interview, cloud and AI tools | Vamsi Penmetsa';
+      if (['cost', 'uptime'].includes(key)) $('utility').open = true;
       if (['work', 'build', 'ai', 'cost', 'uptime', 'vp-main'].includes(key)) $(key).scrollIntoView();
     }
   }
@@ -236,10 +254,10 @@
       .filter(Boolean);
   }
   const transfer = () =>
-    `<div class="rowlab">${button('sendInterview', 'Use these facts in rehearsal')}${button('sendPlan', 'Use these facts in my plan')}</div><p class="sub">Only the confirmed requirement, action, outcome and proof move to another exercise when you choose. Clear this session to forget them.</p>`;
+    `<div class="rowlab">${button('sendInterview', 'Use these facts in rehearsal')}${button('sendPlan', 'Use these facts in my plan')}</div><p class="sub">Only the confirmed requirement, action, outcome and proof move to another exercise when you choose. Only saved milestone ticks can persist on this device.</p>`;
   apps.resume = () => {
     form(
-      `<h2>Compare the work, not the keywords</h2><p>Paste up to 12 requirements, one per line. Skip benefits and company information. Paste only relevant résumé bullets.</p>${field('jd', 'Job requirements', '', 5, 6000)}${field('cv', 'Résumé excerpts', '', 6, 12000)}<p class="sub">English phrase matching suggests one line per requirement. It can miss synonyms and cannot tell what you did. You decide what the evidence supports.</p><div id="match"></div>`,
+      `<h2>Compare the work, not the keywords</h2><p>Paste up to 12 requirements, one per line. Skip benefits and company information. Paste only relevant résumé bullets.</p>${field('jd', 'Job requirements', '', 5, 6000)}${field('cv', 'Résumé excerpts', '', 6, 12000)}<p class="sub">English phrase matching suggests one line per requirement. It can miss synonyms and cannot tell what you did. You decide what the evidence supports.</p><details><summary>Load plain text files locally</summary><p>Use UTF-8 .txt or .md files. For a PDF or Word file, paste selected text above. Nothing is uploaded.</p><label>Requirements<input id="jobFile" type="file" accept=".txt,.md"></label><label>Résumé<input id="cvFile" type="file" accept=".txt,.md"></label><p role="status" id="fileStatus"></p></details><div id="match"></div>`,
       'Find candidate evidence',
       () => {
         const req = lines(val('jd')),
@@ -249,29 +267,38 @@
           return;
         }
         const candidates = cv.map((s) => [s, words(s)]);
-        const suggested = req.map((r, i) => {
+        const suggested = req.map((r) => {
           const need = words(r);
-          const best = candidates
+          const pool = candidates
             .map(([s, set]) => [s, [...need].filter((w) => set.has(w))])
-            .sort((a, b) => b[1].length - a[1].length)[0];
-          return best[1].length ? best : ['', []];
+            .filter(([, shared]) => shared.length)
+            .sort((a, b) => b[1].length - a[1].length);
+          const relevant = pool.filter(([s]) => !lab.negative.test(s));
+          const best = relevant[0] || ['', []];
+          return [...best, pool.length - relevant.length];
         });
         $('match').innerHTML =
           `<h2>Which claims can you defend?</h2>` +
           req
             .map(
               (r, i) =>
-                `<div class="well"><b>${i + 1}. ${esc(r)}</b><blockquote>${esc(suggested[i][0] || 'No close wording. Check your experience before calling this a skill gap.')}</blockquote><p class="sub">${suggested[i][1].length ? 'Shared terms: ' + esc(suggested[i][1].join(', ')) : 'No shared terms.'} ${/responsible for|worked on|helped with|familiar with/i.test(suggested[i][0]) ? 'Vague ownership: name your own action.' : ''}</p>${pick('status' + i, 'Have you personally done this?', ['Not classified', 'Yes, the line shows my work', 'Yes, but the line is missing or vague', 'No, I need practice', 'Clarify the requirement first'])}</div>`,
+                `<div class="well"><b>${i + 1}. ${esc(r)}</b><blockquote>${esc(suggested[i][0] || 'No affirmative match. Check the wording and your experience.')}</blockquote><p class="sub">${suggested[i][1].length ? 'Shared terms: ' + esc(suggested[i][1].join(', ')) : 'No affirmative shared terms.'} ${suggested[i][0] ? lab.caution(suggested[i][0]) : ''} ${suggested[i][2] ? suggested[i][2] + ' line(s) excluded for negative or uncertain wording. Review manually.' : ''}</p>${pick('status' + i, 'Have you personally done this?', ['Not classified', 'Yes, the line shows my work', 'Yes, but the line is missing or vague', 'No, I need practice', 'Clarify the requirement first'])}</div>`,
             )
             .join('') +
           pick('priority', 'Which requirement will you work on now?', req) +
           `<div id="proof"></div><button type=button class=go id=finish>Build my application worksheet →</button>`;
+        const drafts = new Map();
+        let previous = null;
         function update() {
+          if (previous !== null && $('act')) drafts.set(previous, ['act', 'outcome', 'proofSrc'].map(val));
           const i = ix('priority'),
             yes = [1, 2].includes(ix('status' + i));
           $('proof').innerHTML = yes
             ? `<p>Use only facts you could explain to an interviewer.</p>${field('act', 'My personal action', ix('status' + i) === 1 ? suggested[i][0] : '', 2, 1200)}${field('outcome', 'Observable result', '', 2)}${field('proofSrc', 'How I verified it', '', 2)}<label><input type="checkbox" id="profile"> I also need to update my LinkedIn profile</label>`
             : '';
+          previous = i;
+          if (yes && drafts.has(i))
+            ['act', 'outcome', 'proofSrc'].forEach((k, pos) => ($(k).value = drafts.get(i)[pos]));
         }
         $('entry').querySelector('button[type=submit]').hidden = true;
         $('match').onchange = (e) => {
@@ -308,9 +335,18 @@
               table +
                 `<p>Priority: ${esc(req[i])}. ${type === 3 ? 'Choose a small project with a pass/fail check. Save the result and label it as practice.' : 'Ask the hiring team: Which project would require this, and what would I own?'}</p>`,
               '',
-              '<a href="#switch">Plan a practice project →</a>',
+              button('gapProject', 'Use requirement in a practice plan'),
             );
+            $('gapProject').onclick = () => {
+              carry = { facts: [], gap: req[i], example };
+              location.hash = 'switch';
+            };
             return;
+          }
+          if (lab.negative.test(val('act'))) {
+            $('act').setCustomValidity(
+              'This may deny or qualify ownership. Use a specific affirmative action, or change the classification.',
+            );
           }
           if (!$('entry').reportValidity()) return;
           const facts = [req[i], val('act'), val('outcome'), val('proofSrc')];
@@ -318,7 +354,10 @@
           const [r, a, o, p] = facts.map(esc);
           result(
             'One claim to check before you apply',
-            `<h3>Working résumé line</h3><blockquote>${a.replace(/[.]$/, '')}. ${o}</blockquote><p>Evidence: ${p}</p><h3>Recruiter note</h3><p>I saw your requirement for ${r}. One example from my work: ${a} · ${o}. Would that match the scope of this role?</p><h3>Questions to rehearse</h3><p>What did you personally own? How did you rule out another explanation for the result? What would you change next time?</p><h3>Requirement map</h3>${table}`,
+            `<h3>Working résumé line</h3><blockquote>${a.replace(/[.]$/, '')}. ${o}</blockquote><p>Evidence: ${p}</p><h3>Recruiter note</h3><p>I saw your requirement for ${r}. One example from my work: ${a} · ${o}. Would that match the scope of this role?</p><h3>Questions to rehearse</h3><ol>${lab
+              .questions(facts[1] + ' ' + facts[0])
+              .map((q) => '<li>' + esc(q) + '</li>')
+              .join('')}</ol><h3>Requirement map</h3>${table}`,
             $('profile').checked ? 'linkedin' : '',
             transfer(),
           );
@@ -339,6 +378,32 @@
           cv: 'Worked on K8s deployments\nAdded a failed-build alert to our continuous integration pipeline',
         }),
     );
+    for (const [file, area] of [
+      ['jobFile', 'jd'],
+      ['cvFile', 'cv'],
+    ]) {
+      const input = $(file),
+        target = $(area),
+        notice = $('fileStatus');
+      input.onchange = async () => {
+        const f = input.files[0];
+        if (!f) return;
+        try {
+          if (f.size > 60000 || !/[.](txt|md)$/i.test(f.name)) throw Error();
+          const text = new TextDecoder('utf-8', { fatal: true }).decode(await f.arrayBuffer());
+          if (!text.trim() || text.length > target.maxLength || text.includes('\0')) throw Error();
+          if (!target.isConnected || input.files[0] !== f) return;
+          target.value = text;
+          target.dispatchEvent(new Event('input', { bubbles: true }));
+          notice.textContent = 'Text loaded. Remove any sensitive details and check line breaks.';
+        } catch {
+          notice.textContent =
+            'Paste selected plain text instead. Maximum ' + target.maxLength + ' characters.';
+        } finally {
+          input.value = '';
+        }
+      };
+    }
     for (const id of ['jd', 'cv'])
       $(id).addEventListener('input', () => {
         $('match').replaceChildren();
@@ -346,173 +411,44 @@
       });
   };
 
-  const tracks = [
-    [
-      'DevOps engineer',
-      'a repeatable release pipeline',
-      'ask to own one build check',
-      'a deliberately failing test blocks a release; a passing run produces a versioned artefact',
-      'a teammate can restore the last good version without your help',
-    ],
-    [
-      'Cloud engineer',
-      'a recoverable web service',
-      'join a restore rehearsal',
-      'rebuild a sandbox from configuration and restore a sample record',
-      'compare the restored data with the original and record the recovery time',
-    ],
-    [
-      'AI platform engineer',
-      'an evaluation pipeline',
-      'collect reviewed examples of good and unacceptable outputs',
-      'a known regression fails the quality gate and every run has a cost record',
-      'replay identical cases against two versions and explain quality versus spend',
-    ],
-    [
-      'Systems architect',
-      'a reliability decision record',
-      'lead a review of one dependency',
-      'compare two designs against named cost, failure and recovery constraints',
-      'run a failure walkthrough and record what would reverse your recommendation',
-    ],
-    [
-      'Business analyst',
-      'a reporting decision',
-      'ask two stakeholders how they define an active customer',
-      'a test dataset exposes one difference in the definitions',
-      'a second analyst can reproduce the agreed result with duplicate entries',
-    ],
-  ];
-  apps.switch = () => {
-    form(
-      `<h2>Choose a project you can finish</h2>${pick('from', 'Current work', ['Testing', 'Support', 'Platform / development', 'First job / student', 'Operations / reporting'])}${pick(
-        'target',
-        'Target role',
-        tracks.map((t) => t[0]),
-      )}${field('strength', 'A skill you can demonstrate', '', 2, 8100)}${field('gap', 'One responsibility you have not owned yet', '', 2)}${num('hours', 'Hours you can protect each week', 3, 1, 40, 1)}`,
-      'Build my 90-day plan',
-      () => {
-        const [role, project, ask, check, finish] = tracks[ix('target')],
-          time = +val('hours');
-        const bridge = [
-          'Turn an existing regression case into a release check.',
-          'Use a recurring support issue as the failure case.',
-          'Document why you chose one implementation over another.',
-          'Use a fictional project and clearly label it as practice.',
-          'Turn a manual reconciliation into a repeatable check.',
-        ][ix('from')];
-        result(
-          txt('from') + ' → ' + role,
-          `<p>Build ${project}. Your starting point: ${esc(val('strength'))}</p><p>${bridge} At work, ${ask}. Without access, use a local example and a peer reviewer.</p><h3>Days 1–30 · ${time * 4} hours across four weeks</h3><p>Focus: ${esc(val('gap'))}. ${time < 4 ? 'Keep one happy path and one failure.' : 'Compare a working example with a deliberately broken one.'} Capture the starting behaviour and define what should change.</p><h3>Days 31–60 · produce evidence</h3><p>Build until you can show this: ${check}. Save the steps, result and a failure you diagnosed.</p><h3>Days 61–90 · hand over</h3><p>Acceptance check: ${finish}. Keep a one-page project note with the trade-off, evidence and limits of your contribution. Use remaining days for review.</p>`,
-          ['devops', 'cloud', '', 'cloud', ''][ix('target')],
-          button('toPractice', 'Rehearse my existing evidence'),
-        );
-        const fact = val('strength');
-        $('toPractice').onclick = () => {
-          carry = { facts: [role, fact, '', ''], example };
-          location.hash = 'practice';
-        };
-      },
-      () =>
-        load({
-          strength: 'Reproduced a checkout failure with a boundary test.',
-          gap: 'Taking a test from my laptop to a shared build.',
-        }),
-    );
-    if (carry) {
-      example = carry.example;
-      $('strength').value = carry.facts.filter(Boolean).join(' · ');
-      carry = null;
-    }
+  const surface = {
+    $,
+    bench,
+    esc,
+    field,
+    pick,
+    ix,
+    txt,
+    num,
+    val,
+    button,
+    link,
+    focusOn,
+    result,
+    form,
+    load,
+    amount,
+    demo: (action, facts) => {
+      if (action === 'example') example = true;
+      if (action === 'reset') {
+        carry = null;
+        open();
+      }
+      if (action === 'practice') {
+        carry = { example, facts };
+        location.hash = 'practice';
+      }
+    },
   };
-  apps.practice = () => {
-    const roles = [
-      'Software engineering',
-      'DevOps / platform',
-      'Cloud / Azure',
-      'Operations / analyst',
-      'First technical job',
-    ];
-    const probes = [
-      'Which boundary case would break the implementation?',
-      'How did you detect a bad release and restore service?',
-      'What if a region failed during the change?',
-      'Which record would expose a wrong total?',
-      'How did you test your project outside the happy path?',
-    ];
-    const bars = [
-      'Name what you changed personally.',
-      'Explain a rejected alternative and its trade-off.',
-      'Identify the decision owner, downstream effects and reversal condition.',
-    ];
-    form(
-      `<h2>Defend one project claim</h2><p>I’ve conducted more than 150 technical interviews. My follow-up: what evidence would change your mind? This is independent practice, not a hiring assessment.</p><div class="pair">${pick('role', 'Interview track', roles)}${pick('level', 'Scope', ['Early career', 'Independent contributor', 'Lead / architect'])}</div>${field('claim', 'Claim to defend', '', 3, 8400)}${field('owner', '1 · What did you own, rather than the team?', '', 2)}${field('verify', '2 · What did you check, and what did it show?', '', 2, 850)}<p id="probe"></p>${field('failure', '3 · Describe your response', '', 2)}<p id="scope"></p>${field('choice', '4 · Explain the decision', '', 2)}<h3>Check your own answer</h3><p>Tick only what another person could verify. This is a self-review, not automatic grading.</p>${['My own decision is distinct from the team’s work', 'I named a check and its result', 'I explained a failure and recovery', 'I covered the scope prompt above'].map((l, i) => `<label><input type="checkbox" id="rub${i}"> ${l}</label>`).join('')}`,
-      'Prepare revision sheet',
-      () => {
-        const prompts = [
-          'Separate your action from the team outcome.',
-          'Name the before and after evidence, and one limitation.',
-          $('probe').textContent,
-          bars[ix('level')],
-        ];
-        const todo = prompts.filter((_, i) => !$('rub' + i).checked);
-        result(
-          todo.length ? 'Rehearse this first: ' + todo[0] : 'Try a different constraint',
-          `<p>${esc(txt('role'))} · ${esc(txt('level'))}</p><blockquote>${esc(val('claim'))}</blockquote>` +
-            ['owner', 'verify', 'failure', 'choice']
-              .map((id, i) => `<h3>${prompts[i]}</h3><p>${esc(val(id))}</p>`)
-              .join('') +
-            '<p>Next round: ' +
-            (todo.join(' ') ||
-              'Would you make the same decision with half the time? What would you refuse to compromise?') +
-            '</p>',
-          ix('role') === 2 && /azure/i.test(val('claim')) ? 'azure' : '',
-          '<a href="/career/">Practise a full résumé and recruiter answer →</a>',
-        );
-      },
-      () => {
-        load({
-          role: 1,
-          level: 1,
-          claim: 'Added a release check for a faulty report.',
-          owner: 'I wrote a duplicate-ID test and wired it into CI.',
-          verify: 'The old job passed a duplicate file. The new test rejected it.',
-          failure: 'Paused publishing and restored the last verified report.',
-          choice: 'I chose to reject the file rather than guess which row was correct.',
-        });
-        sync();
-        $('rub0').checked = true;
-        $('rub1').checked = true;
-      },
-    );
-    function sync() {
-      const claim = val('claim');
-      const next = /\b(percent|faster|latency|saved|reduced)\b|%/i.test(claim)
-        ? 'What was the baseline, what was the measurement window, and what else changed?'
-        : /\b(led|owned|managed)\b/i.test(claim)
-          ? 'Which decision did you make that another person initially opposed?'
-          : /\b(ai|agent|model)\b/i.test(claim)
-            ? 'Which wrong answer survived testing, and how did you catch it?'
-            : 'Which record could a reviewer check?';
-      $('probe').textContent = probes[ix('role')] + ' ' + next;
-      $('scope').textContent = bars[ix('level')];
-    }
-    $('claim').oninput =
-      $('role').onchange =
-      $('level').onchange =
-        () => {
-          sync();
-          for (let i = 0; i < 4; i++) $('rub' + i).checked = false;
-        };
-    sync();
-    if (carry) {
-      example = carry.example;
-      const [r, a, o, p] = carry.facts;
-      load({ claim: r + ' · ' + a, verify: [o, p].filter(Boolean).join(' · ') });
-      sync();
-      carry = null;
-    }
-  };
+  const lab = window.careerLabs(surface);
+  function handoff(fn) {
+    const bundle = carry;
+    carry = null;
+    example = !!bundle?.example;
+    fn(bundle);
+  }
+  apps.switch = () => handoff(lab.plan);
+  apps.practice = () => handoff(lab.mock);
   const locations = [
     [
       'UK',
@@ -624,7 +560,7 @@
       'Name the rollback owner and time a reversal. Check pending writes and compatibility with the previous version.',
     ],
   ];
-  apps.review = () => {
+  apps.checklist = () => {
     form(
       `<h2>What happens when this fails?</h2>${field('system', 'Service and customer impact')}${pick('impact', 'Biggest consequence', ['Unavailability', 'Incorrect or lost records', 'Confidentiality breach', 'Cost overrun'])}<p>Select the strongest evidence you have for the current version. Unknown is a useful answer.</p>` +
         controls
@@ -670,108 +606,6 @@
           owner: 'Service team',
         }),
     );
-  };
-  const cases = [
-    [
-      'A stalled release',
-      'New Pods are Running but 0/1 Ready. Service selectors match. Old version is compatible with current data.',
-      'Probe events show /health returning 404. The application serves /ready. Normal Service routing excludes unready Pods.',
-      'Restore the previous readiness path in the release definition',
-      'Retest /ready and observe the new revision become Ready. Confirm successful requests through the Service.',
-      'Restart all new Pods',
-      'Restarting leaves the same wrong path. The new revision is still unready.',
-    ],
-    [
-      'A traffic spike',
-      'Request volume doubles. Queue length is climbing. The deployment version has not changed.',
-      'Workers are saturated. A downstream database is already at its approved connection limit. Extra workers would open more connections.',
-      'Limit incoming work and defer nonessential requests',
-      'Track accepted requests, queue age and database connections together. Restore traffic gradually as capacity returns.',
-      'Double the worker count',
-      'Additional workers compete for the same database. Connection waits rise.',
-    ],
-    [
-      'A memory regression',
-      'After a rollout, new containers restart during large imports. The last version remains compatible.',
-      'Last termination: OOMKilled. Memory climbs with the file size only on the new revision. The working set exceeds the container limit.',
-      'Roll back to the tested revision and isolate the new import path',
-      'Observe a large import on the restored revision. Check memory, restart rate and duplicate processing before replaying work.',
-      'Remove the memory limit immediately',
-      'The symptom may move to the node. You have not bounded the new importer or verified spare capacity.',
-    ],
-  ];
-  apps.incident = () => {
-    let i = 0,
-      stage = 0,
-      minutes = 0,
-      history = [];
-    function draw() {
-      const [title, start, signal, action, verify, wrong, cost] = cases[i];
-      bench.innerHTML = `<article id="entry"><small>Fictional drill · ${minutes} min elapsed</small><h2>${title}</h2>${pick(
-        'case',
-        'Choose an incident',
-        cases.map((c) => c[0]),
-      )}<p>${start}</p>${history.map((s) => `<blockquote>${s}</blockquote>`).join('')}<div class="rowlab" id="moves"></div></article><div id="report"></div>`;
-      $('case').selectedIndex = i;
-      $('case').onchange = () => {
-        i = ix('case');
-        stage = minutes = 0;
-        history = [];
-        draw();
-      };
-      function move(label, time, event, next) {
-        const el = document.createElement('button');
-        el.textContent = label;
-        el.onclick = () => {
-          history.push(label + ' · +' + time + ' min. ' + event);
-          minutes += time;
-          stage = next;
-          draw();
-          focusOn(stage === 3 ? $('brief') : $('entry'));
-        };
-        $('moves').append(el);
-      }
-      if (!stage) {
-        move('Inspect events, metrics and the last change', 2, signal, 1);
-        move(wrong, 5, cost + ' ' + signal, 1);
-      }
-      if (stage === 1) {
-        move(action, 3, 'The immediate symptom improves. User recovery is still unconfirmed.', 2);
-        move(
-          'Change every probe to report healthy',
-          4,
-          'Monitoring now hides the problem. Undo the override before trusting readiness.',
-          4,
-        );
-      }
-      if (stage === 4) move('Restore truthful checks and reassess', 3, signal, 1);
-      if (stage === 2) {
-        move('Check customer traffic and recovery', 2, verify, 3);
-        move(
-          'Close because the dashboard is green',
-          1,
-          'The customer path is still unverified. Reopen and check the actual operation.',
-          5,
-        );
-      }
-      if (stage === 5) move('Verify the affected operation', 2, verify, 3);
-      if (stage === 3) {
-        example = true;
-        result(
-          'Recovery reviewed · ' + minutes + ' simulated minutes',
-          `<h3>${title}</h3><p>${start}</p><ol>${history.map((s) => `<li>${s}</li>`).join('')}</ol><p>Handover: ${verify} Document the owner and add a regression test. Timings illustrate decisions, not real recovery estimates.</p>${link('https://kubernetes.io/docs/concepts/workloads/controllers/deployment/', 'Deployment reference')}`,
-          'kube',
-          button('again', 'Try again'),
-        );
-        $('again').onclick = () => {
-          stage = minutes = 0;
-          history = [];
-          draw();
-        };
-        $('revise').hidden = true;
-      }
-    }
-    draw();
   };
   const plans = [
     [
@@ -879,7 +713,7 @@
           currency: 'USD',
           maximumFractionDigits: Math.abs(n) < 1 ? 4 : 2,
         }).format(n);
-  apps.economics = () => {
+  apps.estimate = () => {
     const inputs = costFields.map(([k, t, v, ...args]) => num(k, t, '', ...args));
     form(
       `<h2>Compare the same finished work</h2><p>Assume every rejected AI draft gets a full manual redo. Include time checking every draft. All money is in USD.</p>${field('task', 'Workflow')}<div class="pair">${inputs.slice(0, 5).join('')}</div><details id="rates"><summary>Calls, token rates, caching and overheads</summary><div class="pair">${inputs.slice(5).join('')}</div></details><p class="sub">Initial fictional defaults (expand to change): 3 calls, 1,800 input and 400 output tokens per call. $3/$15 per million, 20% cache reads at $0.30. $0.02 extras per task, $120/month plus $600 over six months. Stress test at 2×. Replace with actual rates including cache-write fees.</p>`,

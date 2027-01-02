@@ -279,3 +279,133 @@
     15px/1.5 ui-monospace,
     monospace;
 }
+
+#directory .deck {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+#directory .deck a:only-child {
+  grid-column: 1/-1;
+}
+#directory .deck a {
+  padding: clamp(20px, 3vw, 34px);
+  gap: 14px;
+}
+#directory .deck strong {
+  font-size: clamp(24px, 2.3vw, 31px);
+  max-width: 34ch;
+}
+#directory .supporting {
+  margin-top: 12px;
+}
+#directory .supporting a {
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 6px 3px;
+  margin-right: 16px;
+}
+#utility {
+  margin: 26px 0;
+}
+#utility summary {
+  cursor: pointer;
+  color: var(--accent-text);
+}
+#station .milestone {
+  border-top: 1px solid var(--edge);
+  padding-block: 18px;
+}
+#station .milestone h3 {
+  margin-top: 4px;
+}
+#station progress {
+  display: block;
+  width: 100%;
+  margin: 14px 0;
+  accent-color: var(--accent);
+}
+#station #report .answer {
+  background: var(--bg-2);
+}
+#station #brief h2 {
+  max-width: 42ch;
+  font: 600 30px/1.1 var(--paper);
+  margin-block: 12px 20px;
+}
+#station .well {
+  margin: 10px 0;
+}
+@media (max-width: 700px) {
+  #directory .deck {
+    grid-template-columns: 1fr;
+  }
+  #station .pair {
+    display: block;
+  }
+  #directory .supporting {
+    gap: 2px;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 17mm 19mm;
+    @bottom-right {
+      content: counter(page) ' / ' counter(pages);
+      font: 9pt system-ui;
+      color: #41596a;
+    }
+  }
+  body:has(#brief) #station {
+    padding: 0;
+  }
+  body:has(#brief) #vp-main {
+    width: 100%;
+    max-width: none;
+  }
+  body:has(#brief) #station :is(.note, #lead, .rails, .reading),
+  body:has(#brief) #station #bench > :not(#report),
+  body:has(#brief) #report > :not(#brief),
+  body:has(#brief) .vp-skip {
+    display: none !important;
+  }
+  #station:has(#brief) #question {
+    font: 600 19pt/1.1 Georgia;
+    margin: 0 0 8pt;
+  }
+  #station:has(#brief)::before {
+    content: 'VAMSI PENMETSA    /    ENGINEERING PRACTICE     •     vamsipenmetsa.com';
+    display: block;
+    color: #00645b;
+    font: 700 9pt system-ui;
+    letter-spacing: 1pt;
+    border-bottom: 2pt solid #00645b;
+    padding-bottom: 9pt;
+    margin-bottom: 16pt;
+  }
+  #station #report #brief {
+    border: 0;
+    padding: 0;
+    break-inside: auto;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  #station #brief .milestone,
+  #station #brief li,
+  #station #brief blockquote {
+    break-inside: avoid;
+  }
+  #station #brief :is(h2, h3, small) {
+    break-after: avoid;
+  }
+  #station #brief a[href^='https']::after {
+    content: ' (' attr(href) ')';
+    font-size: 9pt;
+    overflow-wrap: anywhere;
+  }
+  #station #brief .note {
+    display: block !important;
+  }
+}
