@@ -208,7 +208,9 @@
       $('lead').textContent = desc;
       document.title = q + ' | Vamsi Penmetsa';
       apps[key]();
-      focusOn($('question'));
+      requestAnimationFrame(() => {
+        if (!$('station').hidden) focusOn($('station'));
+      });
     } else {
       document.title = 'Free résumé, interview, cloud and AI tools | Vamsi Penmetsa';
       if (['cost', 'uptime'].includes(key)) $('utility').open = true;
@@ -809,5 +811,6 @@
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) open();
   });
-  open();
+  if (document.readyState === 'complete') open();
+  else document.addEventListener('DOMContentLoaded', open, { once: true });
 })();

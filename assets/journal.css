@@ -94,3 +94,64 @@ body.vp-home .j-lesson h2{font:700 clamp(30px,3.6vw,47px)/1.08 Georgia,serif;let
 @media(max-width:700px){.j-lesson{grid-template-columns:1fr;gap:23px;padding:20px}.j-lesson .sheet{padding:19px;transform:none}.j-lesson p{font-size:16px}body.vp-home .vp-scrap .vp-print{padding:6px}body.vp-home .wrap .hero{padding:18px}body.vp-home .start-actions a{padding:10px 12px}body.vp-home #speaking .talk-photo{margin-top:8px}body.vp-tools #directory .deck a{padding:18px}}
 @media(max-width:400px){body .vp-bar .vp-pages{display:grid;grid-template-columns:repeat(3,1fr)}body .vp-bar .vp-pages a{justify-content:center;min-height:34px;height:auto;padding:3px 0;font-size:13px}body .vp-bar .vp-nav{padding-block:4px}body .vp-bar{position:relative}}
 }
+
+.site-menu{display:none}
+@media screen {
+body :is(a,button,summary,select,input,textarea):focus-visible{outline:3px solid var(--pen);outline-offset:3px;box-shadow:0 0 0 3px var(--sheet)}
+body nav.compact-nav .vp-appearance summary{min-width:44px;min-height:44px;box-sizing:border-box;justify-content:center}
+body nav.compact-nav .vp-options button{min-height:44px}
+}
+@media screen and (max-width:760px){
+body .vp-bar nav.compact-nav,body.journal-map header nav.compact-nav{position:relative;display:flex;align-items:center;flex-wrap:nowrap;gap:6px;min-height:60px;padding-block:7px;box-sizing:border-box}
+body nav.compact-nav :is(.brand,.vp-id){display:flex;align-items:center;gap:7px;font:700 clamp(14px,4.1vw,17px)/1.2 Georgia,serif;letter-spacing:-.02em;min-width:0;color:var(--text-on-paper);white-space:normal}
+body nav.compact-nav :is(.brand,.vp-id) img{width:32px;height:32px;flex-shrink:0}
+body nav.compact-nav .site-menu{display:block;min-height:44px;margin:0 0 0 auto;padding:0 12px;border:1px solid var(--rail,#879ca6);border-radius:10px;background:var(--sheet);color:var(--text-on-paper);font:600 15px system-ui;cursor:pointer}
+body nav.compact-nav .site-menu[aria-expanded=true]{background:var(--tint);color:var(--pen-label)}
+body nav.compact-nav .vp-appearance{margin:0;flex:none}
+body nav.compact-nav .vp-appearance summary span{display:none}
+body nav.compact-nav .vp-appearance summary{padding:0;width:44px}
+body nav.compact-nav #site-links{display:none;position:absolute;z-index:20;top:100%;right:0;width:min(100%,360px);padding:10px;box-sizing:border-box;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;border:1px solid var(--rail,#9aadb6);border-radius:12px;background:var(--sheet);box-shadow:var(--mat);max-height:70vh;overflow:auto}
+body nav.compact-nav.links-open #site-links{display:grid}
+body nav.compact-nav #site-links a{display:flex;align-items:center;justify-content:flex-start;font:600 15px/1.3 system-ui;padding:8px 12px;min-height:46px;box-sizing:border-box;color:var(--text-on-paper)}
+body nav.compact-nav #site-links a:hover{background:var(--tint);color:var(--pen-label)}
+body .vp-bar,body.journal-map header{position:relative;z-index:30;overflow:visible}
+}
+
+@media screen {
+body.vp-guide main .aside{color:var(--text-on-paper);background:var(--tint)}
+body.vp-guide main :is(.next,.note),body.vp-career .hero .muted a{color:var(--text-on-paper)}
+body.vp-career .hero .muted a{display:flex;align-items:center;min-height:44px;text-underline-offset:4px}
+body.vp-career .hero .other-ways{margin-top:14px;border-top:1px solid var(--edge)}
+body.vp-career .hero .other-ways summary{padding:12px 0;cursor:pointer;color:var(--pen-label);font-weight:600;font-size:16px}
+body.vp-home .wrap .rc-tag,body.vp-home .wrap .badge.free{color:var(--pen-label);background:var(--tint)}
+html[data-theme=light] body.vp-home .wrap .rc-copy strong{color:#074568}
+body.vp-tools #station,body.vp-tools #directory h2{scroll-margin-top:100px}
+body.vp-tools #directory .kicker{font:700 13px/1.45 var(--folio);color:var(--pen-label);letter-spacing:.04em}
+body.vp-tools #directory .deck a:not(#open-resume){background-image:none;border-top-width:1px}
+body.vp-home .wrap .hero-copy .role{max-width:48ch}
+body.vp-home .wrap .start-actions a:first-child{color:var(--accent-ink);background:var(--accent);min-height:46px}
+body.vp-home .wrap .start-actions a:nth-child(2){border-color:transparent;background:none;box-shadow:none;color:var(--pen-label)}
+body.vp-studio main a:is(.jump,.back){display:inline-flex;align-items:center;min-height:44px}
+body.vp-links .profile h1{margin-block:12px}
+body.vp-guide main header h1,body.vp-career .hero h1,body.vp-tools #directory h1{text-wrap:balance}
+@media(max-width:760px){body.vp-tools #station,body.vp-tools #directory h2{scroll-margin-top:12px}body.vp-home .wrap .start-actions{gap:4px}body.vp-home .wrap .start-actions a{justify-content:center;min-height:46px}body.vp-home .wrap .hero-copy .role{font-size:17px;line-height:1.5}}
+}
+@media screen{
+body nav.compact-nav .vp-appearance summary::after{content:none}
+body.vp-guide main header small, body.vp-guide main article small,body.vp-book main .eyebrow{font-size:14px;letter-spacing:.025em;line-height:1.5;text-wrap:balance}
+body.vp-guide main header a,body.vp-home .wrap .start-actions a,body.vp-links main .inside-link{font-size:16px;line-height:1.45;min-height:44px}
+body.vp-studio main #format button{min-height:44px;min-width:44px}
+body.vp-studio main #format{flex-wrap:wrap;gap:5px}
+body.vp-studio main #format button:last-child{padding-inline:10px}
+body.vp-studio main #controls :is(input,textarea){font-size:16px}
+body.vp-guide main label,body.vp-studio main label{font-size:15px}
+body.vp-career .hero .sample del{color:#edf4fc;text-decoration-thickness:1px}
+}
+@media screen and (max-width:760px){
+html.nav-ready body .vp-bar nav.vp-nav:not(.compact-nav){min-height:60px;padding-block:7px;box-sizing:border-box;flex-wrap:nowrap}
+html.nav-ready .vp-nav:not(.compact-nav) .vp-pages,html.nav-ready .vp-nav:not(.compact-nav) .vp-appearance summary span{display:none}
+html.nav-ready .vp-nav:not(.compact-nav) .vp-appearance summary{width:44px;height:44px;padding:0}
+body.vp-home .wrap .hero{padding-top:26px;margin-bottom:22px}
+body.vp-home .wrap .start-actions{justify-content:center}
+body.vp-home .wrap .start-actions a{width:100%}
+}

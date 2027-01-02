@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const root = document.documentElement;
+  root.classList.add('nav-ready');
   const system = matchMedia('(prefers-color-scheme: dark)');
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const write = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
@@ -25,6 +26,36 @@
   });
   addEventListener('DOMContentLoaded', () => {
     const menu = document.querySelector('.vp-appearance');
+    const nav = menu.closest('nav');
+    const links = nav.querySelector('.vp-pages, .routesNav');
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'site-menu';
+    toggle.textContent = 'Menu';
+    links.id = 'site-links';
+    toggle.setAttribute('aria-controls', links.id);
+    links.before(toggle);
+    nav.classList.add('compact-nav');
+    function showLinks(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('links-open', open);
+      if (open) menu.open = false;
+    }
+    showLinks(false);
+    toggle.onclick = () => showLinks(!nav.classList.contains('links-open'));
+    links.addEventListener('click', () => showLinks(false));
+    for (const type of ['pointerdown', 'focusin']) {
+      document.addEventListener(type, e => {
+        if (!links.contains(e.target) && !toggle.contains(e.target)) showLinks(false);
+      });
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && nav.classList.contains('links-open')) {
+        showLinks(false);
+        toggle.focus();
+      }
+    });
+    matchMedia('(max-width: 760px)').addEventListener('change', () => showLinks(false));
     const opener = menu.querySelector('summary');
     panel = menu.querySelector('.vp-options');
     paint();
